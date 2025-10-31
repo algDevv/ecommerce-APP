@@ -52,6 +52,25 @@ services:
     networks:
       - greenroots-networks
 
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile
+    container_name: admin
+    ports:
+      - "${ADMIN_LOCAL_PORT}:5175"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./admin:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - api
+    command: npm run dev -- --host 0.0.0.0
+    restart: unless-stopped
+    networks:
+      - greenroots-networks
+
 volumes:
   db_data:
 

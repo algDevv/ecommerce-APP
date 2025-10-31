@@ -61,6 +61,21 @@ front-build:
 	@echo "🏗️ Building front for production..."
 	$(DOCKER_COMPOSE) exec front npm run build
 
+## Open shell in Admin container
+admin-shell:
+	@echo "💻 Opening shell in Admin container..."
+	$(DOCKER_COMPOSE) exec admin sh
+
+## Watch admin (dev mode)
+admin-watch:
+	@echo "👀 Starting React Admin in watch mode..."
+	$(DOCKER_COMPOSE) exec admin npm run dev -- --host 0.0.0.0
+
+## Build admin for production
+admin-build:
+	@echo "🏗️ Building Admin for production..."
+	$(DOCKER_COMPOSE) exec admin npm run build
+
 ## Clean volumes and containers completely
 clean:
 	@echo "🔥 Removing all containers, networks and volumes..."

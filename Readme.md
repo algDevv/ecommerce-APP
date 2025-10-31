@@ -16,7 +16,9 @@ Puis créer les différents fichiers .env en utilisant les .env.example.
 Il faut ensuite installer tous le projet à l'aide de la commande make :
 ``` make build ``` => permet de lancer la procédure d'installation des containers docker.
 
-Lorsque l'installation est terminé votre serveur api sera visible sur `localhost:3000` et pour voir votre frontend lancer la commande `make front-watch` ce qui permettra de lancer le live serveur front sur l'url `localhost:5174`
+Lorsque l'installation est terminé votre serveur api sera visible sur `localhost:3000` et :
+-  pour voir votre frontend lancer la commande `make front-watch` ce qui permettra de lancer le live serveur front sur l'url `localhost:5174`
+-  pour voir votre admin lancer la commande `make admin-watch` ce qui permettra de lancer le live serveur front sur l'url `localhost:5175`
 
 
 # Liste des commandes make disponible
@@ -38,12 +40,13 @@ Lorsque l'installation est terminé votre serveur api sera visible sur `localhos
 
 ### Affichage des logs :
 ``` make logs ``` => permet de voir les logs de tous les containers
-``` make logs LOGS=value ``` => permet de voir les logs d'un seul container en remplacant `value` par `front`, `api`, `db`. (ex: `LOGS=front`)
+``` make logs LOGS=value ``` => permet de voir les logs d'un seul container en remplacant `value` par `front`, `api`, `db` et `admin`. (ex: `LOGS=front`)
 
 ### Se connecter aux différents container :
 ``` make api-shell ``` => permet de se connecter dans le container de l'API
 ``` make db-shell ``` => permet de se connecter dans le container de la base de donnée
 ``` make front-shell ``` => permet de se connecter dans le container de front
+``` make admin-shell ``` => permet de se connecter dans le container admin
 
 ### Lancement de serveur watch pour le front :
 ``` make front-watch ``` => permet de lancer le watch serveur pour le front afin de faciliter le développement
@@ -53,3 +56,9 @@ Lorsque l'installation est terminé votre serveur api sera visible sur `localhos
 
 ### Nettoyage des containers docker :
 ``` make clean ``` => permet de nettoyer les containers docker (notamment suppression des container orphelins).
+
+### Lancement du serveur watch pour l'admin :
+``` make admin-watch ``` => permet de lancer le watch serveur pour l'admin afin de faciliter le développement
+
+### Lancement du build pour l'admin :
+``` make admin-build ``` => permet de lancer le build des fichiers admin pour la production
