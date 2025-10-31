@@ -31,7 +31,7 @@ restart:
 ps:
 	$(DOCKER_COMPOSE) ps
 
-## Show logs (use LOGS=api or LOGS=db for specific service)
+## Show logs (use LOGS=api or LOGS=db and LOGS=front for specific service)
 logs:
 	@echo "📜 Showing logs..."
 	$(DOCKER_COMPOSE) logs -f $(LOGS)
@@ -45,6 +45,21 @@ api-shell:
 db-shell:
 	@echo "🐘 Opening shell in Postgres container..."
 	$(DOCKER_COMPOSE) exec db bash
+
+## Open shell in Front container
+front-shell:
+	@echo "💻 Opening shell in Front container..."
+	$(DOCKER_COMPOSE) exec front sh
+
+## Watch front (dev mode)
+front-watch:
+	@echo "👀 Starting Vite in watch mode..."
+	$(DOCKER_COMPOSE) exec front npm run dev -- --host 0.0.0.0
+
+## Build front for production
+front-build:
+	@echo "🏗️ Building front for production..."
+	$(DOCKER_COMPOSE) exec front npm run build
 
 ## Clean volumes and containers completely
 clean:

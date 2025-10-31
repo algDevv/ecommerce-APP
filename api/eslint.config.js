@@ -48,7 +48,6 @@ export default defineConfig([
         'ignoreStrings': true,
         'ignoreTemplateLiterals': true,
       }],
-      '@stylistic/jsx-quotes': ['error', 'prefer-double'],
       '@stylistic/jsx-indent-props': ['error', 2],
       'no-console': 'warn',
       'no-unused-vars': 'off',

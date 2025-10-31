@@ -33,6 +33,25 @@ services:
     networks:
       - greenroots-networks
 
+  front:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: front
+    ports:
+      - "${FRONT_LOCAL_PORT}:5173"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./front:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      - api
+    command: npm run dev -- --host 0.0.0.0
+    restart: unless-stopped
+    networks:
+      - greenroots-networks
+
 volumes:
   db_data:
 
