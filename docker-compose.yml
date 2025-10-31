@@ -12,6 +12,7 @@ services:
         DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
     volumes:
       - ./api:/usr/src/app
+      - ./api/node_modules:/usr/src/app/node_modules
     depends_on:
       - db
     command: npm run dev
@@ -44,7 +45,7 @@ services:
       - NODE_ENV=development
     volumes:
       - ./front:/usr/src/app
-      - /usr/src/app/node_modules
+      - ./front/node_modules:/usr/src/app/node_modules
     depends_on:
       - api
     command: npm run dev -- --host 0.0.0.0
@@ -63,7 +64,7 @@ services:
       - NODE_ENV=development
     volumes:
       - ./admin:/usr/src/app
-      - /usr/src/app/node_modules
+      - ./admin/node_modules:/usr/src/app/node_modules
     depends_on:
       - api
     command: npm run dev -- --host 0.0.0.0
