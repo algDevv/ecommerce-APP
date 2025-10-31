@@ -10,6 +10,7 @@ ENV_FILE = .env.docker
 build:
 	@echo "🔨 Building containers..."
 	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) build
+	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
 
 ## Start all containers in background
 up:
