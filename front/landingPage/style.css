@@ -99,3 +99,15 @@ body {
     background: var(--green-dark);
     transform: scale(1.05);
 }
+
+/* Swiper Container */
+.container {
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+}
+
+.swiper {
+    width: 100%;
+    padding: 20px 80px 50px;
+}
