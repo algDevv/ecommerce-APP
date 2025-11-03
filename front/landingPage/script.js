@@ -1,10 +1,12 @@
 // Configuration Swiper 
 const swiper = new Swiper(".swiper", {
   loop: true,
+  loopAdditionalSlides: 2,
   speed: 700,
   spaceBetween: 30,
   grabCursor: true,
   centeredSlides: true,
+  slideToClickedSlide: true,
 
   pagination: {
     el: ".swiper-pagination",
@@ -32,3 +34,5 @@ const swiper = new Swiper(".swiper", {
     },
   },
 });
+
+
