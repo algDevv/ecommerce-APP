@@ -2,7 +2,7 @@ import { prisma, User } from "../models";
 import jwt, { type JwtPayload } from "jsonwebtoken";
 import { config } from "../../config";
 import crypto from "node:crypto";
-import { UnauthorizedError } from "./error";
+import { NotFoundError, UnauthorizedError } from "./error";
 
 
 
@@ -12,7 +12,7 @@ export interface Token extends JwtPayload {
 }
 
 export interface AuthPayload extends JwtPayload {
-    userId: number;
+    userId: string;
     role: string;
 }
 export function GenerateToken(user: User) {
@@ -38,15 +38,21 @@ export function GenerateToken(user: User) {
 
 }
 
+// Fonction qui me retourne l'utilisateur actuellement connecté
 export async function VerifyToken(token: string) {
 
     try {
         const decoded = jwt.verify(token, config.jwtSecret) as AuthPayload
 
-        const userId = String(decoded.userId);
+        if(!decoded) {
+            throw new UnauthorizedError("Invalid or expired token")
+        }
 
-        const user = await prisma.user.findFirst({ where: { id: userId } })
+        const user = await prisma.user.findFirst({ where: { id: decoded.userId } })
 
+        if(!user){
+            throw new NotFoundError("User not found");
+        }
         return user;
     } catch (error) {
         console.error(error);
