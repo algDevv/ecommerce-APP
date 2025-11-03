@@ -10,6 +10,8 @@ ENV_FILE = .env.docker
 build:
 	@echo "🔨 Building containers..."
 	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) build
+# 	sudo chown -R $USER:$USER /var/www/html/greenroots-cda/*/
+	cd front/ && npm i && cd .. && cd api/ && npm i
 	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
 
 ## Start all containers in background
