@@ -4,7 +4,7 @@ PROJECT_NAME = greenroots
 ENV_FILE = .env.docker
 
 
-.PHONY: build up down restart logs ps sh api-shell db-shell clean help
+.PHONY: build up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate
 
 ## Build all containers
 build:
@@ -89,3 +89,33 @@ help:
 	@echo "🧭 Available commands:"
 	@grep -E '^[a-zA-Z_-]+:.*?##' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-15s\033[0m %s\n", $$1, $$2}'
 	@echo ""
+
+
+## Database migrations - Prisma
+db-migrate-dev:
+	@echo "🗄️ Running Prisma migrations in dev mode..."
+	$(DOCKER_COMPOSE) exec api npm run db:migrate:dev
+
+db-migrate-reset:
+	@echo "🔄 Resetting database and running migrations..."
+	$(DOCKER_COMPOSE) exec api npm run db:migrate:reset
+
+db-migrate-deploy:
+	@echo "📤 Deploying migrations to production..."
+	$(DOCKER_COMPOSE) exec api npm run db:migrate:deploy
+
+db-generate:
+	@echo "⚙️ Generating Prisma client..."
+	$(DOCKER_COMPOSE) exec api npm run db:generate
+
+db-studio-host:
+	@echo "🎨 Opening Prisma Studio on http://0.0.0.0:5555..."
+	$(DOCKER_COMPOSE) exec api npx prisma studio --browser none --hostname 0.0.0.0
+
+db-seed:
+	@echo "🌱 Seeding database..."
+	$(DOCKER_COMPOSE) exec api npm run db:seed
+
+db-reset:
+	@echo "🔥 Full database reset (migrate + seed)..."
+	$(DOCKER_COMPOSE) exec api npm run db:reset
