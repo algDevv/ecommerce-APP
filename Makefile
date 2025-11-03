@@ -4,7 +4,7 @@ PROJECT_NAME = greenroots
 ENV_FILE = .env.docker
 
 
-.PHONY: build up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate
+.PHONY: build up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate logs-shell logs-watch
 
 ## Build all containers
 build:
@@ -22,12 +22,12 @@ up:
 ## Stop and remove all containers
 down:
 	@echo "🛑 Stopping containers..."
-	$(DOCKER_COMPOSE) down
+	$(DOCKER_COMPOSE) --env-file .env.docker down
 
 ## Restart all containers
 restart:
 	@echo "🔁 Restarting containers..."
-	$(DOCKER_COMPOSE) restart
+	$(DOCKER_COMPOSE) --env-file .env.docker restart
 
 ## Show running containers
 ps:
@@ -36,52 +36,52 @@ ps:
 ## Show logs (use LOGS=api or LOGS=db and LOGS=front for specific service)
 logs:
 	@echo "📜 Showing logs..."
-	$(DOCKER_COMPOSE) logs -f $(LOGS)
+	$(DOCKER_COMPOSE) --env-file .env.docker logs -f $(LOGS)
 
 ## Open shell in API container
 api-shell:
 	@echo "💻 Opening shell in API container..."
-	$(DOCKER_COMPOSE) exec api sh
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api sh
 
 ## Open shell in Postgres container
 db-shell:
 	@echo "🐘 Opening shell in Postgres container..."
-	$(DOCKER_COMPOSE) exec db bash
+	$(DOCKER_COMPOSE) --env-file .env.docker exec db bash
 
 ## Open shell in Front container
 front-shell:
 	@echo "💻 Opening shell in Front container..."
-	$(DOCKER_COMPOSE) exec front sh
+	$(DOCKER_COMPOSE) --env-file .env.docker exec front sh
 
 ## Watch front (dev mode)
 front-watch:
 	@echo "👀 Starting Vite in watch mode..."
-	$(DOCKER_COMPOSE) exec front npm run dev -- --host 0.0.0.0
+	$(DOCKER_COMPOSE) --env-file .env.docker exec front npm run dev -- --host 0.0.0.0
 
 ## Build front for production
 front-build:
 	@echo "🏗️ Building front for production..."
-	$(DOCKER_COMPOSE) exec front npm run build
+	$(DOCKER_COMPOSE) --env-file .env.docker exec front npm run build
 
 ## Open shell in Admin container
 admin-shell:
 	@echo "💻 Opening shell in Admin container..."
-	$(DOCKER_COMPOSE) exec admin sh
+	$(DOCKER_COMPOSE) --env-file .env.docker exec admin sh
 
 ## Watch admin (dev mode)
 admin-watch:
 	@echo "👀 Starting React Admin in watch mode..."
-	$(DOCKER_COMPOSE) exec admin npm run dev -- --host 0.0.0.0
+	$(DOCKER_COMPOSE) --env-file .env.docker exec admin npm run dev -- --host 0.0.0.0
 
 ## Build admin for production
 admin-build:
 	@echo "🏗️ Building Admin for production..."
-	$(DOCKER_COMPOSE) exec admin npm run build
+	$(DOCKER_COMPOSE) --env-file .env.docker exec admin npm run build
 
 ## Clean volumes and containers completely
 clean:
 	@echo "🔥 Removing all containers, networks and volumes..."
-	$(DOCKER_COMPOSE) down -v --remove-orphans
+	$(DOCKER_COMPOSE) --env-file .env.docker down -v --remove-orphans
 
 ## Show this help
 help:
@@ -94,28 +94,44 @@ help:
 ## Database migrations - Prisma
 db-migrate-dev:
 	@echo "🗄️ Running Prisma migrations in dev mode..."
-	$(DOCKER_COMPOSE) exec api npm run db:migrate:dev
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:migrate:dev
 
 db-migrate-reset:
 	@echo "🔄 Resetting database and running migrations..."
-	$(DOCKER_COMPOSE) exec api npm run db:migrate:reset
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:migrate:reset
 
 db-migrate-deploy:
 	@echo "📤 Deploying migrations to production..."
-	$(DOCKER_COMPOSE) exec api npm run db:migrate:deploy
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:migrate:deploy
 
 db-generate:
 	@echo "⚙️ Generating Prisma client..."
-	$(DOCKER_COMPOSE) exec api npm run db:generate
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:generate
 
 db-studio-host:
 	@echo "🎨 Opening Prisma Studio on http://0.0.0.0:5555..."
-	$(DOCKER_COMPOSE) exec api npx prisma studio --browser none --hostname 0.0.0.0
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npx prisma studio --browser none --hostname 0.0.0.0
 
 db-seed:
 	@echo "🌱 Seeding database..."
-	$(DOCKER_COMPOSE) exec api npm run db:seed
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:seed
 
 db-reset:
 	@echo "🔥 Full database reset (migrate + seed)..."
-	$(DOCKER_COMPOSE) exec api npm run db:reset
+	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:reset
+
+
+## Open shell in Logs Services container
+logs-shell:
+	@echo "💻 Opening shell in Logs Services container..."
+	$(DOCKER_COMPOSE) --env-file .env.docker exec logs-services sh
+
+## Watch logs-services (dev mode)
+logs-watch:
+	@echo "👀 Starting Logs Services in watch mode..."
+	$(DOCKER_COMPOSE) --env-file .env.docker exec logs-services npm run dev
+
+## Logs Services logs
+logs-logs:
+	@echo "📜 Showing Logs Services logs..."
+	$(DOCKER_COMPOSE) --env-file .env.docker logs -f logs-services

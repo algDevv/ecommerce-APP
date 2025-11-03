@@ -1,5 +1,5 @@
 import winston from "winston";
-// import { config } from "../../config.ts";
+import { config } from "../../config.ts";
 
 export const logger = winston.createLogger({
   level: 'http',
@@ -41,15 +41,15 @@ export const logger = winston.createLogger({
     }),
 
     // On le laisse en vue de la mise en place du micro service plus tart
-    // new winston.transports.Http({
-    //   // On précise l'hote et le port de notre micro service de logs
-    //   host: config.logsService.host,
-    //   port: config.logsService.port,
-    //   // Le chemin de notre API pour créer un log
-    //   path: '/api/logs',
-    //   // Le niveau de log à envoyer (http et plus grave)
-    //   level: 'http',
-    // })
+    new winston.transports.Http({
+      // On précise l'hote et le port de notre micro service de logs
+      host: config.logsService.host,
+      port: config.logsService.port,
+      // Le chemin de notre API pour créer un log
+      path: '/api/logs',
+      // Le niveau de log à envoyer (http et plus grave)
+      level: 'http',
+    })
   ],
 });
 
