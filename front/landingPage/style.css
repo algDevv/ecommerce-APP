@@ -157,3 +157,43 @@ body {
 .card-button:hover {
     background: var(--green-dark);
 }
+
+/* Swiper Navigation */
+
+/* Pagination */
+.swiper-pagination-bullet {
+    width: 13px;
+    height: 13px;
+    background: var(--green);
+    opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+/* Flèches de navigation */
+.swiper-button-prev,
+.swiper-button-next {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--green) !important;
+    background: var(--white) !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: var(--green) !important;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: var(--gray-light) !important;
+}
