@@ -35,4 +35,18 @@ const swiper = new Swiper(".swiper", {
   },
 });
 
+// Bouton Découvrir
+const discoverBtn = document.getElementById("discover-btn");
+
+discoverBtn.addEventListener("click", () => {
+  console.log("Découvrir cliqué !");
+});
+
+// Logo GreenRoots
+const logoBtn = document.getElementById("logo-btn");
+
+logoBtn.addEventListener("click", () => {
+  console.log("GreenRoots cliqué !");
+});
+
 
