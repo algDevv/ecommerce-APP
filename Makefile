@@ -9,15 +9,15 @@ ENV_FILE = .env.docker
 ## Build all containers
 build:
 	@echo "🔨 Building containers..."
-	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) build
-# 	sudo chown -R $USER:$USER /var/www/html/greenroots-cda/*/
+	$(DOCKER_COMPOSE) --env-file .env.docker build
+# 	sudo chown -R $USER:$USER /var/www/html/greenroots-cda/
 	cd front/ && npm i && cd .. && cd api/ && npm i
-	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
+	$(DOCKER_COMPOSE) --env-file .env.docker up -d
 
 ## Start all containers in background
 up:
 	@echo "🚀 Starting containers..."
-	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
+	$(DOCKER_COMPOSE) --env-file .env.docker up -d
 
 ## Stop and remove all containers
 down:
