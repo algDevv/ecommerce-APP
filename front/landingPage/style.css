@@ -111,3 +111,49 @@ body {
     width: 100%;
     padding: 20px 80px 50px;
 }
+
+/* Cards */
+.card-item {
+    list-style: none;
+    transition: all 0.5s ease;
+}
+
+.card-link {
+    display: block;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.card-link:hover {
+    transform: translateY(-8px);
+    border-color: var(--green);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.card-button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.card-button:hover {
+    background: var(--green-dark);
+}
