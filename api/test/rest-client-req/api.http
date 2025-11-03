@@ -17,6 +17,21 @@ POST http://localhost:3000/api/v1/auth/login
 Content-Type: application/json
 
 {
-  "email": "rahimmebrouka@gmail.com",
-  "password": "MotDePasse123!"
+  "email": "bob@example.com",
+  "password": "password123"
 }
+
+### Test route /test avec token valide
+GET http://localhost:3000/test
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxYzA0MGZmZi02NGEyLTRjZWItOTdlNC03ZTdlZWZhMDU5NDkiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjIyMDM1NjIsImV4cCI6MTc2MjIwNzE2Mn0.niU_W5oNXr-FppitcPdWayQKWvCRr8FRBxsFi0Vg5ZE
+Content-Type: application/json
+
+### Test route /test sans token
+GET http://localhost:3000/test
+Content-Type: application/json
+
+
+### Test route /test avec token invalide
+GET http://localhost:3000/test
+Authorization: Bearer hfxxtfjxtjxjtjfjfkj
+Content-Type: application/json

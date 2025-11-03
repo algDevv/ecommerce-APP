@@ -5,7 +5,7 @@ import { ReqWithUser } from "../@types/express";
 
 type Roles = "user" | "admin";
 
-export function checkRoleAndSetUser(role: Roles) { 
+export function checkRoleAndSetUser(role: Roles[]) {
 
     // Fonction fléchée qui va recuperer le token dans le headers de la requête et ajouter un champ userId dans la requête avec l'id de la personne connecté
     return async (req: ReqWithUser, res: Response, next: NextFunction) => {
@@ -20,7 +20,7 @@ export function checkRoleAndSetUser(role: Roles) {
             throw new UnauthorizedError("User Not Found");
         }
         // Interdit l'accés à la route suivante si la condtition n'est pas respecté
-        if (role !== user.role) {
+        if (!role.includes(user.role as Roles)) {
             throw new UnauthorizedError("You are not allowed to access this resource.");
         }
 

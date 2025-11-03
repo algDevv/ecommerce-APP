@@ -13,3 +13,5 @@ router.get('/health', (req, res) => {
 
 router.use(productsRouter);
 router.use(authRoutes);
+
+router.use(authRoutes);

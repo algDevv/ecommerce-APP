@@ -1,5 +1,13 @@
 import type { Request } from "express";
 
-interface ReqWithUser extends Request {
-    userId: string;
+export interface ReqWithUser extends Request {
+  userId?: string; 
+}
+
+declare global {
+  namespace Express {
+    interface Request {
+      userId?: string;
+    }
+  }
 }
