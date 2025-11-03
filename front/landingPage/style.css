@@ -1,0 +1,28 @@
+/* Variables */
+:root {
+    --bg: #e8ddd0;
+    --white: #fff;
+    --green: #166534;
+    --green-dark: #14532d;
+    --gray-light: #f3f4f6;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    position: relative;
+}
