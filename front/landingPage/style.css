@@ -220,3 +220,16 @@ body {
         z-index: 3;
     }
 }
+
+/* Définition des arbres (h2) */
+.card-link h2 {
+    background: rgba(22, 101, 52, 0.05);
+    padding: 0.75rem;
+    border-radius: 15px;
+    margin-top: 0.75rem;
+    color: #374151;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
