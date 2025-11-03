@@ -26,3 +26,23 @@ body {
     font-family: system-ui, -apple-system, sans-serif;
     position: relative;
 }
+
+/* Logo GreenRoots */
+.logo {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.logo:hover {
+    color: var(--green-dark);
+    transform: scale(1.05);
+}
