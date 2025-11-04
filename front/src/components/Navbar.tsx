@@ -14,4 +14,9 @@ const Navbar = () => {
   );
 };
 
+// ne pas oublier de faire une seconde nav, if connected deco + cart 
+// if connecté rajouté logo profil (redirection vers page Profil) + button deco
+// if deco, button connexion
+
 export default Navbar;
+

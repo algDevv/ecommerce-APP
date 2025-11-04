@@ -37,7 +37,6 @@ const App = () => {
           <Route path="register" element={<Register />} />
           <Route path="login" element={<Login />} />
         </Route>
-
         <Route path="/checkout" element={<Checkout />} />
 
         <Route path="/404" element={<ErrorPage />} />
