@@ -6,69 +6,58 @@ export const productsController = {
 // GetALL
 
     async getAllProducts(req, res) {
-        try {
-            const products = await prisma.product.findMany({
-                orderBy: {name: 'asc'},
-            });
+    try {
+      // 🔹 Récupération des paramètres de requête
+      const {
+        sort = "name",        // champ de tri par défaut
+        order = "asc",        // asc | desc
+        page = "1",           // numéro de page
+        limit = "20",         // produits par page (par défaut 20)
+      } = req.query;
 
-            res.status(200).json(products);
+      // 🔹 Calcul des bornes de pagination
+      const take = parseInt(limit);
+      const skip = (parseInt(page) - 1) * take;
 
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch products", 500);
-        }
-    },
+      // 🔹 Validation du champ de tri pour éviter les erreurs Prisma
+      const validSortFields = [
+        "name",
+        "price",
+        "scientific_name",
+        "species",
+        "planting_country",
+      ];
 
-    async getAllProductsByScientificName(req, res) {
-        try {
-            const products = await prisma.product.findMany({
-                orderBy: {scientific_name: 'asc'},
-            });
+      const sortField = validSortFields.includes(sort) ? sort : "name";
 
-            res.status(200).json(products);
+      // 🔹 Requête principale Prisma
+      const [products, total] = await Promise.all([
+        prisma.product.findMany({
+          orderBy: { [sortField]: order.toLowerCase() === "desc" ? "desc" : "asc" },
+          skip,
+          take,
+        }),
+        prisma.product.count(),
+      ]);
 
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch products", 500);
-        }
-    },
+      // 🔹 Calcul du nombre total de pages
+      const totalPages = Math.ceil(total / take);
 
-    async getAllProductsByPrice(req, res) {
-        try {
-            const products = await prisma.product.findMany({
-                orderBy: {price: 'asc'},
-            });
+      res.status(200).json({
+        page: parseInt(page),
+        limit: take,
+        total,
+        totalPages,
+        sort: sortField,
+        order: order.toLowerCase(),
+        data: products,
+      });
 
-            res.status(200).json(products);
-
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch products", 500);
-        }
-    },
-
-    async getAllProductsBySpecies(req, res) {
-        try {
-            const products = await prisma.product.findMany({
-                orderBy: {species: 'asc'},
-            });
-
-            res.status(200).json(products);
-
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch products", 500);
-        }
-    },
-
-    async getAllProductsByCountry(req, res) {
-        try {
-            const products = await prisma.product.findMany({
-                orderBy: {planting_country: 'asc'},
-            });
-
-            res.status(200).json(products);
-
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch products", 500);
-        }
-    },
+    } catch (error) {
+      console.error(error);
+      throw new HttpClientError("Failed to fetch products", 500);
+    }
+  },
 
 // Get One
     
