@@ -6,4 +6,7 @@ export async function parseIdFromParams(id: unknown) {
 
 export const passwordZodSchema = z
   .string()
-  .min(8, "password should be at least 8 caracters");
+  .min(8, "Password should be at least 8 characters")
+  .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+  .regex(/[0-9]/, "Password must contain at least one number")
+  .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character");

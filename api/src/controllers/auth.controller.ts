@@ -47,7 +47,7 @@ export async function Register(req: Request, res: Response) {
     role: "user"
   }
 
-  res.json({ message: "User created successfully", userWithoutPassword });
+  res.status(201).json({ message: "User created successfully", userWithoutPassword });
 
 }
 export async function Login(req: Request, res: Response) {
@@ -74,5 +74,5 @@ export async function Login(req: Request, res: Response) {
 
   const { accessToken } = GenerateToken(user);
 
-  res.json({accessToken});
+  res.status(200).json({accessToken});
 }
