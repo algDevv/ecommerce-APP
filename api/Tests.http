@@ -1,0 +1,6 @@
+@baseURL= http://localhost:3000/api/v1
+
+// Get Products
+
+### Get All Products
+GET {{baseURL}}/products
