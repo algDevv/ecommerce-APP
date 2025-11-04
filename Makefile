@@ -31,7 +31,7 @@ restart:
 
 ## Show running containers
 ps:
-	$(DOCKER_COMPOSE) ps
+	$(DOCKER_COMPOSE) --env-file .env.docker ps
 
 ## Show logs (use LOGS=api or LOGS=db and LOGS=front for specific service)
 logs:
@@ -120,7 +120,6 @@ db-reset:
 	@echo "🔥 Full database reset (migrate + seed)..."
 	$(DOCKER_COMPOSE) --env-file .env.docker exec api npm run db:reset
 
-
 ## Open shell in Logs Services container
 logs-shell:
 	@echo "💻 Opening shell in Logs Services container..."
@@ -135,3 +134,4 @@ logs-watch:
 logs-logs:
 	@echo "📜 Showing Logs Services logs..."
 	$(DOCKER_COMPOSE) --env-file .env.docker logs -f logs-services
+
