@@ -1,13 +1,16 @@
 import { prisma } from "./index.ts";
+import argon2 from "argon2";
 
 async function main() {
   // -------------------------
   // 1. Users
   // -------------------------
+  const hashedPassword = await argon2.hash("password123"); // hash commun pour les tests
+
   const user1 = await prisma.user.create({
     data: {
       email: "alice@example.com",
-      password: "password123", // en prod, hash ! 🔒
+      password: hashedPassword, // mot de passe hashé 🔒
       role: "user",
       firstname: "Alice",
       lastname: "Dupont",
@@ -22,7 +25,7 @@ async function main() {
   const user2 = await prisma.user.create({
     data: {
       email: "bob@example.com",
-      password: "password123",
+      password: hashedPassword, // mot de passe hashé 🔒
       role: "admin",
       firstname: "Bob",
       lastname: "Martin",
@@ -33,7 +36,8 @@ async function main() {
       country: "France",
     },
   });
-// -------------------------
+
+  // -------------------------
   // 2. Products
   // -------------------------
   const oak = await prisma.product.create({

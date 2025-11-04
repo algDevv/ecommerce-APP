@@ -1,5 +1,4 @@
 import express from "express";
-import { config } from "../config.ts";
 import { router } from "./routers/index.ts";
 import { globalErrorHandler } from "./middlewares/global-error-handler.ts";
 
