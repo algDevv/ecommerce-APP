@@ -4,7 +4,7 @@ export const config = {
   jwtSecret: getSafe(process.env.JWT_SECRET, "JWT_SECRET"),
 
   logsService: {
-    host: getSafe(process.env.LOGS_SERVICE_HOST || "localhost", "LOGS_SERVICE_HOST"),
+    host: getSafe(process.env.LOGS_SERVICE_HOST || "logs-services", "LOGS_SERVICE_HOST"),
     port: parseInt(process.env.LOGS_SERVICE_PORT || "3001"),
   },
 

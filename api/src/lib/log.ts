@@ -1,5 +1,41 @@
 import winston from "winston";
+import TransportStream from 'winston-transport';
 import { config } from "../../config.ts";
+
+
+interface HttpTransportOptions extends TransportStream.TransportStreamOptions {
+  url: string;
+}
+
+class HttpTransport extends TransportStream {
+  private url: string;
+
+  constructor(opts: HttpTransportOptions) {
+    super(opts);
+    this.url = opts.url;
+  }
+
+  log(info: any, callback: () => void) {
+    setImmediate(() => this.emit('logged', info));
+
+    // Envoi via fetch
+    fetch(this.url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        level: info.level,
+        message: info.message,
+        meta: info.meta || {},
+        service: info.service || 'greenroots-api',
+        timestamp: new Date().toISOString(),
+      }),
+    }).catch(err => {
+      console.error('Erreur en envoyant le log au service:', err.message);
+    });
+
+    callback();
+  }
+}
 
 export const logger = winston.createLogger({
   level: 'http',
@@ -40,15 +76,9 @@ export const logger = winston.createLogger({
       tailable: true,
     }),
 
-    // On le laisse en vue de la mise en place du micro service plus tart
-    new winston.transports.Http({
-      // On précise l'hote et le port de notre micro service de logs
-      host: config.logsService.host,
-      port: config.logsService.port,
-      // Le chemin de notre API pour créer un log
-      path: '/api/logs',
-      // Le niveau de log à envoyer (http et plus grave)
-      level: 'http',
+    new HttpTransport({
+      url:`http://${config.logsService.host}:${config.logsService.port}/api/logs`,
+      level: 'http'
     })
   ],
 });
