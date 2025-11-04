@@ -8,10 +8,5 @@ export default defineConfig({
   server: {
     host: true,
     port: 5173,
-<<<<<<< Updated upstream
-  }
-})
-=======
   },
 });
->>>>>>> Stashed changes
