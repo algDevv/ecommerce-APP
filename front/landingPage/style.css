@@ -328,7 +328,7 @@ body {
     
     /* Pagination */
     .swiper-pagination {
-        bottom: 10px !important;
+        bottom: 30px !important;
     }
     
     .swiper-pagination-bullet {
