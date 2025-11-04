@@ -22,14 +22,17 @@ const swiper = new Swiper(".swiper", {
   breakpoints: {
     0: {
       slidesPerView: 1,
+      centeredSlides: true,
       spaceBetween: 20,
     },
     768: {
       slidesPerView: 2,
+      centeredSlides: true,
       spaceBetween: 25,
     },
     1024: {
       slidesPerView: 3,
+      centeredSlides: true,
       spaceBetween: 30,
     },
   },

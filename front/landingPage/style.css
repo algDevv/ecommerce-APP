@@ -1,4 +1,4 @@
-/* Variables */
+/* Variable */
 :root {
     --bg: #e8ddd0;
     --white: #fff;
@@ -14,6 +14,7 @@
     box-sizing: border-box;
 }
 
+/* Body */
 body {
     background: var(--bg);
     min-height: 100vh;
@@ -118,6 +119,29 @@ body {
     transition: all 0.5s ease;
 }
 
+/* Effet desktop : jeu de zoom avec plusieurs niveaux */
+@media (min-width: 1024px) {
+    .swiper-slide {
+        transform: scale(1);
+        opacity: 0.4;
+        transition: all 0.5s ease;
+        z-index: 1;
+    }
+    
+    .swiper-slide-prev,
+    .swiper-slide-next {
+        transform: scale(0.8) !important;
+        opacity: 0.6 !important;
+        z-index: 2;
+    }
+    
+    .swiper-slide-active {
+        transform: scale(1) !important;
+        opacity: 1 !important;
+        z-index: 3;
+    }
+}
+
 .card-link {
     display: block;
     background: var(--white);
@@ -158,9 +182,22 @@ body {
     background: var(--green-dark);
 }
 
+/* Définition des arbres (h2) */
+.card-link h2 {
+    background: rgba(22, 101, 52, 0.05);
+    padding: 0.75rem;
+    border-radius: 15px;
+    margin-top: 0.75rem;
+    color: #374151;
+    font-size: 0.8rem;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
 /* Swiper Navigation */
 
-/* Pagination */
+/* Pagination - Points */
 .swiper-pagination-bullet {
     width: 13px;
     height: 13px;
@@ -198,42 +235,6 @@ body {
     background: var(--gray-light) !important;
 }
 
-/* Effet desktop : jeu de zoom avec plusieurs niveaux */
-@media (min-width: 1024px) {
-    .swiper-slide {
-        transform: scale(1);
-        opacity: 0.4;
-        transition: all 0.5s ease;
-        z-index: 1;
-    }
-    
-    .swiper-slide-prev,
-    .swiper-slide-next {
-        transform: scale(0.8) !important;
-        opacity: 0.6 !important;
-        z-index: 2;
-    }
-    
-    .swiper-slide-active {
-        transform: scale(1) !important;
-        opacity: 1 !important;
-        z-index: 3;
-    }
-}
-
-/* Définition des arbres (h2) */
-.card-link h2 {
-    background: rgba(22, 101, 52, 0.05);
-    padding: 0.75rem;
-    border-radius: 15px;
-    margin-top: 0.75rem;
-    color: #374151;
-    font-size: 0.8rem;
-    font-weight: 400;
-    line-height: 1.6;
-    text-align: center;
-}
-
 /* Responsive */
 @media (max-width: 768px) {
     body {
@@ -243,6 +244,7 @@ body {
         padding-top: 3.5rem;
     }
     
+    /* Logo centré en mobile */
     .logo {
         top: 0.75rem;
         left: 50%;
@@ -254,12 +256,19 @@ body {
         transform: translateX(-50%) scale(1.05);
     }
     
+    /* Hero avec border-radius en mobile */
     .hero {
         padding: 3rem;
         margin-top: 0;
         border-radius: 25px;
+        max-width: 100%;
         width: 95%;
         box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        border-radius: 25px;
     }
     
     .hero h1 {
@@ -273,37 +282,57 @@ body {
         font-size: 0.8rem;
     }
     
+    /* Container */
     .container {
+        max-width: 100%;
+        width: 100%;
         padding: 0 0.5rem;
     }
     
     .swiper {
         padding: 10px 0 40px;
+        width: 100%;
     }
     
+    /* Cartes */
     .card-link {
+        margin: 0 auto;
         padding: 1rem;
         max-width: 340px;
     }
     
+    .card-image {
+        aspect-ratio: 3 / 4;
+        margin-bottom: 0.75rem;
+        border-radius: 15px;
+    }
+    
     .card-button {
+        padding: 0.45rem 1rem;
         font-size: 1rem;
     }
     
+    /* h2 */
     .card-link h2 {
         font-size: 1rem;
+        padding: 0.5rem;
+        line-height: 1.4;
+        margin-top: 0.5rem;
     }
     
+    /* CACHE les flèches sur mobile */
     .swiper-button-prev,
     .swiper-button-next {
         display: none !important;
     }
     
+    /* Pagination */
+    .swiper-pagination {
+        bottom: 10px !important;
+    }
+    
     .swiper-pagination-bullet {
         width: 10px;
         height: 10px;
-    }
-    .hero {
-        overflow: hidden;
     }
 }
