@@ -1,0 +1,338 @@
+/* Variable */
+:root {
+    --bg: #e8ddd0;
+    --white: #fff;
+    --green: #166534;
+    --green-dark: #14532d;
+    --gray-light: #f3f4f6;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body */
+body {
+    background: var(--bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    padding: 2rem;
+    font-family: system-ui, -apple-system, sans-serif;
+    position: relative;
+}
+
+/* Logo GreenRoots */
+.logo {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s;
+    z-index: 100;
+}
+
+.logo:hover {
+    color: var(--green-dark);
+    transform: scale(1.05);
+}
+
+/* Hero Section */
+.hero {
+    background: var(--white);
+    background-image: url('https://images.unsplash.com/photo-1529027467590-53b96b2a71a2?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+    border-radius: 40px;
+    padding: 4rem;
+    margin-top: 3rem;
+    text-align: center;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.326);
+    z-index: 1;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    color: #1f2937;
+    margin-bottom: 2rem;
+    font-weight: 700;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-primary {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 0.75rem 2rem;
+    border-radius: 50px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-primary:hover {
+    background: var(--green-dark);
+    transform: scale(1.05);
+}
+
+/* Swiper Container */
+.container {
+    max-width: 1400px;
+    width: 100%;
+    position: relative;
+}
+
+.swiper {
+    width: 100%;
+    padding: 20px 80px 50px;
+}
+
+/* Cards */
+.card-item {
+    list-style: none;
+    transition: all 0.5s ease;
+}
+
+/* Effet desktop : jeu de zoom avec plusieurs niveaux */
+@media (min-width: 1024px) {
+    .swiper-slide {
+        transform: scale(1);
+        opacity: 0.4;
+        transition: all 0.5s ease;
+        z-index: 1;
+    }
+    
+    .swiper-slide-prev,
+    .swiper-slide-next {
+        transform: scale(0.8) !important;
+        opacity: 0.6 !important;
+        z-index: 2;
+    }
+    
+    .swiper-slide-active {
+        transform: scale(1) !important;
+        opacity: 1 !important;
+        z-index: 3;
+    }
+}
+
+.card-link {
+    display: block;
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: 30px;
+    border: 2px solid transparent;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: all 0.3s;
+}
+
+.card-link:hover {
+    transform: translateY(-8px);
+    border-color: var(--green);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+}
+
+.card-button {
+    background: var(--green);
+    color: white;
+    border: none;
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    width: 100%;
+}
+
+.card-button:hover {
+    background: var(--green-dark);
+}
+
+/* Définition des arbres (h2) */
+.card-link h2 {
+    background: rgba(22, 101, 52, 0.05);
+    padding: 0.75rem;
+    border-radius: 15px;
+    margin-top: 0.75rem;
+    color: #374151;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* Swiper Navigation */
+
+/* Pagination - Points */
+.swiper-pagination-bullet {
+    width: 13px;
+    height: 13px;
+    background: var(--green);
+    opacity: 0.5;
+}
+
+.swiper-pagination-bullet-active {
+    opacity: 1;
+}
+
+/* Flèches de navigation */
+.swiper-button-prev,
+.swiper-button-next {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    color: var(--green) !important;
+    background: var(--white) !important;
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 50% !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+    font-size: 18px !important;
+    font-weight: 900 !important;
+    color: var(--green) !important;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+    background: var(--gray-light) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 0;
+        gap: 1rem;
+        justify-content: flex-start;
+        padding-top: 3.5rem;
+    }
+    
+    /* Logo centré en mobile */
+    .logo {
+        top: 0.75rem;
+        left: 50%;
+        transform: translateX(-50%);
+        font-size: 1.5rem;
+    }
+    
+    .logo:hover {
+        transform: translateX(-50%) scale(1.05);
+    }
+    
+    /* Hero avec border-radius en mobile */
+    .hero {
+        padding: 3rem;
+        margin-top: 0;
+        border-radius: 25px;
+        max-width: 100%;
+        width: 95%;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        border-radius: 25px;
+    }
+    
+    .hero h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.25rem;
+        line-height: 1.3;
+    }
+    
+    .btn-primary {
+        padding: 0.65rem 1.5rem;
+        font-size: 0.8rem;
+    }
+    
+    /* Container */
+    .container {
+        max-width: 100%;
+        width: 100%;
+        padding: 0 0.5rem;
+    }
+    
+    .swiper {
+        padding: 10px 0 40px;
+        width: 100%;
+    }
+    
+    /* Cartes */
+    .card-link {
+        margin: 0 auto;
+        padding: 1rem;
+        max-width: 340px;
+    }
+    
+    .card-image {
+        aspect-ratio: 3 / 4;
+        margin-bottom: 0.75rem;
+        border-radius: 15px;
+    }
+    
+    .card-button {
+        padding: 0.45rem 1rem;
+        font-size: 1rem;
+    }
+    
+    /* h2 */
+    .card-link h2 {
+        font-size: 1rem;
+        padding: 0.5rem;
+        line-height: 1.4;
+        margin-top: 0.5rem;
+    }
+    
+    /* CACHE les flèches sur mobile */
+    .swiper-button-prev,
+    .swiper-button-next {
+        display: none !important;
+    }
+    
+    /* Pagination */
+    .swiper-pagination {
+        bottom: 30px !important;
+    }
+    
+    .swiper-pagination-bullet {
+        width: 10px;
+        height: 10px;
+    }
+}
