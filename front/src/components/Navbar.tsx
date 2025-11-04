@@ -1,5 +1,9 @@
+import { useState } from "react";
+
 const Navbar = () => {
+
   return (
+
     <nav className="absolute top-0 left-0 right-0 z-50 px-8 py-6">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         {/* Logo */}
@@ -8,6 +12,7 @@ const Navbar = () => {
         </div>
       </div>
     </nav>
+
   );
 };
 
