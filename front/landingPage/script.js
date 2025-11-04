@@ -41,15 +41,16 @@ const swiper = new Swiper(".swiper", {
 // Bouton Découvrir
 const discoverBtn = document.getElementById("discover-btn");
 
+// Redirection vers l'application React
 discoverBtn.addEventListener("click", () => {
-  console.log("Découvrir cliqué !");
+  window.location.href = "http://localhost:5173/home";
 });
 
-// Logo GreenRoots
+// Logo GreenRoots - Redirection vers l'application React
 const logoBtn = document.getElementById("logo-btn");
 
 logoBtn.addEventListener("click", () => {
-  console.log("GreenRoots cliqué !");
+  window.location.href = "http://localhost:5173/home";
 });
 
 
