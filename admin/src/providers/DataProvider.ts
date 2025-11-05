@@ -2,10 +2,13 @@ import {
   fetchUtils,
   GetListParams,
   GetListResult,
+  GetOneParams,
+  GetOneResult,
   PaginationPayload,
   SortPayload,
 } from "react-admin";
 import simpleRestProvider from "ra-data-simple-rest";
+import { GetProductsResponse, ProductItem } from "../@types/dataprovider";
 
 const apiUrl = "http://localhost:3000/api/v1";
 
@@ -48,13 +51,25 @@ const DataProvider = {
       order,
     });
 
-    const { json } = await httpClient(
+    const { json } = (await httpClient(
       `${apiUrl}/${resource}?${query.toString()}`,
-    );
+    )) as { json: GetProductsResponse };
 
     return {
-      data: json.data,
+      data: json.data.map((item: ProductItem) => ({ ...item, id: item.slug })),
       total: json.total,
+    };
+  },
+  getOne: async (
+    resource: string,
+    params: GetOneParams,
+  ): Promise<GetOneResult> => {
+    const slug: string = params.id;
+
+    const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
+
+    return {
+      data: json,
     };
   },
 };
