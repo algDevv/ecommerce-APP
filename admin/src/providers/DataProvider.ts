@@ -69,7 +69,10 @@ const DataProvider = {
     const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
 
     return {
-      data: json,
+      data: {
+        ...json,
+        id: slug,
+      },
     };
   },
 };
