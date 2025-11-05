@@ -1,0 +1,15 @@
+.container {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: .5rem;
+}
+
+.action-btn {
+    min-width: 0 !important;
+    margin-right: 0 !important;
+    text-align: center !important;
+}
+
+.action-btn span {
+    margin-right: 0 !important;
+}

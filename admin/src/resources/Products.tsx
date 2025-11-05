@@ -1,11 +1,5 @@
-import {
-  List,
-  Datagrid,
-  TextField,
-  DateField,
-  NumberField,
-  ShowButton,
-} from "react-admin";
+import { List, Datagrid, TextField, DateField, NumberField } from "react-admin";
+import ActionsField from "../components/ActionsField";
 
 export const ProductsList = () => (
   <List>
@@ -26,7 +20,7 @@ export const ProductsList = () => (
       <NumberField source="stock" />
       <DateField source="created_at" locales="fr-FR" />
       <DateField source="updated_at" locales="fr-FR" />
-      <ShowButton />
+      <ActionsField />
     </Datagrid>
   </List>
 );
