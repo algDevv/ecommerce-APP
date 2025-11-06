@@ -20,17 +20,10 @@ const NavLink = ({ to, label, disabled }: Props) => {
 const FooterMain = () => {
   return (
     <footer className="bg-gradient-to-br from-green-700 to-green-950 border-t border-gray-700 text-white/90">
-      <div className="mx-auto px-4 py-6 grid grid-cols-1 sm:grid-cols-4 gap-6 items-start text-sm">
-        {/* Bloc © GreenRoots */}
-        <div className="self-end">
-          <p className="text-white/75">
-            © {new Date().getFullYear()} GreenRoots. <br /> Tous droits
-            réservés.
-          </p>
-        </div>
-
+      <div className="mx-auto px-4 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:items-start items-start text-sm">
+        
         {/* Colonne 1 — Legal */}
-        <div>
+        <div className="text-left order-2 sm:order-2">
           <h3 className="text-base font-semibold text-white mb-3">Legal</h3>
           <ul className="space-y-1.5">
             <li>
@@ -58,7 +51,7 @@ const FooterMain = () => {
         </div>
 
         {/* Colonne 2 — Navigation */}
-        <div>
+        <div className="text-left order-3 sm:order-3">
           <h3 className="text-base font-semibold text-white mb-3">
             Navigation
           </h3>
@@ -82,7 +75,7 @@ const FooterMain = () => {
         </div>
 
         {/* Colonne 3 — Qui nous sommes */}
-        <div>
+        <div className="text-left order-4 sm:order-4">
           <h3 className="text-base font-semibold text-white mb-3">
             Qui nous sommes
           </h3>
@@ -96,6 +89,14 @@ const FooterMain = () => {
               </Link>
             </li>
           </ul>
+        </div>
+
+        {/* Bloc © GreenRoots */}
+        <div className="text-center sm:self-end order-last sm:order-1 col-span-2 sm:col-span-1">
+          <p className="text-white/75">
+            © {new Date().getFullYear()} GreenRoots. <br /> Tous droits
+            réservés.
+          </p>
         </div>
       </div>
     </footer>
