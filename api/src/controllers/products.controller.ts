@@ -63,7 +63,7 @@ export const productsController = {
         totalPages,
         sort: sortField,
         order: order.toLowerCase(),
-        data: products,
+        products: products,
       });
     } catch (error) {
       console.error(error);

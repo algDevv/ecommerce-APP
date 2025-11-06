@@ -1,12 +1,36 @@
-import React from 'react'
-import HeaderMain from '../components/HeaderMain'
 
-const Products = () => {
+import {ProductCard} from '../components/ProductCard'
+import type {Product} from '../@types/index';
+import { useEffect, useState } from 'react';
+
+
+export default function AllProducts() {
+
+  const url = "http://localhost:3000/api/v1/products";
+
+  const [products, setProducts] = useState<Product[]>([]);
+
+  async function fetchProducts() {
+    try {
+      const response = await fetch(url);
+      if(!response.ok) {
+        throw new Error(`Erreur lors de la récupération des produits : ${response.status}`);
+      }
+      const result = await response.json();
+      setProducts(result.products);
+      console.log(result);
+    } catch (error) {
+      console.error("Erreur lors de la récupération des produits :", error);
+    }
+  }
+
+  useEffect(() => {
+    fetchProducts();
+  }, []);
+
   return (
   
-  <main>
-
-    <HeaderMain/>
+  <div>
 
     <img
       src="/IMG/Background Forest.jpg"
@@ -29,24 +53,11 @@ const Products = () => {
     {/* End Filter and Pagination */}
 
     <div className="w-full flex flex-wrap gap-4 justify-start p-10">
-
       {/* Product Card */}
-      <article className="flex flex-col w-60 h-100 bg-[#e8ddd0] border rounded-2xl hover:scale-105 transition-transform duration-300 overflow-hidden">
-        <img
-          src="/IMG/Arbre 1.jpg"
-          alt="Erable"
-          className="h-4/6 w-full object-cover object-[45%_center]"
-        />
-        <div className='flex justify-between items-center p-2'>
-          <h2 className='text-2xl font-bold'>Erable</h2>
-          <span className='text-xl font-medium'>25€</span>
-        </div>
-        <p className='pl-2 pb-1'>Taille : 20 mètres</p>
-        <p className='pl-2 pb-1'>Longévité : 100 ans</p>
-        <p className='pl-2 pb-1'>Pays : Canada, France</p>
-      </article>
+      {Array.isArray(products) && products.map((product) => (
+        <ProductCard key={product.id} product={product}/>
+      ))}
       {/* End Product Card */}
-      
     </div>
 
     {/* Pagination */}
@@ -59,9 +70,6 @@ const Products = () => {
     </div>
     {/* End Pagination */}
 
-  {/* <Footer/> */}
-  </main>
+  </div>
   )
 }
-
-export default Products
