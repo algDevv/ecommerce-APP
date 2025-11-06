@@ -17,7 +17,7 @@ export default function AllProducts() {
         throw new Error(`Erreur lors de la récupération des produits : ${response.status}`);
       }
       const result = await response.json();
-      setProducts(result.products);
+      setProducts(result.data);
       console.log(result);
     } catch (error) {
       console.error("Erreur lors de la récupération des produits :", error);
@@ -54,9 +54,13 @@ export default function AllProducts() {
 
     <div className="w-full flex flex-wrap gap-4 justify-start p-10">
       {/* Product Card */}
-      {Array.isArray(products) && products.map((product) => (
-        <ProductCard key={product.id} product={product}/>
-      ))}
+      {products.length > 0 ? (
+        products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))
+      ) : (
+        <p>Aucun produit disponible.</p>
+      )}
       {/* End Product Card */}
     </div>
 
