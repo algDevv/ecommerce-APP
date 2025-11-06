@@ -4,3 +4,8 @@
 
 ### Get All Products
 GET {{baseURL}}/products
+
+// Post Product
+POST {{baseURL}}/products
+Content-Type: application/json
+

@@ -85,3 +85,44 @@ export const productsController = {
 
 
 };
+
+// Post 
+async createProduct(req, res) {
+  try {
+    const {
+      name,
+      price,
+      scientific_name,
+      description,
+      picture,
+      species,
+      planting_country,
+      stock,
+ } = req.body;
+ if (!name || !price) {
+  throw new HttpClientError("Name and price are required", 400);
+}
+const slug = name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/(^-|-$)/g, ''); 
+    const product = await prisma.product.create({
+      data: {
+         name,
+         scientific_name,
+         description,
+         price : parseFloat(price),
+         picture,
+         species,
+         slug,
+         planting_country,
+         stock: stock ? parseInt(stock) : 0,
+      },
+  });
+  res.status(201).json(product);
+
+  } catch (error) {
+      console.error(error);
+      throw new HttpClientError("Failed to create product", 500);
+  }
+}

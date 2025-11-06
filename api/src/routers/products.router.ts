@@ -8,3 +8,6 @@ productsRouter.get('/products', productsController.getAllProducts);
 
 // Get One :
 productsRouter.get('/products/:slug', productsController.getProductBySlug);
+
+// Post One :
+productsRouter.post("/products", productsController.createProduct);
