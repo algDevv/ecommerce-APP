@@ -1,0 +1,109 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// --- Modèles ---
+
+model User {
+  id              String    @id @default(uuid())
+  email           String    @unique
+  password        String
+  role            String
+  firstname       String
+  lastname        String
+  phone           String?
+  address         String?
+  city            String?
+  postcode        String?
+  country         String?
+  last_connection DateTime?
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+
+  // Relations
+  orders     Order[]
+  cart_items CartItem[]
+}
+
+model Product {
+  id               String   @id @default(uuid())
+  name             String
+  scientific_name  String?
+  description      String?
+  price            Decimal  @db.Decimal(10, 2)
+  picture          String?
+  species          String?
+  slug             String   @unique
+  planting_country String?
+  stock            Int?
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+
+  // Relations
+  order_items OrderItem[]
+  cart_items  CartItem[]
+}
+
+model Order {
+  id             String   @id @default(uuid())
+  firstname      String
+  lastname       String
+  phone          String
+  address        String
+  city           String
+  postcode       String
+  country        String
+  order_number   String   @unique
+  order_date     DateTime @default(now())
+  total          Decimal  @db.Decimal(10, 2)
+  total_vat      Decimal  @db.Decimal(10, 2)
+  vat            Decimal  @db.Decimal(10, 2)
+  payment_method String
+  status         String
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+
+  // Relations
+  user_id     String
+  user        User        @relation(fields: [user_id], references: [id])
+  order_items OrderItem[]
+}
+
+model OrderItem {
+  id         String   @id @default(uuid())
+  qty        Int
+  price      Decimal  @db.Decimal(10, 2)
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relations
+  order_id   String
+  product_id String
+  order      Order   @relation(fields: [order_id], references: [id])
+  product    Product @relation(fields: [product_id], references: [id])
+}
+
+model CartItem {
+  id         String   @id @default(uuid())
+  qty        Int
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  // Relations
+  user_id    String
+  product_id String
+  user       User    @relation(fields: [user_id], references: [id])
+  product    Product @relation(fields: [product_id], references: [id])
+}
