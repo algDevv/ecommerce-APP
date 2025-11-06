@@ -21,7 +21,6 @@ const App = () => {
   return (
     <>
       <Routes>
-        
         <Route path="/" element={<MainHomeLayout />}>
           <Route index element={<Home />} />
           <Route path="profil" element={<Profil />} />

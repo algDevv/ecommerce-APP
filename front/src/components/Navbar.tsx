@@ -1,22 +1,36 @@
+import { Link } from "react-router";
+
 const Navbar = () => {
-
   return (
+    <nav className="bg-white border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-6">
+        <div className="flex items-center justify-between h-16">
+          {/* Logo */}
+          <Link to="/" className="text-xl font-bold text-gray-900">
+            GreenRoots
+          </Link>
 
-    <nav className="absolute top-0 left-0 right-0 z-50 px-8 py-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <div className="text-2xl font-bold text-green-800">GreenRoots
-          
+          {/* Navigation */}
+          <div className="flex items-center space-x-8">
+            <Link to="/" className="text-sm font-medium text-gray-600">
+              Accueil
+            </Link>
+            <Link to="/products" className="text-sm font-medium text-gray-600">
+              Produits
+            </Link>
+            <Link to="/contact" className="text-sm font-medium text-gray-600">
+              Contact
+            </Link>
+          </div>
+
+          {/* Bouton */}
+          <button className="px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg">
+            Connexion
+          </button>
         </div>
       </div>
     </nav>
-
   );
 };
 
-// ne pas oublier de faire une seconde nav, if connected deco + cart 
-// if connecté rajouté logo profil (redirection vers page Profil) + button deco
-// if deco, button connexion
-
 export default Navbar;
-
