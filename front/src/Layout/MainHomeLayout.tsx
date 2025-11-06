@@ -1,17 +1,20 @@
 import { Outlet } from "react-router";
-import NavBar from "../components/NavBar";
+import NavBar from "../components/Navbar";
+import FooterMain from "../components/FooterMain";
+
 
 
 
 const MainHomeLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col">
       <header>
         <NavBar />
       </header>
-      <main>
+      <main className="flex-1 pt-20">
         <Outlet />
       </main>
+      <FooterMain />
     </div>
   );
 };
