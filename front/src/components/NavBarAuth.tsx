@@ -1,8 +1,11 @@
 import { Link, Outlet, useLocation } from "react-router";
+import { useAuth } from "../Context/AuthContext";
 
 const AuthLayout = () => {
   const location = useLocation();
   const isLogin = location.pathname === "/auth/login";
+
+  const {isUserConnected} = useAuth();
 
   return (
     <div className="bg-gray-50">
@@ -26,7 +29,7 @@ const AuthLayout = () => {
             <Link
               to="/auth/login"
               className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                isLogin
+                !isUserConnected
                   ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               }`}
@@ -36,7 +39,7 @@ const AuthLayout = () => {
             <Link
               to="/auth/register"
               className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                !isLogin
+                isUserConnected
                   ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
                   : "text-gray-600 hover:bg-gray-100"
               }`}

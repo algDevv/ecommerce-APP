@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import type { User } from '../@types';
 
 type AuthContextProviderProps = {
@@ -6,7 +6,13 @@ type AuthContextProviderProps = {
 };
 
 type AuthContextType = {
-  user : User | null;
+  user: User | null;
+  token: string;
+  isUserConnected: boolean;
+  setUser: React.Dispatch<React.SetStateAction<User | null>>,
+  setToken: React.Dispatch<React.SetStateAction<string>>,
+  setIsUserConnected: React.Dispatch<React.SetStateAction<boolean>>
+
 };
 
 export const AuthContext =
@@ -16,16 +22,26 @@ export default function AuthContextProvider({
   children,
 }: AuthContextProviderProps) {
 
-
-  const [user, setUser] = useState(null)
-
-
-
   // VALEURS À CALCULER, DÉFINIR POUR LES DIFFUSER
   // état, effet…
 
+
+  const [user, setUser] = useState<User | null>(null);
+  const [token, setToken] = useState("");
+  const [isUserConnected, setIsUserConnected] = useState(false)
+
+
+  console.log(token);
+  console.log(user);
+
+
   const contextValues = {
-    user
+    user,
+    token,
+    isUserConnected,
+    setUser,
+    setIsUserConnected,
+    setToken
   };
 
   return (

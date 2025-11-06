@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router";
+import { Link } from "react-router";
+import { useAuth } from "../Context/AuthContext";
 
 const Navbar = () => {
-  const navigate = useNavigate();
-  const [isConnected, setIsConnected] = useState(true);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const location = useLocation();
 
-  const handleLoginClick = () => {
-    navigate("/auth/login");
-  };
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  // const location = useLocation();
+  const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth()
 
   const handleLogout = () => {
-    setIsConnected(false);
+    setIsUserConnected(false);
+    setUser(null);
+    setToken("");
   };
 
   const isActive = (path: string) => location.pathname === path;
@@ -36,62 +36,56 @@ const Navbar = () => {
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 to="/"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/")
-                    ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+                  }`}
               >
                 Accueil
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
 
               <Link
                 to="/products"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/product")
-                    ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/product")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+                  }`}
               >
                 Nos Arbres
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/products")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/products")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
 
               <Link
                 to="/contact"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/contact")
-                    ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/contact")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+                  }`}
               >
                 Contact
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/contact")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/contact")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
             </div>
 
             {/* Bouton avec condition - caché sur mobile */}
             <div className="hidden md:block">
-              {isConnected ? (
+              {isUserConnected ? (
                 <button
                   onClick={handleLogout}
                   className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
@@ -99,12 +93,13 @@ const Navbar = () => {
                   Déconnexion
                 </button>
               ) : (
-                <button
-                  onClick={handleLoginClick}
-                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
-                >
-                  Connexion
-                </button>
+                <Link to={"/auth/login"}>
+                  <button
+                    className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+                  >
+                    Connexion
+                  </button>
+                </Link>
               )}
             </div>
             {/* Bouton hamburger mobile */}
@@ -156,33 +151,30 @@ const Navbar = () => {
                 <Link
                   to="/"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Accueil
                 </Link>
                 <Link
                   to="/products"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/products")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/products")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Produits
                 </Link>
                 <Link
                   to="/contact"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/contact")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/contact")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Contact
                 </Link>
@@ -192,26 +184,29 @@ const Navbar = () => {
               <div className="border-t border-gray-200" />
 
               {/* Bouton Mobile */}
-              {isConnected ? (
-                <button
-                  onClick={() => {
-                    handleLogout();
-                    setIsMenuOpen(false);
-                  }}
-                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
-                >
-                  Déconnexion
-                </button>
+              {isUserConnected ? (
+                <Link to={"/"}>
+                  <button
+                    onClick={() => {
+                      handleLogout();
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                  >
+                    Déconnexion
+                  </button>
+                </Link>
               ) : (
-                <button
-                  onClick={() => {
-                    handleLoginClick();
-                    setIsMenuOpen(false);
-                  }}
-                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
-                >
-                  Connexion
-                </button>
+                <Link to={"/auth/login"}>
+                  <button
+                    onClick={() => {
+                      setIsMenuOpen(false);
+                    }}
+                    className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                  >
+                    Connexion
+                  </button>
+                </Link>
               )}
             </div>
           </div>
