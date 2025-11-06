@@ -43,6 +43,10 @@ export const productsController = {
       // 🔹 Calcul du nombre total de pages
       const totalPages = Math.ceil(total / take);
 
+      // Ajout d'entête permettant a React Admin de calculer le nombre de page
+      res.set("Content-Range", `products 0-${products.length - 1}/${products.length}`);
+      res.set("Access-Control-Expose-Headers", "Content-Range");
+
       res.status(200).json({
         page: parseInt(page),
         limit: take,
@@ -60,7 +64,7 @@ export const productsController = {
   },
 
 // Get One
-    
+
     async getProductBySlug(req, res) {
         try {
             const { slug } = req.params;
@@ -79,5 +83,5 @@ export const productsController = {
         }
     },
 
-    
+
 };
