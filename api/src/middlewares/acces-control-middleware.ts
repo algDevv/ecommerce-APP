@@ -8,7 +8,7 @@ type Roles = "user" | "admin";
 export function checkRoleAndSetUser(role: Roles[]) {
 
     // Fonction fléchée qui va recuperer le token dans le headers de la requête et ajouter un champ userId dans la requête avec l'id de la personne connecté
-    return async (req: ReqWithUser, res: Response, next: NextFunction) => {
+    return async (req: Request, res: Response, next: NextFunction) => {
 
         const token = req.headers.authorization?.split(" ")[1]; // "Bearer ezjfhufg:lfuhof:iyhzfgazgefhf" je recupere que le token
         if (!token) {

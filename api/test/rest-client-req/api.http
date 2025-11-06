@@ -1,37 +1,61 @@
-### Route for register
-POST http://localhost:3000/api/v1/auth/register
+### Variables
+
+@baseUrl = http://localhost:3000/api/v1
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwYzY0YjQxYS1jNDU3LTQ4OGQtODk4ZC1iMGMwNzhmN2E0ZGIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MjQzNTU0MiwiZXhwIjoxNzYyNDM5MTQyfQ.s9-SvZlEUovG8Fz99WvPFrem457H-tIOYGCdlMJmrK0
+@product1 = b27c80aa-6598-4531-978f-e9300d7c6792
+@product2 = b96522b0-db94-47ac-b62a-111a2428c254
+
+### Register a new user with valid password
+
+POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  "email": "rahimmebrouka@gmail.com",
-  "password": "MotDePasse123!",
-  "confirm": "MotDePasse123!",
-  "firstname": "Rahim",
-  "lastname": "Mebrouka"
+    "email": "nouvelutilisateur@test.com",
+    "password": "MonMotDePasse1!",
+    "confirm": "MonMotDePasse1!",
+    "firstname": "Ali",
+    "lastname": "BenAhmed"
 }
 
 ###
 
-### Route for login 
-POST http://localhost:3000/api/v1/auth/login
+### Login with the user
+
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "bob@example.com",
-  "password": "password123"
+    "email": "nouvelutilisateur@test.com",
+    "password": "MonMotDePasse1!"
 }
 
-### Test route /test avec token valide
-GET http://localhost:3000/test
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxYzA0MGZmZi02NGEyLTRjZWItOTdlNC03ZTdlZWZhMDU5NDkiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjIyMDM1NjIsImV4cCI6MTc2MjIwNzE2Mn0.niU_W5oNXr-FppitcPdWayQKWvCRr8FRBxsFi0Vg5ZE
+### Get current user cart
+
+GET {{baseUrl}}/carts
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
-### Test route /test sans token
-GET http://localhost:3000/test
+###
+
+### Add item to cart
+
+POST {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
+###
 
-### Test route /test avec token invalide
-GET http://localhost:3000/test
-Authorization: Bearer hfxxtfjxtjxjtjfjfkj
+### Remove item from cart
+
+DELETE {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
+### Delete all items from cart
+
+DELETE {{baseUrl}}/carts
+Authorization: Bearer {{accessToken}}
 Content-Type: application/json
