@@ -1,15 +1,17 @@
 import { Outlet } from "react-router";
 import NavBarAuth from '../components/NavBarAuth';
+import FooterMain from "../components/FooterMain";
 
 const AuthLayout = () => {
   return (
-    <div>
+    <div className="min-h-screen flex flex-col justify-between">
       <header>
         <NavBarAuth />
       </header>
       <main>
         <Outlet />
       </main>
+      <FooterMain />
     </div>
   );
 };
