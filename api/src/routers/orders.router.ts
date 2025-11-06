@@ -7,5 +7,5 @@ export const router = Router();
 router.get("/orders", checkRoleAndSetUser(["user","admin"]), orderController.getAllOrder)
 router.get("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.getOneOrder)
 router.post("/order", checkRoleAndSetUser(["user"]), orderController.createOrder)
-router.get("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)
-router.get("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.updateOrder)
+router.patch("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.updateOrder)
+router.delete("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)

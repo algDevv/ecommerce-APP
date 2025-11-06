@@ -8,8 +8,6 @@ export async function getAllOrder(req: Request, res: Response) {
 }
 
 export async function createOrder(req: Request, res: Response) {
-
-    
     res.status(200).json({message: "pour passer une commande"})
 }
 
