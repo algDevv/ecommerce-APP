@@ -20,7 +20,7 @@ export async function getUserCart(req: Request, res: Response) {
         }
     })
 
-    res.json({ cart })
+    res.status(200).json({ cart })
 }
 
 
@@ -42,7 +42,7 @@ export async function addItemToCart(req: Request, res: Response) {
                 qty: productInCart.qty + 1
             }
         });
-        res.json({ updatedProduct })
+        res.status(200).json({ updatedProduct })
     }
 
     if (!productInCart) {
@@ -54,7 +54,7 @@ export async function addItemToCart(req: Request, res: Response) {
                 product_id: productId
             }
         })
-        res.json({ itemToCart })
+        res.status(200).json({ itemToCart })
     }
 
 }
@@ -77,7 +77,7 @@ export async function removeItemFromCart(req: Request, res: Response) {
                     id: productToDelete.id
                 }
             })
-            res.json({ message: "Product deleted successfully" })
+            res.status(200).json({ message: "Product deleted successfully" })
         } else {
             const deletedProduct = await prisma.cartItem.update({
                 where: {
@@ -86,7 +86,7 @@ export async function removeItemFromCart(req: Request, res: Response) {
                     qty: productToDelete.qty - 1
                 }
             })
-            res.json({ deletedProduct })
+            res.status(200).json({ deletedProduct })
         }
     }
 }
@@ -101,5 +101,5 @@ export async function deleteAllCart(req: Request, res: Response) {
             user_id: userId
         }
     })
-    res.json({ message: "All cart deleted successfully" })
+    res.status(200).json({ message: "All cart deleted successfully" })
 }
