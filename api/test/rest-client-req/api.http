@@ -26,8 +26,8 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "email": "nouvelutilisateur@test.com",
-    "password": "MonMotDePasse1!"
+    "email": "nouvelutilsateur@test.com",
+    "password": "MonMotDePse1!"
 }
 
 ### Get current user cart

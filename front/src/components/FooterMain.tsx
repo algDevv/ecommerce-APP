@@ -19,7 +19,7 @@ const NavLink = ({ to, label, disabled }: Props) => {
 
 const FooterMain = () => {
   return (
-    <footer className="bg-gradient-to-br from-green-700 to-green-950 border-t border-gray-700 text-white/90">
+    <footer className="bg-(--green-dark) text-white/90">
       <div className="mx-auto px-4 py-6 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:items-start items-start text-sm">
         
         {/* Colonne 1 — Legal */}

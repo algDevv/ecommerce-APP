@@ -1,11 +1,11 @@
-import { Link, Outlet, useLocation } from "react-router";
+import { Link } from "react-router";
 import { useAuth } from "../Context/AuthContext";
+import { useState } from "react";
 
 const AuthLayout = () => {
-  const location = useLocation();
-  const isLogin = location.pathname === "/auth/login";
 
-  const {isUserConnected} = useAuth();
+  const { isUserConnected } = useAuth();
+  const [isLoginActive, setIsLoginActive] = useState(true);
 
   return (
     <div className="bg-gray-50">
@@ -24,25 +24,23 @@ const AuthLayout = () => {
             </Link>
           </div>
 
-          
+
           <div className="flex justify-center space-x-4">
             <Link
               to="/auth/login"
-              className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                !isUserConnected
-                  ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
+              onClick={() => setIsLoginActive(true)}
+              className={`px-6 py-2 font-medium rounded-lg transition-colors ${isLoginActive
+                ? "bg-(--green-dark) text-white"
+                : "text-gray-600 hover:bg-gray-100"
+                }`}
             >
               Connexion
             </Link>
             <Link
               to="/auth/register"
-              className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                isUserConnected
-                  ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
+              onClick={() => setIsLoginActive(false)}
+              className={`px-6 py-2 font-medium rounded-lg transition-colors ${isLoginActive ? "text-gray-600 hover:bg-gray-100" : "bg-(--green-dark) text-white"
+                }`}
             >
               Inscription
             </Link>
