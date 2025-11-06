@@ -4,6 +4,7 @@ import { Link, useLocation, useNavigate } from "react-router";
 const Navbar = () => {
   const navigate = useNavigate();
   const [isConnected, setIsConnected] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
 
   const handleLoginClick = () => {
@@ -33,7 +34,7 @@ const Navbar = () => {
           </Link>
 
           {/* Navigation */}
-          <div className="flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-8">
             <Link
               to="/"
               className={`text-sm font-medium transition-colors ${
@@ -68,22 +69,52 @@ const Navbar = () => {
             </Link>
           </div>
 
-          {/* Bouton avec condition */}
-          {isConnected ? (
-            <button
-              onClick={handleLogout}
-              className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+          {/* Bouton avec condition - caché sur mobile */}
+          <div className="hidden md:block">
+            {isConnected ? (
+              <button
+                onClick={handleLogout}
+                className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+              >
+                Déconnexion
+              </button>
+            ) : (
+              <button
+                onClick={handleLoginClick}
+                className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+              >
+                Connexion
+              </button>
+            )}
+          </div>
+          {/* Bouton hamburger mobile */}
+          <button
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+          >
+            <svg
+              className="w-6 h-6 text-gray-700"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
-              Déconnexion
-            </button>
-          ) : (
-            <button
-              onClick={handleLoginClick}
-              className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
-            >
-              Connexion
-            </button>
-          )}
+              {isMenuOpen ? (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              )}
+            </svg>
+          </button>
         </div>
       </div>
     </nav>
