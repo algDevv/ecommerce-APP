@@ -23,9 +23,8 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            {/* Logo */}
             <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-900 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
                 <span className="text-white font-bold text-lg">G</span>
               </div>
               <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors">
@@ -95,14 +94,14 @@ const Navbar = () => {
               {isConnected ? (
                 <button
                   onClick={handleLogout}
-                  className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
                 >
                   Déconnexion
                 </button>
               ) : (
                 <button
                   onClick={handleLoginClick}
-                  className="min-w-[140px] px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
                 >
                   Connexion
                 </button>
@@ -198,7 +197,7 @@ const Navbar = () => {
                     handleLogout();
                     setIsMenuOpen(false);
                   }}
-                  className="w-full px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
                 >
                   Déconnexion
                 </button>
@@ -208,7 +207,7 @@ const Navbar = () => {
                     handleLoginClick();
                     setIsMenuOpen(false);
                   }}
-                  className="w-full px-6 py-2 bg-green-700 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
                 >
                   Connexion
                 </button>
