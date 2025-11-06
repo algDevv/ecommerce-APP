@@ -37,35 +37,56 @@ const Navbar = () => {
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 to="/"
-                className={`text-sm font-medium transition-colors ${
+                className={`text-sm font-medium transition-colors relative group ${
                   isActive("/")
                     ? "text-green-700"
                     : "text-gray-600 hover:text-green-700"
                 }`}
               >
                 Accueil
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </Link>
 
               <Link
                 to="/products"
-                className={`text-sm font-medium transition-colors ${
-                  isActive("/products")
+                className={`text-sm font-medium transition-colors relative group ${
+                  isActive("/product")
                     ? "text-green-700"
                     : "text-gray-600 hover:text-green-700"
                 }`}
               >
-                Produits
+                Nos Arbres
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/products")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </Link>
 
               <Link
                 to="/contact"
-                className={`text-sm font-medium transition-colors ${
+                className={`text-sm font-medium transition-colors relative group ${
                   isActive("/contact")
                     ? "text-green-700"
                     : "text-gray-600 hover:text-green-700"
                 }`}
               >
                 Contact
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/contact")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
               </Link>
             </div>
 
