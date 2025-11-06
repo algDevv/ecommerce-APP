@@ -1,22 +1,224 @@
+import { useState } from "react";
+import { Link, useLocation, useNavigate } from "react-router";
+
 const Navbar = () => {
+  const navigate = useNavigate();
+  const [isConnected, setIsConnected] = useState(true);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+
+  const handleLoginClick = () => {
+    navigate("/auth/login");
+  };
+
+  const handleLogout = () => {
+    setIsConnected(false);
+  };
+
+  const isActive = (path: string) => location.pathname === path;
 
   return (
+    <>
+      <nav className="bg-white border-b border-gray-200">
+        <div className="max-w-7xl mx-auto px-6">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
+            <Link to="/" className="flex items-center space-x-2 group">
+              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                <span className="text-white font-bold text-lg">G</span>
+              </div>
+              <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors">
+                GreenRoots
+              </span>
+            </Link>
 
-    <nav className="absolute top-0 left-0 right-0 z-50 px-8 py-6">
-      <div className="max-w-7xl mx-auto flex items-center justify-between">
-        {/* Logo */}
-        <div className="text-2xl font-bold text-green-800">GreenRoots
-          
+            {/* Navigation */}
+            <div className="hidden md:flex items-center space-x-8">
+              <Link
+                to="/"
+                className={`text-sm font-medium transition-colors relative group ${
+                  isActive("/")
+                    ? "text-green-700"
+                    : "text-gray-600 hover:text-green-700"
+                }`}
+              >
+                Accueil
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
+              </Link>
+
+              <Link
+                to="/products"
+                className={`text-sm font-medium transition-colors relative group ${
+                  isActive("/product")
+                    ? "text-green-700"
+                    : "text-gray-600 hover:text-green-700"
+                }`}
+              >
+                Nos Arbres
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/products")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
+              </Link>
+
+              <Link
+                to="/contact"
+                className={`text-sm font-medium transition-colors relative group ${
+                  isActive("/contact")
+                    ? "text-green-700"
+                    : "text-gray-600 hover:text-green-700"
+                }`}
+              >
+                Contact
+                <span
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
+                    isActive("/contact")
+                      ? "scale-x-100"
+                      : "scale-x-0 group-hover:scale-x-100"
+                  }`}
+                ></span>
+              </Link>
+            </div>
+
+            {/* Bouton avec condition - caché sur mobile */}
+            <div className="hidden md:block">
+              {isConnected ? (
+                <button
+                  onClick={handleLogout}
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+                >
+                  Déconnexion
+                </button>
+              ) : (
+                <button
+                  onClick={handleLoginClick}
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
+                >
+                  Connexion
+                </button>
+              )}
+            </div>
+            {/* Bouton hamburger mobile */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors"
+              aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
+            >
+              <svg
+                className="w-6 h-6 text-gray-700"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                {isMenuOpen ? (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                ) : (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+      {/* Menu Mobile */}
+      {isMenuOpen && (
+        <>
+          {/* Fond noir semi-transparent */}
+          <div
+            className="fixed inset-0 bg-black/10 z-40 md:hidden"
+            onClick={() => setIsMenuOpen(false)}
+          />
 
+          {/* Sidebar qui glisse depuis la droite */}
+          <div className="fixed top-16 right-0 bottom-0 w-64 bg-white shadow-xl z-50 md:hidden">
+            <div className="flex flex-col p-6 space-y-6">
+              {/* Navigation Links */}
+              <div className="space-y-1">
+                <Link
+                  to="/"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    isActive("/")
+                      ? "bg-green-50 text-green-700"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  Accueil
+                </Link>
+                <Link
+                  to="/products"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    isActive("/products")
+                      ? "bg-green-50 text-green-700"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  Produits
+                </Link>
+                <Link
+                  to="/contact"
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
+                    isActive("/contact")
+                      ? "bg-green-50 text-green-700"
+                      : "text-gray-700 hover:bg-gray-50"
+                  }`}
+                >
+                  Contact
+                </Link>
+              </div>
+
+              {/* Divider */}
+              <div className="border-t border-gray-200" />
+
+              {/* Bouton Mobile */}
+              {isConnected ? (
+                <button
+                  onClick={() => {
+                    handleLogout();
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                >
+                  Déconnexion
+                </button>
+              ) : (
+                <button
+                  onClick={() => {
+                    handleLoginClick();
+                    setIsMenuOpen(false);
+                  }}
+                  className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 transition-colors"
+                >
+                  Connexion
+                </button>
+              )}
+            </div>
+          </div>
+        </>
+      )}
+    </>
   );
 };
 
-// ne pas oublier de faire une seconde nav, if connected deco + cart 
-// if connecté rajouté logo profil (redirection vers page Profil) + button deco
-// if deco, button connexion
-
 export default Navbar;
-
