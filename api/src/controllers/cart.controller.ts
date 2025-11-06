@@ -34,19 +34,10 @@ export async function addItemToCart(req: Request, res: Response) {
     const productInCart = await prisma.cartItem.findFirst({ where: { product_id: productId, user_id: userId } })
 
     if (productInCart) {
-        const updatedProduct = await prisma.cartItem.update({
-            where: {
-                id: productInCart.id
-            },
-            data: {
-                qty: productInCart.qty + 1
-            }
-        });
-        res.status(200).json({ updatedProduct })
+        updateItemFromCart(req, res);
     }
 
     if (!productInCart) {
-
         const itemToCart = await prisma.cartItem.create({
             data: {
                 user_id: userId as string,
@@ -54,10 +45,36 @@ export async function addItemToCart(req: Request, res: Response) {
                 product_id: productId
             }
         })
-        res.status(200).json({ itemToCart })
+         res.status(200).json({ itemToCart })
     }
-
 }
+
+
+export async function updateItemFromCart(req: Request, res: Response) {
+
+    const { userId } = req;
+    const { productId } = req.params;
+
+    const productInCart = await prisma.cartItem.findFirst({ where: { product_id: productId, user_id: userId } })
+
+
+    if (!productInCart) {
+        throw new NotFoundError("Product not found")
+    }
+    const updatedProduct = await prisma.cartItem.update({
+        where: {
+            id: productInCart.id
+        },
+        data: {
+            qty: productInCart.qty + 1
+        }
+    });
+    res.status(200).json({ updatedProduct })
+}
+
+
+
+
 export async function removeItemFromCart(req: Request, res: Response) {
 
     const { userId } = req;
