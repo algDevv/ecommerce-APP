@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const [isConnected, setIsConnected] = useState(true);
+  const location = useLocation();
 
   const handleLoginClick = () => {
     navigate("/auth/login");
@@ -13,6 +14,8 @@ const Navbar = () => {
     setIsConnected(false);
   };
 
+  const isActive = (path: string) => location.pathname === path;
+
   return (
     <nav className="bg-white border-b border-gray-200">
       <div className="max-w-7xl mx-auto px-6">
@@ -20,7 +23,11 @@ const Navbar = () => {
           {/* Logo */}
           <Link
             to="/"
-            className="text-xl font-bold text-gray-900 hover:text-green-700 transition-colors"
+            className={`text-sm font-medium transition-colors ${
+              isActive("/")
+                ? "text-green-700"
+                : "text-gray-600 hover:text-green-700"
+            }`}
           >
             GreenRoots
           </Link>
@@ -29,19 +36,33 @@ const Navbar = () => {
           <div className="flex items-center space-x-8">
             <Link
               to="/"
-              className="text-sm font-medium text-gray-600 hover:text-green-700 transition-colors"
+              className={`text-sm font-medium transition-colors ${
+                isActive("/")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+              }`}
             >
               Accueil
             </Link>
+
             <Link
               to="/products"
-              className="text-sm font-medium text-gray-600 hover:text-green-700 transition-colors"
+              className={`text-sm font-medium transition-colors ${
+                isActive("/products")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+              }`}
             >
               Produits
             </Link>
+
             <Link
               to="/contact"
-              className="text-sm font-medium text-gray-600 hover:text-green-700 transition-colors"
+              className={`text-sm font-medium transition-colors ${
+                isActive("/contact")
+                  ? "text-green-700"
+                  : "text-gray-600 hover:text-green-700"
+              }`}
             >
               Contact
             </Link>
