@@ -23,15 +23,14 @@ const Navbar = () => {
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link
-              to="/"
-              className={`text-sm font-medium transition-colors ${
-                isActive("/")
-                  ? "text-green-700"
-                  : "text-gray-600 hover:text-green-700"
-              }`}
-            >
-              GreenRoots
+            {/* Logo */}
+            <Link to="/" className="flex items-center space-x-2 group">
+              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-900 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+                <span className="text-white font-bold text-lg">G</span>
+              </div>
+              <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors">
+                GreenRoots
+              </span>
             </Link>
 
             {/* Navigation */}
