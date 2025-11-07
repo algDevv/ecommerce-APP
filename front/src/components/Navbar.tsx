@@ -21,9 +21,6 @@ const Navbar = () => {
   };
 
   const isActive = (path: string) => location.pathname === path;
-
-  console.log(isUserConnected)
-
   return (
     <>
       <nav className="bg-white border-b border-gray-200">
