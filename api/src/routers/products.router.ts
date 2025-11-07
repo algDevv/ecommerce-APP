@@ -14,3 +14,6 @@ productsRouter.post("/products", productsController.createProduct);
 
 // Put :
 productsRouter.put("/products/:slug", productsController.updateProduct);
+
+// Delete : 
+productsRouter.delete("/products/:slug", productsController.deleteProduct);

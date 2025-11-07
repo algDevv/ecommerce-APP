@@ -17,3 +17,7 @@ Content-Type: application/json
   "name": "Marguerite Verte",
   "price": 89.99
 }
+
+### Delete Products
+DELETE {{baseURL}}/products/marguerite-verte
+Content-Type: application/json

@@ -187,4 +187,25 @@ export const productsController = {
       throw new HttpClientError("Failed to update Product", 500);
     }
   },
+
+  async deleteProduct(req, res) {
+    try {
+      const { slug } = req.params;
+      const delProduct = await prisma.product.delete({
+        where: { slug },
+      });
+      res.status(204).send();
+    } catch (error) {
+      console.error(error);
+
+      // Produit non trouvé
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          message: "Product not found",
+        });
+      }
+
+      throw new HttpClientError("Failed to delete product", 500);
+    }
+  },
 };
