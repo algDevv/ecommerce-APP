@@ -1,12 +1,14 @@
 import * as z from "zod";
 import { HttpClientError } from "../lib/error";
 import { prisma } from "../models/index.ts";
-import { createProductSchema } from "../schemas/products.schema.ts";
+import {
+  createProductSchema,
+  updateProductSchema,
+} from "../schemas/products.schema.ts";
 import slugify from "slugify";
 
 export const productsController = {
   // GetALL
-
   async getAllProducts(req, res) {
     try {
       // 🔹 Récupération des paramètres de requête
@@ -70,7 +72,6 @@ export const productsController = {
   },
 
   // Get One
-
   async getProductBySlug(req, res) {
     try {
       const { slug } = req.params;
@@ -88,7 +89,7 @@ export const productsController = {
     }
   },
 
-  // Post
+  // POST
   async createProduct(req, res) {
     try {
       const validatedData = createProductSchema.parse(req.body);
@@ -104,7 +105,7 @@ export const productsController = {
         stock,
       } = validatedData;
 
-      const slug = slugify(name)
+      const slug = slugify(name);
 
       const product = await prisma.product.create({
         data: {
@@ -122,7 +123,7 @@ export const productsController = {
       res.status(201).json(product);
     } catch (error) {
       console.error(error);
-      
+
       // Erreur Validation Zod
       if (error instanceof z.ZodError) {
         return res.status(400).json({
@@ -141,17 +142,49 @@ export const productsController = {
     }
   },
 
-
-// PUT 
+  // PUT
   async updateProduct(req, res) {
-  try {
-    const { slug } = req.params;
+    try {
+      const { slug } = req.params;
+      const validatedData = updateProductSchema.parse(req.body);
 
+      let newSlug = slug;
+      if (validatedData.name) {
+        newSlug = slugify(validatedData.name, { lower: true, strict: true });
+      }
+      const product = await prisma.product.update({
+        where: { slug },
+        data: {
+          ...validatedData,
+          slug: newSlug,
+        },
+      });
+      res.status(200).json(product);
+    } catch (error) {
+      console.error(error);
 
+      // Erreur de validation Zod
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          message: "Validation error",
+          errors: error.issues,
+        });
+      }
 
+      // Produit non trouvé
+      if (error.code === "P2025") {
+        return res.status(404).json({
+          message: "Product not found",
+        });
+      }
 
-  }
-} catch (error) {
-  console.error(error);
-  throw new HttpClientError("Failed to update Product", 500);
-}}
+      // Conflit de slug (si le nouveau slug existe déjà)
+      if (error.code === "P2002") {
+        return res.status(409).json({
+          message: "A product with this name already exists",
+        });
+      }
+      throw new HttpClientError("Failed to update Product", 500);
+    }
+  },
+};
