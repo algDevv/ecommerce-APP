@@ -26,7 +26,7 @@ export async function Register(req: Request, res: Response) {
   const isUserExist = await prisma.user.findUnique({ where: { email } })
 
   if (isUserExist) {
-    throw new ConflictError("Account already exists");
+    throw new ConflictError("This email is already taken");
   }
 
   const hashPassword = await argon2.hash(password);

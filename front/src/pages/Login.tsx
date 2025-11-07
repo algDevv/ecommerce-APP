@@ -38,6 +38,7 @@ const Login = ({ isAccCreated }: LoginProps) => {
         setError(data.error);
         return;
       }
+      
       setIsLoading(true);
       setUser(data.currentUser);
       setIsUserConnected(true);
