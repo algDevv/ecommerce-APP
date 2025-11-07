@@ -32,7 +32,8 @@ const TypewriterText = ({ text, className, delay = 0, duration = 2 }) => {
 
 const Hero = () => {
   return (
-    <section className="h-screen bg-[url('/images/hero-background.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center relative">
+    // TODO , DOSSIER ASSET IMAGE DANS API
+    <section className="h-[50vh] bg-[url('/images/hero-background.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center relative">
       <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/60"></div>
       <div className="relative z-10 text-center text-white px-4 max-w-4xl">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4">
