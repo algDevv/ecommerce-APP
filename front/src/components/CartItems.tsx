@@ -61,17 +61,19 @@ const CartItemsList = () => {
         }
     ])
     return (
-        <div className='flex justify-center flex-col p-6 lg:justify-baseline gap-10 lg:gap-15'>
-            <h1 className='text-black font-bold text-5xl '>Panier</h1>
-            <div className='w-full flex flex-col lg:flex-row gap-10'>
-                <div className='flex lg:min-w-[60%] flex-col g-5 md:gap-12 w-full p-10 bg-black'>
-                    {data.map((item) => (
-                        <CartItem key={item.id} item={item} />
-                    ))}
+        <div className='max-w-7xl mx-auto'>
+            <div className='flex justify-center flex-col p-6 lg:justify-baseline gap-10 lg:gap-15'>
+                <h1 className='text-black font-bold text-5xl '>Panier</h1>
+                <div className='w-full flex flex-col sm:flex-row gap-10'>
+                    <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col g-5 md:gap-12 w-full p-10 border-2 rounded-2xl'>
+                        {data.map((item) => (
+                            <CartItem key={item.id} item={item} />
+                        ))}
 
-                </div>
-                <div className='bg-black w-full'>
-                    Total de commandes
+                    </div>
+                    <div className='border-2 rounded-2xl w-full'>
+                        Total de commandes
+                    </div>
                 </div>
             </div>
         </div>

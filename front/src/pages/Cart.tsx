@@ -1,9 +1,11 @@
 import CartItemsList from "../components/CartItems.tsx";
 
 const Cart = () => {
-  return <div>
+  return (
+    <div className="">
     <CartItemsList />
-  </div>;
+  </div>
+  );
 };
 
 export default Cart;

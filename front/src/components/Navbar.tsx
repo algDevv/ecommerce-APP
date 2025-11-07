@@ -3,8 +3,15 @@ import { Link, useLocation } from "react-router";
 import { useAuth } from "../Context/AuthContext";
 import { FiShoppingCart } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
+<<<<<<< HEAD
+=======
+
+  const naviguate = useNavigate();
+
+>>>>>>> 542be22 (feat(cart&checkout) - Ajout des types et des Composants pour la partie cart et debut du design de la page panier)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
@@ -16,6 +23,7 @@ const Navbar = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("isUserConnected");
+    naviguate("/");
   };
 
   const isActive = (path: string) => location.pathname === path;
