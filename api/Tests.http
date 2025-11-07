@@ -4,3 +4,20 @@
 
 ### Get All Products
 GET {{baseURL}}/products
+
+### Post Products
+POST {{baseURL}}/products
+Content-Type: application/json
+
+### Put Products
+PUT {{baseURL}}/products/tulipe-bleue
+Content-Type: application/json
+
+{
+  "name": "Marguerite Verte",
+  "price": 89.99
+}
+
+### Delete Products
+DELETE {{baseURL}}/products/marguerite-verte
+Content-Type: application/json
