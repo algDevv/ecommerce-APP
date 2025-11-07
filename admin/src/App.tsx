@@ -1,11 +1,13 @@
 import { Admin, LoginWithEmail, Resource } from "react-admin";
 import { Layout } from "./Layout";
+
 import dataProvider from "./providers/DataProvider";
-import { ProductsList } from "./resources/Products";
-import { ProductShow } from "./resources/ProductShow";
-import { ProductEdit } from "./resources/ProductEdit";
 import authProvider from "./providers/Authprovider";
-import MyLogin from "./components/Login";
+
+import { ProductsList } from "./resources/Products/Products";
+import { ProductShow } from "./resources/Products/ProductShow";
+import { ProductEdit } from "./resources/Products/ProductEdit";
+import { ProductCreate } from "./resources/Products/ProductCreate";
 
 export const App = () => (
   <Admin
@@ -17,6 +19,7 @@ export const App = () => (
   >
     <Resource
       name="products"
+      create={ProductCreate}
       list={ProductsList}
       show={ProductShow}
       edit={ProductEdit}

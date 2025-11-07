@@ -37,7 +37,7 @@ async function main() {
     },
   });
 
-  await prisma.user.create({
+  const user3 = await prisma.user.create({
     data: {
       email: "admin@admin.com",
       password: await argon2.hash('Azerty1234!'),

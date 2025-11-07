@@ -1,5 +1,5 @@
 import { List, Datagrid, TextField, DateField, NumberField } from "react-admin";
-import ActionsField from "../components/ActionsField";
+import ActionsField from "../../components/ActionsField";
 
 export const ProductsList = () => (
   <List>
