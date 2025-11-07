@@ -15,6 +15,10 @@ const Navbar = () => {
     setIsUserConnected(false);
     setUser(null);
     setToken("");
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    localStorage.removeItem("isUserConnected");
+
   };
 
   const isActive = (path: string) => location.pathname === path;

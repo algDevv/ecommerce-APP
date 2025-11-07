@@ -9,7 +9,7 @@ type AuthContextType = {
   user: User | null;
   token: string;
   isUserConnected: boolean;
-  setUser: React.Dispatch<React.SetStateAction<User | null>>,
+  setUser: (user: User | null) => void;
   setToken: React.Dispatch<React.SetStateAction<string>>,
   setIsUserConnected: React.Dispatch<React.SetStateAction<boolean>>
 
@@ -26,13 +26,20 @@ export default function AuthContextProvider({
   // état, effet…
 
 
-  const [user, setUser] = useState<User | null>(null);
-  const [token, setToken] = useState("");
-  const [isUserConnected, setIsUserConnected] = useState(false)
-
-
-  console.log(token);
-  console.log(user);
+  const [user, setUser] = useState<User | null>(() => {
+    const savedUser = localStorage.getItem("user")
+    return savedUser ? JSON.parse(savedUser) : null
+  });
+  const [token, setToken] = useState(() => {
+    const savedToken = localStorage.getItem("token")
+    return savedToken ? savedToken : ""
+  });
+  const [isUserConnected, setIsUserConnected] = useState(
+    () => {
+      const isUserSaved = localStorage.getItem("isUserConnected")
+      return isUserSaved ? JSON.parse(isUserSaved) : false
+    }
+  );
 
 
   const contextValues = {
@@ -43,6 +50,10 @@ export default function AuthContextProvider({
     setIsUserConnected,
     setToken
   };
+
+  console.log(token);
+  console.log(user);
+  console.log(isUserConnected);
 
   return (
     <AuthContext.Provider value={contextValues}>

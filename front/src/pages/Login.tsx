@@ -7,7 +7,7 @@ interface LoginProps {
   isAccCreated: boolean;
 }
 
-const Login = ({isAccCreated}: LoginProps) => {
+const Login = ({ isAccCreated }: LoginProps) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -43,6 +43,10 @@ const Login = ({isAccCreated}: LoginProps) => {
       setIsUserConnected(true);
       setToken(data.token.token);
 
+      localStorage.setItem("token", data.token.token);
+      localStorage.setItem("user", JSON.stringify(data.currentUser));
+      localStorage.setItem("isUserConnected", "true");
+
       setTimeout(() => {
         navigate("/");
       }, 800);
@@ -61,11 +65,11 @@ const Login = ({isAccCreated}: LoginProps) => {
     }
   };
 
-  useEffect(()=>{
-    if(showMessage)
-    setTimeout(() => {
-      setShowMessage(false);
-    }, 5000);
+  useEffect(() => {
+    if (showMessage)
+      setTimeout(() => {
+        setShowMessage(false);
+      }, 5000);
   })
 
   return (

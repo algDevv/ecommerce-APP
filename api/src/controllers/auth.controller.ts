@@ -72,7 +72,7 @@ export async function Login(req: Request, res: Response) {
     throw new UnauthorizedError("Password is not correct");
   }
 
-  const { accessToken } = GenerateToken(user);
+  const { accessToken } = GenerateToken(req, res, user);
 
   const userWithoutPassword = {
     email: user.email,
