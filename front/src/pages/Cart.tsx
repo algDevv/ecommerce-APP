@@ -1,7 +1,9 @@
-import React from "react";
+import CartItemsList from "../components/CartItems.tsx";
 
 const Cart = () => {
-  return <div>Cart</div>;
+  return <div>
+    <CartItemsList />
+  </div>;
 };
 
 export default Cart;

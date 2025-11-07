@@ -105,12 +105,16 @@ const Navbar = () => {
                     Déconnexion
                   </button>
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                    <FiShoppingCart className="w-5 h-5 cursor-pointer" />
+                    <Link to={"/cart"}>
+                      <FiShoppingCart className="w-5 h-5 cursor-pointer" />
+                    </Link>
                     <span className="absolute -top-2.5 left-3.5 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white ">
                       3
                     </span>
                   </div>
-                  <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  <Link to={"/profil"}>
+                    <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  </Link>
                 </div>
               ) : (
                 <Link to={"/auth/login"}>
@@ -124,7 +128,7 @@ const Navbar = () => {
             <div className="flex gap-4 justify-center items-center md:hidden">
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden rounded-lg hover:bg-gray-100 transition-colors"
+                className="md:hidden rounded-lg hover:bg-gray-100 cursor-pointer transition-colors"
                 aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
               >
                 <svg
@@ -153,12 +157,16 @@ const Navbar = () => {
               {isUserConnected && (
                 <div className="flex gap-3 justify-center items-center">
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                    <FiShoppingCart className="w-4 h-4 cursor-pointer" />
+                    <Link to={"/cart"}>
+                      <FiShoppingCart className="w-4 h-4 cursor-pointer" />
+                    </Link>
                     <span className="absolute -top-1.5 left-2.5 bg-amber-900 rounded-full w-3 h-3 flex items-center justify-center text-[0.6rem] text-white ">
                       3
                     </span>
                   </div>
-                  <FaUserCircle className="w-5 h-5 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  <Link to={"/profil"}>
+                    <FaUserCircle className="w-5 h-5 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  </Link>
                 </div>
               )}
             </div>

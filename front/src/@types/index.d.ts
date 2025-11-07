@@ -21,3 +21,23 @@ export type Product = {
     planting_country: string;
     stock: number;
 }
+
+export type CartItemType = {
+    id: string;
+    qty: number;
+    user_id: string;
+    product_id: string;
+    product: {
+        id: string;
+        name: string;
+        scientific_name: string;
+        description: string;
+        price: string;
+        picture: string;
+        species: string;
+        slug: string;
+        planting_country: string
+        stock: number;
+    };
+};
+
