@@ -9,5 +9,8 @@ productsRouter.get('/products', productsController.getAllProducts);
 // Get One :
 productsRouter.get('/products/:slug', productsController.getProductBySlug);
 
-// Post One :
+// Post :
 productsRouter.post("/products", productsController.createProduct);
+
+// Put :
+productsRouter.put("/products/:slug", productsController.updateProduct);

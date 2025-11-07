@@ -140,4 +140,18 @@ export const productsController = {
       throw new HttpClientError("Failed to create product", 500);
     }
   },
-};
+
+
+// PUT 
+  async updateProduct(req, res) {
+  try {
+    const { slug } = req.params;
+
+
+
+
+  }
+} catch (error) {
+  console.error(error);
+  throw new HttpClientError("Failed to update Product", 500);
+}}
