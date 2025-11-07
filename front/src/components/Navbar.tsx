@@ -8,7 +8,6 @@ const Navbar = () => {
 
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth()
 
   const handleLogout = () => {
@@ -22,6 +21,8 @@ const Navbar = () => {
   };
 
   const isActive = (path: string) => location.pathname === path;
+
+  console.log(isUserConnected)
 
   return (
     <>
@@ -147,13 +148,17 @@ const Navbar = () => {
                   )}
                 </svg>
               </button>
-              <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                <FiShoppingCart className="w-4 h-4 cursor-pointer" />
-                <span className="absolute -top-1.5 left-2.5 bg-amber-900 rounded-full w-3 h-3 flex items-center justify-center text-[0.6rem] text-white ">
-                  3
-                </span>
-              </div>
-              <FaUserCircle className="w-5 h-5 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+              {isUserConnected && (
+                <div className="flex gap-3 justify-center items-center">
+                  <div className="relative hover:-translate-y-0.5 transition-all duration-150">
+                    <FiShoppingCart className="w-4 h-4 cursor-pointer" />
+                    <span className="absolute -top-1.5 left-2.5 bg-amber-900 rounded-full w-3 h-3 flex items-center justify-center text-[0.6rem] text-white ">
+                      3
+                    </span>
+                  </div>
+                  <FaUserCircle className="w-5 h-5 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                </div>
+              )}
             </div>
           </div>
         </div>
