@@ -1,15 +1,20 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
 import { useAuth } from "../Context/AuthContext";
 import Loader from "../utils/Loader";
 
-const Login = () => {
+interface LoginProps {
+  isAccCreated: boolean;
+}
+
+const Login = ({isAccCreated}: LoginProps) => {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>();
   const { token, user, setUser, setIsUserConnected, setToken } = useAuth();
+  const [showMessage, setShowMessage] = useState(isAccCreated)
 
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -56,11 +61,23 @@ const Login = () => {
     }
   };
 
+  useEffect(()=>{
+    if(showMessage)
+    setTimeout(() => {
+      setShowMessage(false);
+    }, 5000);
+  })
+
   return (
     <div className="max-w-[500px] mx-auto my-30">
       {
         isLoading && <Loader />
       }
+      {showMessage && (
+        <div className="absolute -top-10 left-0  transform translate-y-10 w-full py-2 text-center bg-(--green-dark) text-white text-sm">
+          Votre compte a été créé avec succès ✅. Veuillez vous connecter.
+        </div>
+      )}
       {!isLoading && <div className="bg-white rounded-lg shadow-md p-8 mx-6">
         <h2 className="text-2xl font-bold text-gray-900 mb-6 text-center">
           Connexion
