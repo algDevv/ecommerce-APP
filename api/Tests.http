@@ -5,7 +5,6 @@
 ### Get All Products
 GET {{baseURL}}/products
 
-// Post Product
+### Post Products
 POST {{baseURL}}/products
 Content-Type: application/json
-

@@ -1,18 +1,20 @@
+import * as z from "zod";
 import { HttpClientError } from "../lib/error";
 import { prisma } from "../models/index.ts";
+import { createProductSchema } from "../schemas/products.schema.ts";
+import slugify from "slugify";
 
 export const productsController = {
+  // GetALL
 
-// GetALL
-
-    async getAllProducts(req, res) {
+  async getAllProducts(req, res) {
     try {
       // 🔹 Récupération des paramètres de requête
       const {
-        sort = "name",        // champ de tri par défaut
-        order = "asc",        // asc | desc
-        page = "1",           // numéro de page
-        limit = "20",         // produits par page (par défaut 20)
+        sort = "name", // champ de tri par défaut
+        order = "asc", // asc | desc
+        page = "1", // numéro de page
+        limit = "20", // produits par page (par défaut 20)
       } = req.query;
 
       // 🔹 Calcul des bornes de pagination
@@ -33,7 +35,9 @@ export const productsController = {
       // 🔹 Requête principale Prisma
       const [products, total] = await Promise.all([
         prisma.product.findMany({
-          orderBy: { [sortField]: order.toLowerCase() === "desc" ? "desc" : "asc" },
+          orderBy: {
+            [sortField]: order.toLowerCase() === "desc" ? "desc" : "asc",
+          },
           skip,
           take,
         }),
@@ -44,7 +48,10 @@ export const productsController = {
       const totalPages = Math.ceil(total / take);
 
       // Ajout d'entête permettant a React Admin de calculer le nombre de page
-      res.set("Content-Range", `products 0-${products.length - 1}/${products.length}`);
+      res.set(
+        "Content-Range",
+        `products 0-${products.length - 1}/${products.length}`
+      );
       res.set("Access-Control-Expose-Headers", "Content-Range");
 
       res.status(200).json({
@@ -56,73 +63,81 @@ export const productsController = {
         order: order.toLowerCase(),
         data: products,
       });
-
     } catch (error) {
       console.error(error);
       throw new HttpClientError("Failed to fetch products", 500);
     }
   },
 
-// Get One
+  // Get One
 
-    async getProductBySlug(req, res) {
-        try {
-            const { slug } = req.params;
-            const product = await prisma.product.findUnique({
-                where: { slug },
-            });
+  async getProductBySlug(req, res) {
+    try {
+      const { slug } = req.params;
+      const product = await prisma.product.findUnique({
+        where: { slug },
+      });
 
-            if (!product) {
-                throw new HttpClientError("Product not found", 404);
-            }
+      if (!product) {
+        throw new HttpClientError("Product not found", 404);
+      }
 
-            res.status(200).json(product);
+      res.status(200).json(product);
+    } catch (error) {
+      throw new HttpClientError("Failed to fetch product", 500);
+    }
+  },
 
-        } catch (error) {
-            throw new HttpClientError("Failed to fetch product", 500);
-        }
-    },
+  // Post
+  async createProduct(req, res) {
+    try {
+      const validatedData = createProductSchema.parse(req.body);
 
+      const {
+        name,
+        price,
+        scientific_name,
+        description,
+        picture,
+        species,
+        planting_country,
+        stock,
+      } = validatedData;
 
-};
+      const slug = slugify(name)
 
-// Post 
-async createProduct(req, res) {
-  try {
-    const {
-      name,
-      price,
-      scientific_name,
-      description,
-      picture,
-      species,
-      planting_country,
-      stock,
- } = req.body;
- if (!name || !price) {
-  throw new HttpClientError("Name and price are required", 400);
-}
-const slug = name
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/(^-|-$)/g, ''); 
-    const product = await prisma.product.create({
-      data: {
-         name,
-         scientific_name,
-         description,
-         price : parseFloat(price),
-         picture,
-         species,
-         slug,
-         planting_country,
-         stock: stock ? parseInt(stock) : 0,
-      },
-  });
-  res.status(201).json(product);
-
-  } catch (error) {
+      const product = await prisma.product.create({
+        data: {
+          name,
+          scientific_name,
+          description,
+          price,
+          picture,
+          species,
+          slug,
+          planting_country,
+          stock: stock ?? 0,
+        },
+      });
+      res.status(201).json(product);
+    } catch (error) {
       console.error(error);
+      
+      // Erreur Validation Zod
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({
+          message: "Validation error",
+          errors: error.issues,
+        });
+      }
+      // Erreur de slug déjà existant
+      if (error.code === "P2002") {
+        return res.status(409).json({
+          message: "A product with this name already exists",
+          field: error.meta?.target,
+        });
+      }
       throw new HttpClientError("Failed to create product", 500);
-  }
-}
+    }
+  },
+};
