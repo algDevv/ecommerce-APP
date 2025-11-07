@@ -2,9 +2,9 @@ export type User = {
     email: string,
     firstname: string,
     lastname: string,
-    phone: null,
-    address: null,
-    city: null,
-    postcode: null,
-    country: null
+    phone: string?,
+    address: string?,
+    city: string?,
+    postcode: string?,
+    country: string?
 }

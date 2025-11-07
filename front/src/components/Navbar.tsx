@@ -8,7 +8,7 @@ const Navbar = () => {
 
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  // const location = useLocation();
+  
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth()
 
   const handleLogout = () => {

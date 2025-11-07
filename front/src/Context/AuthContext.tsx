@@ -22,8 +22,6 @@ export default function AuthContextProvider({
   children,
 }: AuthContextProviderProps) {
 
-  // VALEURS À CALCULER, DÉFINIR POUR LES DIFFUSER
-  // état, effet…
 
 
   const [user, setUser] = useState<User | null>(() => {
@@ -64,14 +62,12 @@ export default function AuthContextProvider({
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  // type AuthContextType | undefined
 
   if (!context) {
-    //type undefined
     throw new Error(
       'useAuth doit être utilisé dans AuthContextProvider',
     );
   }
 
-  return context;  // type AuthContextType
+  return context;
 }
