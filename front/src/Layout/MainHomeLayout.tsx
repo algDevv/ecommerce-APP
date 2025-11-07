@@ -8,10 +8,10 @@ import FooterMain from "../components/FooterMain";
 const MainHomeLayout = () => {
   return (
     <div className="min-h-screen flex flex-col justify-between">
-      <header>
+      <header className="absolute top-0 left-0 right-0 z-50 bg-transparent">
         <NavBar />
       </header>
-      <main className="flex-1 pt-20">
+      <main>
         <Outlet />
       </main>
       <FooterMain />

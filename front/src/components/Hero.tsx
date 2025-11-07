@@ -1,0 +1,77 @@
+import { motion, useAnimation } from "framer-motion";
+import { useEffect } from "react";
+
+const TypewriterText = ({ text, className, delay = 0, duration = 2 }) => {
+  const controls = useAnimation();
+
+  useEffect(() => {
+    const animateText = async () => {
+      await new Promise((resolve) => setTimeout(resolve, delay * 1000));
+      await controls.start({
+        width: "100%",
+        transition: { duration, ease: "easeInOut" },
+      });
+    };
+
+    animateText();
+  }, [controls, delay, duration]);
+
+  return (
+    <div className="relative inline-block">
+      <span className={`${className} invisible`}>{text}</span>
+      <motion.div
+        className={`absolute top-0 left-0 overflow-hidden ${className}`}
+        initial={{ width: "0%" }}
+        animate={controls}
+      >
+        {text}
+      </motion.div>
+    </div>
+  );
+};
+
+const Hero = () => {
+  return (
+    <section className="h-screen bg-[url('/images/hero-background.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center relative">
+      <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/60"></div>
+      <div className="relative z-10 text-center text-white px-4 max-w-4xl">
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4">
+          <TypewriterText
+            text="GreenRoots"
+            className="bg-gradient-to-r from-green-700 via-green-950 to-green-700 bg-clip-text text-transparent"
+            delay={0.5}
+            duration={1.5}
+          />
+        </h1>
+        <motion.p
+          className="text-lg md:text-xl mb-8 opacity-90"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 0.9 }}
+          transition={{ delay: 2, duration: 1 }}
+        >
+          🌳 Ensemble, plantons les racines d'un futur durable 🌳
+        </motion.p>
+        <motion.div
+          className="text-sm"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 3, duration: 0.8 }}
+        >
+          <motion.button
+            className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg"
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 10px 25px rgba(0,0,0,0.2)",
+            }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 300 }}
+          >
+            Commencer
+          </motion.button>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;

@@ -1,5 +1,11 @@
-const Home = () => {
-  return <div></div>;
-};
+import Hero from "../components/Hero"
 
-export default Home;
+const Home = () => {
+  return (
+    <div>
+      <Hero />
+    </div>
+  )
+}
+
+export default Home

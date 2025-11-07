@@ -23,21 +23,21 @@ const Navbar = () => {
   const isActive = (path: string) => location.pathname === path;
   return (
     <>
-      <nav className="bg-white border-b border-gray-200">
+      <nav>
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" className="flex items-center space-x-2 group">
-              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
+              <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300 active:scale-95">
                 <span className="text-white font-bold text-lg">G</span>
               </div>
-              <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors">
+              <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors active:scale-95">
                 GreenRoots
               </span>
             </Link>
 
             {/* Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-10">
               <Link
                 to="/"
                 className={`text-sm font-medium transition-colors relative group ${isActive("/")
@@ -89,30 +89,20 @@ const Navbar = () => {
 
             {/* Bouton avec condition - caché sur mobile */}
             <div className="hidden md:block">
-              {isUserConnected ? (
-                <div className="flex justify-center gap-5 items-center p-5">
-                  <button
-                    onClick={handleLogout}
-                    className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white cursor-pointer text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
-                  >
-                    Déconnexion
-                  </button>
-                  <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                    <FiShoppingCart className="w-5 h-5 cursor-pointer" />
-                    <span className="absolute -top-2.5 left-3.5 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white ">
-                      3
-                    </span>
-                  </div>
-                  <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
-                </div>
+              {isConnected ? (
+                <button
+                  onClick={handleLogout}
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200 active:scale-95"
+                >
+                  Déconnexion
+                </button>
               ) : (
-                <Link to={"/auth/login"}>
-                  <button
-                    className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm cursor-pointer font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200"
-                  >
-                    Connexion
-                  </button>
-                </Link>
+                <button
+                  onClick={handleLoginClick}
+                  className="min-w-[140px] px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium rounded-lg hover:bg-green-800 hover:scale-105 transition-all duration-200 active:scale-95"
+                >
+                  Connexion
+                </button>
               )}
             </div>
             {/* Bouton hamburger mobile */}
