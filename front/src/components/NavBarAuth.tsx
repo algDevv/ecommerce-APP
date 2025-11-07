@@ -1,8 +1,13 @@
-import { Link, Outlet, useLocation } from "react-router";
+import { Link, useLocation } from "react-router";
 
 const AuthLayout = () => {
+
+
   const location = useLocation();
+
   const isLogin = location.pathname === "/auth/login";
+  const isRegister = location.pathname === "/auth/register";
+
 
   return (
     <div className="bg-gray-50">
@@ -21,36 +26,29 @@ const AuthLayout = () => {
             </Link>
           </div>
 
-          
+
           <div className="flex justify-center space-x-4">
             <Link
               to="/auth/login"
-              className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                isLogin
-                  ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
+              
+              className={`px-6 py-2 font-medium rounded-lg transition-colors ${!isLogin
+                ? "text-gray-600 hover:bg-gray-100 "
+                : "bg-(--green-dark) text-white"
+                }`}
             >
               Connexion
             </Link>
             <Link
               to="/auth/register"
-              className={`px-6 py-2 font-medium rounded-lg transition-colors ${
-                !isLogin
-                  ? "bg-gradient-to-br from-green-700 to-green-900 text-white"
-                  : "text-gray-600 hover:bg-gray-100"
-              }`}
+              
+              className={`px-6 py-2 font-medium rounded-lg transition-colors ${!isRegister ? "text-gray-600 hover:bg-gray-100" : "bg-(--green-dark) text-white"
+                }`}
             >
               Inscription
             </Link>
           </div>
         </div>
       </nav>
-
-      {/* Contenu : Login ou Register
-      <main className="py-12">
-        <Outlet />
-      </main> */}
     </div>
   );
 };

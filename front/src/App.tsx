@@ -4,7 +4,7 @@ import Home from "./pages/Home";
 import Profil from "./pages/Profil";
 import Order from "./pages/Order";
 import Login from "./pages/Login";
-import Register from "./pages/Register";
+import RegisterPage from "./pages/RegisterPage";
 import Checkout from "./pages/Checkout";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
@@ -16,30 +16,36 @@ import Story from "./pages/Story";
 
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
+import { useState } from "react";
 
 const App = () => {
+
+  const [isValideMessage, setIsValideMessage] = useState(false)
+
   return (
     <>
-      <Routes>
-        <Route path="/" element={<MainHomeLayout />}>
-          <Route index element={<Home />} />
-          <Route path="profil" element={<Profil />} />
-          <Route path="profil/order/:orderId" element={<Order/>} />
-          <Route path="products" element={<Products />} />
-          <Route path="products/:slug" element={<Product />} />
-          <Route path="cart" element={<Cart />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="our-story" element={<Story />} />
-        </Route>
+      <div className="relative">
+        <Routes>
+          <Route path="/" element={<MainHomeLayout />}>
+            <Route index element={<Home />} />
+            <Route path="profil" element={<Profil />} />
+            <Route path="profil/order/:orderId" element={<Order />} />
+            <Route path="products" element={<Products />} />
+            <Route path="products/:slug" element={<Product />} />
+            <Route path="cart" element={<Cart />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="our-story" element={<Story />} />
+          </Route>
 
-        <Route path="/auth" element={<AuthLayout />}>
-          <Route path="register" element={<Register />} />
-          <Route path="login" element={<Login />} />
-        </Route>
-        <Route path="/checkout" element={<Checkout />} />
+          <Route path="/auth" element={<AuthLayout />}>
+            <Route path="register" element={<RegisterPage setisAccCreated={setIsValideMessage} />} />
+            <Route path="login" element={<Login isAccCreated={isValideMessage} />} />
+          </Route>
+          <Route path="/checkout" element={<Checkout />} />
 
-        <Route path="/404" element={<ErrorPage />} />
-      </Routes>
+          <Route path="/404" element={<ErrorPage />} />
+        </Routes>
+      </div>
     </>
   );
 };
