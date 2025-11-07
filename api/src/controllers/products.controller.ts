@@ -13,10 +13,10 @@ export const productsController = {
     try {
       // 🔹 Récupération des paramètres de requête
       const {
-        sort = "name", // champ de tri par défaut
-        order = "asc", // asc | desc
-        page = "1", // numéro de page
-        limit = "20", // produits par page (par défaut 20)
+        sort = "name",        // champ de tri par défaut
+        order = "asc",        // asc | desc
+        page = "1",           // numéro de page
+        limit = "12",         // produits par page (par défaut 12)
       } = req.query;
 
       // 🔹 Calcul des bornes de pagination
