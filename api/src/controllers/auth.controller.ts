@@ -58,7 +58,6 @@ export async function Login(req: Request, res: Response) {
   })
 
   const { email, password } = await loginUserBodySchema.parseAsync(req.body);
-  console.log(email, password)
 
   const user = await prisma.user.findFirst({ where: { email } })
 

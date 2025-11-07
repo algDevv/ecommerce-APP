@@ -37,6 +37,21 @@ async function main() {
     },
   });
 
+  await prisma.user.create({
+    data: {
+      email: "admin@admin.com",
+      password: await argon2.hash('Azerty1234!'),
+      role: "admin",
+      firstname: "admin",
+      lastname: "admin",
+      phone: "0623335830",
+      address: "1 Arc de Triomphe place de l'étoile",
+      city: "Marseille",
+      postcode: "13000",
+      country: "France"
+    }
+  })
+
   // -------------------------
   // 2. Products
   // -------------------------
