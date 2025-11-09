@@ -90,7 +90,7 @@ const Hero = ({ onAnimationComplete }: HeroProps) => {
             className="text-sm"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 3, duration: 0.8 }}
+            transition={{ delay: 1.5, duration: 0.8 }}
             onAnimationComplete={onAnimationComplete}
           >
             <motion.button
