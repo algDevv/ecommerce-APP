@@ -31,7 +31,7 @@ const Navbar = () => {
               <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
                 <span className="text-white font-bold text-lg">G</span>
               </div>
-              <span className="text-xl font-bold text-gray-900 group-hover:text-green-700 transition-colors">
+              <span className="text-xl font-bold text-white group-hover:text-green-700 transition-colors">
                 GreenRoots
               </span>
             </Link>
@@ -43,7 +43,7 @@ const Navbar = () => {
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/")
                     ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
+                    : "text-white hover:text-green-700"
                 }`}
               >
                 Accueil
@@ -61,7 +61,7 @@ const Navbar = () => {
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/product")
                     ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
+                    : "text-white hover:text-green-700"
                 }`}
               >
                 Nos Arbres
@@ -79,7 +79,7 @@ const Navbar = () => {
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/contact")
                     ? "text-green-700"
-                    : "text-gray-600 hover:text-green-700"
+                    : "text-white hover:text-green-700"
                 }`}
               >
                 Contact
@@ -184,7 +184,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/")
                       ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
+                      : "text-white hover:bg-gray-50"
                   }`}
                 >
                   Accueil
@@ -195,7 +195,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/products")
                       ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
+                      : "text-white hover:bg-gray-50"
                   }`}
                 >
                   Produits
@@ -206,7 +206,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/contact")
                       ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
+                      : "text-white hover:bg-gray-50"
                   }`}
                 >
                   Contact

@@ -8,7 +8,12 @@ interface TypewriterTextProps {
   duration?: number;
 }
 
-const TypewriterText = ({ text, className, delay = 0, duration = 2 }: TypewriterTextProps) => {
+const TypewriterText = ({
+  text,
+  className,
+  delay = 0,
+  duration = 2,
+}: TypewriterTextProps) => {
   const controls = useAnimation();
 
   useEffect(() => {
@@ -39,9 +44,22 @@ const TypewriterText = ({ text, className, delay = 0, duration = 2 }: Typewriter
 
 const Hero = () => {
   return (
-    // TODO , DOSSIER ASSET IMAGE DANS API
-    <section className="h-[50vh] bg-[url('/images/hero-background.jpg')] bg-cover bg-center bg-no-repeat flex items-center justify-center relative">
-      <div className="absolute inset-0 bg-gradient-to-b from-black/30 to-black/60"></div>
+    <section className="h-[50vh] relative flex items-center justify-center overflow-hidden">
+      {/* Image de fond */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{
+          backgroundImage:
+            "url('https://images.unsplash.com/photo-1529027467590-53b96b2a71a2?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1200')",
+        }}
+      ></div>
+
+      {/* Overlay vert */}
+      <div className="absolute inset-0 bg-green-950/30"></div>
+
+      
+
+      {/* Contenu */}
       <div className="relative z-10 text-center text-white px-4 max-w-4xl">
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4">
           <TypewriterText
