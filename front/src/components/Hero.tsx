@@ -40,17 +40,17 @@ const Hero = () => {
           <TypewriterText
             text="GreenRoots"
             className="bg-gradient-to-r from-green-700 via-green-950 to-green-700 bg-clip-text text-transparent"
-            delay={0.5}
+            delay={0}
             duration={1.5}
           />
         </h1>
         <motion.p
           className="text-lg md:text-xl mb-8 opacity-90"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 0.9 }}
-          transition={{ delay: 2, duration: 1 }}
+          animate={{ opacity: 2 }}
+          transition={{ delay: 1.5, duration: 1 }}
         >
-          🌳 Ensemble, plantons les racines d'un futur durable 🌳
+         <span className="block md:inline">Ensemble,</span> plantons les racines d'un futur durable.
         </motion.p>
         <motion.div
           className="text-sm"
