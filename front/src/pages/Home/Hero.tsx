@@ -57,11 +57,9 @@ const Hero = () => {
       {/* Overlay vert */}
       <div className="absolute inset-0 bg-green-950/30"></div>
 
-      
-
       {/* Contenu */}
       <div className="relative z-10 text-center text-white px-4 max-w-4xl">
-        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4">
+        <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4 drop-shadow-text">
           <TypewriterText
             text="GreenRoots"
             className="bg-gradient-to-r from-green-700 via-green-950 to-green-700 bg-clip-text text-transparent"
@@ -71,6 +69,7 @@ const Hero = () => {
         </h1>
         <motion.p
           className="text-lg md:text-xl mb-8 opacity-90"
+          style={{ textShadow: "0 4px 12px rgba(0, 0, 0, 0.6)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 2 }}
           transition={{ delay: 1.5, duration: 1 }}
