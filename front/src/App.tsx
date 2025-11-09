@@ -1,6 +1,6 @@
 import { Routes, Route } from "react-router";
 import "./index.css";
-import Home from "./pages/Home";
+import Home from "./pages/Home/Home";
 import Profil from "./pages/Profil";
 import Order from "./pages/Order";
 import Login from "./pages/Login";
@@ -13,14 +13,12 @@ import Contact from "./pages/Contact";
 import ErrorPage from "./pages/ErrorPage";
 import Story from "./pages/Story";
 
-
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
 
 const App = () => {
-
-  const [isValideMessage, setIsValideMessage] = useState(false)
+  const [isValideMessage, setIsValideMessage] = useState(false);
 
   return (
     <>
@@ -38,8 +36,14 @@ const App = () => {
           </Route>
 
           <Route path="/auth" element={<AuthLayout />}>
-            <Route path="register" element={<RegisterPage setisAccCreated={setIsValideMessage} />} />
-            <Route path="login" element={<Login isAccCreated={isValideMessage} />} />
+            <Route
+              path="register"
+              element={<RegisterPage setisAccCreated={setIsValideMessage} />}
+            />
+            <Route
+              path="login"
+              element={<Login isAccCreated={isValideMessage} />}
+            />
           </Route>
           <Route path="/checkout" element={<Checkout />} />
 

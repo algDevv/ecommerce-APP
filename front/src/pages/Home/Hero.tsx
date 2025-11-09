@@ -1,7 +1,14 @@
 import { motion, useAnimation } from "framer-motion";
 import { useEffect } from "react";
 
-const TypewriterText = ({ text, className, delay = 0, duration = 2 }) => {
+interface TypewriterTextProps {
+  text: string;
+  className: string;
+  delay?: number;
+  duration?: number;
+}
+
+const TypewriterText = ({ text, className, delay = 0, duration = 2 }: TypewriterTextProps) => {
   const controls = useAnimation();
 
   useEffect(() => {
@@ -50,7 +57,8 @@ const Hero = () => {
           animate={{ opacity: 2 }}
           transition={{ delay: 1.5, duration: 1 }}
         >
-         <span className="block md:inline">Ensemble,</span> plantons les racines d'un futur durable.
+          <span className="block md:inline">Ensemble,</span> plantons les
+          racines d'un futur durable.
         </motion.p>
         <motion.div
           className="text-sm"
