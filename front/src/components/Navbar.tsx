@@ -45,6 +45,7 @@ const Navbar = () => {
                     ? "text-green-700"
                     : "text-white hover:text-green-700"
                 }`}
+                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
               >
                 Accueil
                 <span
@@ -63,6 +64,7 @@ const Navbar = () => {
                     ? "text-green-700"
                     : "text-white hover:text-green-700"
                 }`}
+                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
               >
                 Nos Arbres
                 <span
@@ -81,6 +83,7 @@ const Navbar = () => {
                     ? "text-green-700"
                     : "text-white hover:text-green-700"
                 }`}
+                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
               >
                 Contact
                 <span
@@ -92,7 +95,6 @@ const Navbar = () => {
                 ></span>
               </Link>
             </div>
-
             {/* Bouton avec condition - caché sur mobile */}
             <div className="hidden md:block">
               {isUserConnected ? (
