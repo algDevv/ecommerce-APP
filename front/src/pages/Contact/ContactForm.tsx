@@ -51,7 +51,7 @@ const ContactForm = () => {
               name="nom"
               value={formData.nom}
               onChange={handleChange}
-              placeholder="Boris"
+              placeholder="Ivankov"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
               required
             />
@@ -70,7 +70,7 @@ const ContactForm = () => {
               name="prenom"
               value={formData.prenom}
               onChange={handleChange}
-              placeholder="Boriss"
+              placeholder="Boris"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
               required
             />
@@ -91,7 +91,7 @@ const ContactForm = () => {
             name="email"
             value={formData.email}
             onChange={handleChange}
-            placeholder="boris.boriss@example.com"
+            placeholder="boris.ivankov@example.com"
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
             required
           />
