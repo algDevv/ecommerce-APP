@@ -5,10 +5,8 @@ import { FiShoppingCart } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
 
 const Navbar = () => {
-
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth()
+  const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
 
   const handleLogout = () => {
     setIsUserConnected(false);
@@ -17,10 +15,10 @@ const Navbar = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("isUserConnected");
-
   };
 
   const isActive = (path: string) => location.pathname === path;
+
   return (
     <>
       <nav>
@@ -186,7 +184,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/")
                       ? "bg-green-50 text-green-700"
-                      : "text-white hover:bg-gray-50"
+                      : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   Accueil
@@ -197,7 +195,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/products")
                       ? "bg-green-50 text-green-700"
-                      : "text-white hover:bg-gray-50"
+                      : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   Produits
@@ -208,7 +206,7 @@ const Navbar = () => {
                   className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
                     isActive("/contact")
                       ? "bg-green-50 text-green-700"
-                      : "text-white hover:bg-gray-50"
+                      : "text-gray-700 hover:bg-gray-50"
                   }`}
                 >
                   Contact

@@ -6,15 +6,15 @@ import HomeRootsSection from "./HomeRootsSection";
 
 const Home = () => {
   const [heroAnimationComplete, setHeroAnimationComplete] =
-    useState<boolean>(false);
+    useState(false);
 
   return (
-    <>
+    <div className="overflow-x-hidden">
       <Hero onAnimationComplete={() => setHeroAnimationComplete(true)} />
       <HomeTreesSection startAnimation={heroAnimationComplete} />
       <HomeStorySection />
       <HomeRootsSection />
-    </>
+    </div>
   );
 };
 
