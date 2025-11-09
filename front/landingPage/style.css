@@ -1,9 +1,9 @@
 /* Variable */
 :root {
-    --bg: #e8ddd0;
+    --bg: #FFF;
     --white: #fff;
-    --green: #0d572d;
-    --green-dark: #0d572d;
+    --green: #15803d; /* green-700 */
+    --green-dark: #052e16; /* green-950 */
     --gray-light: #f3f4f6;
 }
 
@@ -35,8 +35,11 @@ body {
     left: 2rem;
     font-size: 1.5rem;
     font-weight: 700;
-    color: var(--green);
-    background: none;
+    background: linear-gradient(to bottom right, var(--green), var(--green-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
     border: none;
     cursor: pointer;
     transition: all 0.3s;
@@ -44,8 +47,64 @@ body {
 }
 
 .logo:hover {
-    color: var(--green-dark);
     transform: scale(1.05);
+}
+
+/* Logo avec carré et texte */
+.logo-link {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    z-index: 100;
+}
+
+.logo-square {
+    width: 2rem;
+    height: 2rem;
+    background: linear-gradient(to bottom right, var(--green), var(--green-dark));
+    border-radius: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s;
+}
+
+.logo-link:hover .logo-square {
+    transform: rotate(12deg);
+}
+
+.logo-letter {
+    color: white;
+    font-weight: 700;
+    font-size: 1.125rem;
+}
+
+.logo-text {
+    font-size: 1.25rem;
+    font-weight: 700;
+    background: linear-gradient(to bottom right, var(--green), var(--green-dark));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    transition: all 0.3s;
+}
+
+/* Responsive mobile */
+@media (max-width: 768px) {
+    .logo-link {
+        top: 0.75rem;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .logo-link:hover .logo-square {
+        transform: translateX(-50%) rotate(12deg);
+    }
 }
 
 /* Hero Section */
@@ -58,7 +117,6 @@ body {
     padding: 4rem;
     margin-top: 3rem;
     text-align: center;
-    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
     max-width: 2000px;
     width: 100%;
     position: relative;
@@ -69,25 +127,26 @@ body {
     content: '';
     position: absolute;
     inset: 0;
-    background: rgba(255, 255, 255, 0.323);
+    background: rgba(255, 255, 255, 0);
     z-index: 1;
 }
 
 .hero h1 {
     font-size: 3rem;
-    color: #1f2937;
+    color: #ffffff;
     margin-bottom: 2rem;
     font-weight: 700;
     position: relative;
     z-index: 2;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
 }
 
 .btn-primary {
-    background: var(--green);
+    background: linear-gradient(to bottom right, var(--green), var(--green-dark));
     color: white;
     border: none;
     padding: 0.75rem 2rem;
-    border-radius: 50px;
+    border-radius: 0.5rem; /* rounded-lg = 8px */
     font-size: 0.875rem;
     font-weight: 600;
     cursor: pointer;
@@ -97,7 +156,6 @@ body {
 }
 
 .btn-primary:hover {
-    background: var(--green-dark);
     transform: scale(1.05);
 }
 
@@ -146,7 +204,7 @@ body {
     display: block;
     background: var(--white);
     padding: 1.5rem;
-    border-radius: 30px;
+    border-radius: 1rem; /* rounded-2xl = 16px */
     border: 2px solid transparent;
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
     transition: all 0.3s;
@@ -161,16 +219,16 @@ body {
     width: 100%;
     aspect-ratio: 3 / 4;
     object-fit: cover;
-    border-radius: 20px;
+    border-radius: 0.75rem; /* rounded-xl = 12px */
     margin-bottom: 1rem;
 }
 
 .card-button {
-    background: var(--green);
+    background: linear-gradient(to bottom right, var(--green), var(--green-dark));
     color: white;
     border: none;
     padding: 0.5rem 1.25rem;
-    border-radius: 50px;
+    border-radius: 0.5rem; /* rounded-lg = 8px */
     font-size: 1rem;
     font-weight: 600;
     cursor: pointer;
@@ -179,14 +237,14 @@ body {
 }
 
 .card-button:hover {
-    background: var(--green-dark);
+    transform: scale(1.05);
 }
 
 /* Définition des arbres (h2) */
 .card-link h2 {
     background: rgba(22, 101, 52, 0.05);
     padding: 0.75rem;
-    border-radius: 15px;
+    border-radius: 0.5rem; /* rounded-lg = 8px */
     margin-top: 0.75rem;
     color: #374151;
     font-size: 1rem;
@@ -304,7 +362,7 @@ body {
     .card-image {
         aspect-ratio: 3 / 4;
         margin-bottom: 0.75rem;
-        border-radius: 15px;
+        border-radius: 0.75rem; /* rounded-xl */
     }
     
     .card-button {
