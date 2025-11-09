@@ -1,12 +1,13 @@
+import { useState } from "react";
 import Hero from "./Hero";
 import HomeTreesSection from "./HomeTreesSection";
 import HomeStorySection from "./HomeStorySection";
 import HomeRootsSection from "./HomeRootsSection";
-import { useState } from "react";
 
 const Home = () => {
-  const [heroAnimationComplete, setHeroAnimationComplete] = useState(false);
-  
+  const [heroAnimationComplete, setHeroAnimationComplete] =
+    useState<boolean>(false);
+
   return (
     <>
       <Hero onAnimationComplete={() => setHeroAnimationComplete(true)} />
