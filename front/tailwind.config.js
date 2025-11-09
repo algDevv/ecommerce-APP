@@ -12,6 +12,9 @@ export default {
         backgroundImage: {
           "hero-pattern":
             "url('https://images.unsplash.com/photo-1529027467590-53b96b2a71a2?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1200')",
+          dropShadow: {
+            text: "0 4px 12px rgba(0, 0, 0, 0.5)",
+          },
         },
       },
     },
