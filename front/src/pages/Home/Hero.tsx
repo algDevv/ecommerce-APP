@@ -73,7 +73,7 @@ const Hero = ({ onAnimationComplete }: HeroProps) => {
             text="GreenRoots"
             className=" text-white bg-clip-text"
             delay={0}
-            duration={1.5}
+            duration={1}
           />
         </h1>
         <motion.p
@@ -81,7 +81,7 @@ const Hero = ({ onAnimationComplete }: HeroProps) => {
           style={{ textShadow: "0 4px 12px rgba(0, 0, 0, 0.6)" }}
           initial={{ opacity: 0 }}
           animate={{ opacity: 2 }}
-          transition={{ delay: 1.5, duration: 1 }}
+          transition={{ delay: 1, duration: 1 }}
         >
           <span className="block md:inline">Ensemble,</span> plantons les
           racines d'un futur durable.
@@ -90,7 +90,7 @@ const Hero = ({ onAnimationComplete }: HeroProps) => {
           className="text-sm"
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 2, duration: 0.8 }}
+          transition={{ delay: 1.2, duration: 0.8 }}
           onAnimationComplete={onAnimationComplete}
         >
           <motion.button
