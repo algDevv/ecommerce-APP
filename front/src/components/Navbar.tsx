@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import { useAuth } from "../Context/AuthContext";
 import { FiShoppingCart } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
 
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
 
   const handleLogout = () => {
@@ -58,7 +59,7 @@ const Navbar = () => {
               <Link
                 to="/products"
                 className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/product")
+                  isActive("/products")
                     ? "text-green-700"
                     : "text-white hover:text-green-700"
                 }`}
