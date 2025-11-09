@@ -50,7 +50,7 @@ const Hero = () => {
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
           backgroundImage:
-            "url('https://images.unsplash.com/photo-1529027467590-53b96b2a71a2?ixlib=rb-4.1.0&auto=format&fit=crop&q=80&w=1200')",
+            "url('https://images.unsplash.com/photo-1715614412216-244d0dfc4bde?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2076')",
         }}
       ></div>
 
@@ -62,7 +62,7 @@ const Hero = () => {
         <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight flex justify-center items-center space-x-4 drop-shadow-text">
           <TypewriterText
             text="GreenRoots"
-            className="bg-gradient-to-r from-green-700 via-green-950 to-green-700 bg-clip-text text-transparent"
+            className=" text-white bg-clip-text"
             delay={0}
             duration={1.5}
           />
