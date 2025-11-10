@@ -106,8 +106,8 @@ const CartItemsList = () => {
                                 <CartItem key={item.id} item={item} />)
                         ))}
                     </div>
-                    <div className='border-2 rounded-2xl w-full'>
-                        Total de commandes
+                    <div className='w-full rounded-sm shadow-sm shadow-black'>
+                        <div className='bg-black rounded-sm h-full'></div>
                     </div>
                 </div>
             </div>
