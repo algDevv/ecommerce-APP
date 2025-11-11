@@ -85,79 +85,81 @@ const Login = ({ isAccCreated }: LoginProps) => {
           </div>
         )}
       </div>
-      <div className="max-w-[500px] mx-auto my-14 custom-shadow shadow-(--shadow) rounded-lg">
-        {!isLoading &&
-          <div className="bg-white shadow-md rounded-lg p-8">
-            <h2 className="text-2xl md:text-3xl font-bold text-gray-900 my-8 text-center">
-              Connexion
-            </h2>
+      <div className="mx-auto my-10 px-4">
+        <div className="max-w-[450px] mx-auto custom-shadow shadow-[var(--shadow)] rounded-lg">
+          {!isLoading &&
+            <div className="bg-white p-8 rounded-xl">
+              <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-10 text-center">
+                Connexion
+              </h2>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
-              {/* Email */}
-              <div>
-                <label
-                  htmlFor="email"
-                  className="block text-sm font-medium text-gray-700 mb-1"
+              <form onSubmit={handleSubmit} className="space-y-4">
+                {/* Email */}
+                <div>
+                  <label
+                    htmlFor="email"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Email
+                  </label>
+                  <input
+                    id="email"
+                    type="email"
+                    value={email}
+                    onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
+                    onChange={(e) => setEmail(e.target.value)}
+                    required
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
+                    placeholder="votre@email.com"
+                  />
+                </div>
+
+                {/* Mot de passe */}
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="block text-sm font-medium text-gray-700 mb-1"
+                  >
+                    Mot de passe
+                  </label>
+                  <input
+                    id="password"
+                    type="password"
+                    value={password}
+                    onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
+                    onChange={(e) => setPassword(e.target.value)}
+                    required
+                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
+                    placeholder="••••••••"
+                  />
+                </div>
+
+                {/* Bouton */}
+                <button
+                  type="submit"
+                  className="w-full bg-(--green-dark) text-white py-2 mt-10 my-4 rounded-lg font-medium cursor-pointer hover:bg-green-800 hover:scale-102 transition-colors"
                 >
-                  Email
-                </label>
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
-                  placeholder="votre@email.com"
-                />
-              </div>
-
-              {/* Mot de passe */}
-              <div>
-                <label
-                  htmlFor="password"
-                  className="block text-sm font-medium text-gray-700 mb-1"
-                >
-                  Mot de passe
-                </label>
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
-                  placeholder="••••••••"
-                />
-              </div>
-
-              {/* Bouton */}
-              <button
-                type="submit"
-                className="w-full bg-(--green-dark) text-white py-2 mt-10 my-4 rounded-lg font-medium cursor-pointer hover:bg-green-800 hover:scale-102 transition-colors"
-              >
-                Se connecter
-              </button>
-              <div className="w-full text-xs text-amber-800 md:text-sm">
-                {error && (
-                  <>
-                    {typeof error === "string" ? (
-                      error.includes("✖") ? (
-                        <> {error.split("✖")[1]?.trim()}</>
+                  Se connecter
+                </button>
+                <div className="w-full text-xs text-amber-800 md:text-sm">
+                  {error && (
+                    <>
+                      {typeof error === "string" ? (
+                        error.includes("✖") ? (
+                          <> {error.split("✖")[1]?.trim()}</>
+                        ) : (
+                          error
+                        )
                       ) : (
-                        error
-                      )
-                    ) : (
-                      JSON.stringify(error)
-                    )}
-                  </>
-                )}
-              </div>
-            </form>
+                        JSON.stringify(error)
+                      )}
+                    </>
+                  )}
+                </div>
+              </form>
 
-          </div>}
+            </div>}
+        </div>
       </div>
     </>
   );

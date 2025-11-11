@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react'
 import type { CartItemType } from '../@types'
 import CartItem from './CartItem'
 import { HiOutlineShoppingBag } from "react-icons/hi";
-import Skeleton from './Skeleton';
+import SkeletonItem from './SkeletonItem';
 import { motion } from 'framer-motion';
+import OrderCard from './OrderCard';
 
 
 
@@ -53,7 +54,7 @@ const CartItemsList = () => {
             product_id: "p3",
             product: {
                 id: "p3",
-                name: "Pin sylvestre",
+                name: "Sylvestre",
                 scientific_name: "Pinus sylvestris",
                 description: "Conifère résistant au froid.",
                 price: "25",
@@ -99,15 +100,15 @@ const CartItemsList = () => {
                         />
                     </div>
                 </div>
-                <div className='w-full flex flex-col md:flex-row gap-10 p-6 lg:py-8'>
-                    <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col g-5 w-full'>
+                <div className='w-full flex flex-col md:flex-row gap-12 md:gap-5 p-4 lg:py-8'>
+                    <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col gap-2 md:gap-10 w-full'>
                         {data.map((item) => (
-                            isLoading ? <Skeleton /> : (
-                                <CartItem key={item.id} item={item}/>)
+                            isLoading ? <SkeletonItem /> : (
+                                <CartItem key={item.id} item={item} />)
                         ))}
                     </div>
-                    <div className='w-full rounded-sm shadow-sm shadow-black'>
-                        <div className='bg-black rounded-sm h-full'></div>
+                    <div className='w-full'>
+                        <OrderCard />
                     </div>
                 </div>
             </div>
