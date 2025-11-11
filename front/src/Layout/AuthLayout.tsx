@@ -8,7 +8,7 @@ const AuthLayout = () => {
       <header>
         <NavBarAuth />
       </header>
-      <main>
+      <main >
         <Outlet />
       </main>
       <FooterMain />

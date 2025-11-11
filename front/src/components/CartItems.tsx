@@ -103,7 +103,7 @@ const CartItemsList = () => {
                     <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col g-5 w-full'>
                         {data.map((item) => (
                             isLoading ? <Skeleton /> : (
-                                <CartItem key={item.id} item={item} />)
+                                <CartItem key={item.id} item={item}/>)
                         ))}
                     </div>
                     <div className='w-full rounded-sm shadow-sm shadow-black'>
