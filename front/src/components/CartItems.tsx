@@ -100,7 +100,7 @@ const CartItemsList = () => {
                         />
                     </div>
                 </div>
-                <div className='w-full flex flex-col md:flex-row gap-12 md:gap-5 p-4 lg:py-8'>
+                <div className='w-full flex flex-col md:flex-row gap-12 md:gap-5 p-4 lg:px-6 lg:py-8'>
                     <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col gap-2 md:gap-10 w-full'>
                         {data.map((item) => (
                             isLoading ? <SkeletonItem /> : (
