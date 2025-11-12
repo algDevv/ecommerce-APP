@@ -14,7 +14,6 @@ import {
 
 const ProductEditForm = () => {
   const record = useRecordContext();
-  const [isRemove, setIsRemove] = useState();
   if (!record) return null;
 
   const apiBaseUrl = import.meta.env.VITE_API_BASE_URL;
