@@ -1,4 +1,6 @@
 import {
+  CreateParams,
+  CreateResult,
   fetchUtils,
   GetListParams,
   GetListResult,
@@ -6,9 +8,25 @@ import {
   GetOneResult,
   PaginationPayload,
   SortPayload,
+  UpdateParams,
+  UpdateResult,
 } from "react-admin";
 import simpleRestProvider from "ra-data-simple-rest";
 import { GetProductsResponse, ProductItem } from "../@types/dataprovider";
+
+type ProductParams = {
+  name: string;
+  scientific_name?: string;
+  description?: string;
+  price: number;
+  picture?: {
+    rawFile?: File;
+    src?: string;
+  };
+  species?: string;
+  planting_country?: string;
+  stock?: number;
+};
 
 const apiUrl = "http://localhost:3000/api/v1";
 
@@ -26,6 +44,30 @@ const httpClient = (url: string, options: any = {}) => {
 };
 
 const baseProvider = simpleRestProvider(apiUrl, httpClient);
+
+const createProductFormData = (
+  params:
+    | CreateParams<ProductParams>
+    | UpdateParams<ProductParams & { id: string }>,
+): FormData => {
+  const formData = new FormData();
+
+  if (params.data.picture?.rawFile instanceof File) {
+    formData.append("picture", params.data.picture.rawFile);
+  }
+
+  Object.entries(params.data).forEach(([key, value]) => {
+    if (key !== "picture" && value !== undefined && value !== null) {
+      formData.append(key, String(value));
+    }
+  });
+
+  if ("id" in params && params.id) {
+    formData.append("slug", String(params.id));
+  }
+
+  return formData;
+};
 
 const DataProvider = {
   ...baseProvider,
@@ -55,8 +97,13 @@ const DataProvider = {
       `${apiUrl}/${resource}?${query.toString()}`,
     )) as { json: GetProductsResponse };
 
+    console.log(json);
+
     return {
-      data: json.data.map((item: ProductItem) => ({ ...item, id: item.slug })),
+      data: json.products.map((item: ProductItem) => ({
+        ...item,
+        id: item.slug,
+      })),
       total: json.total,
     };
   },
@@ -74,6 +121,46 @@ const DataProvider = {
         id: slug,
       },
     };
+  },
+  create: async (
+    resource: string,
+    params: CreateParams<ProductParams>,
+  ): Promise<CreateResult<ProductParams & { id: string }>> => {
+    if (resource === "products") {
+      const formData = createProductFormData(params);
+
+      const response = await fetch(`${apiUrl}/${resource}`, {
+        method: "POST",
+        body: formData as unknown as BodyInit,
+        headers: undefined,
+      });
+
+      const json = await response.json();
+      return { data: json };
+    }
+
+    return baseProvider.create(resource, params);
+  },
+  update: async (
+    resource: string,
+    params: UpdateParams<ProductParams & { id: string }>,
+  ): Promise<UpdateResult<ProductParams & { id: string }>> => {
+    if (resource === "products") {
+      const formData = createProductFormData(params);
+      formData.append("id", String(params.id));
+
+      const response = await fetch(`${apiUrl}/${resource}`, {
+        method: "PUT",
+        body: formData as unknown as BodyInit,
+        headers: undefined,
+      });
+
+      const json = await response.json();
+
+      return { data: json };
+    }
+
+    return baseProvider.update(resource, params);
   },
 };
 

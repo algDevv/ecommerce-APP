@@ -2,6 +2,8 @@ import { Box } from "@mui/material";
 import {
   Create,
   Form,
+  ImageField,
+  ImageInput,
   NumberInput,
   required,
   SaveButton,
@@ -16,8 +18,12 @@ export const ProductCreate = () => (
         <TextInput source="scientific_name" validate={[required()]} />
         <TextInput source="description" multiline minRows={10} />
         <NumberInput source="price" step={0.01} validate={[required()]} />
-        // TODO Remplacer par un upload d'image
-        <TextInput source="picture" validate={[required()]} />
+        <ImageInput
+          source="picture"
+          accept={{ "image/*": [".png", ".jpg", ".jpeg"] }}
+        >
+          <ImageField source="src" title="title" />
+        </ImageInput>
         <TextInput source="species" />
         <TextInput source="planting_country" />
         <NumberInput source="stock" min={0} validate={[required()]} />

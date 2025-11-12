@@ -20,5 +20,5 @@ export interface GetProductsResponse {
   totalPages: number;
   sort: string;
   order: string;
-  data: ProductItem[];
+  products: ProductItem[];
 }
