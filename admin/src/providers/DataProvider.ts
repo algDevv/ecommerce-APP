@@ -97,8 +97,6 @@ const DataProvider = {
       `${apiUrl}/${resource}?${query.toString()}`,
     )) as { json: GetProductsResponse };
 
-    console.log(json);
-
     return {
       data: json.products.map((item: ProductItem) => ({
         ...item,
