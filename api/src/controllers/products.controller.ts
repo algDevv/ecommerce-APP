@@ -153,11 +153,22 @@ export const productsController = {
         throw new NotFoundError('Le produit n\'existe pas');
       }
 
+      // Gestion de l'image avec détection des trois états :
+      // 1. Nouvelle image uploadée (req.file existe)
+      // 2. Image supprimée (req.body.picture === '')
+      // 3. Image non modifiée (req.body.picture contient le chemin existant)
+
       if (req.file) {
+        // Cas 1 : Nouvelle image uploadée
         req.body.picture = `/uploads/${req.file.filename}`;
-      } else if (req.body.picture === '' || req.body.picture === null || req.body.picture === undefined) {
+      } else if (req.body.picture === '') {
+        // Cas 2 : Image supprimée (utilisateur a cliqué sur le bouton delete)
         req.body.picture = null;
-      } else {
+      } else if (req.body.picture && typeof req.body.picture === 'string') {
+        // Cas 3 : Image existante non modifiée (chemin conservé)
+        req.body.picture = req.body.picture;
+      } else if (req.body.picture === undefined || req.body.picture === null) {
+        // Fallback : pas d'image envoyée, conserver l'existante
         req.body.picture = existingProduct.picture;
       }
 
