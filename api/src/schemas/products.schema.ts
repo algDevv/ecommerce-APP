@@ -26,7 +26,7 @@ export const updateProductSchema = z.object({
   price: z.number().positive().or(z.string().transform(Number)).optional(),
   scientific_name: z.string().optional(),
   description: z.string().optional(),
-  picture: z.string().optional().or(z.literal("")),
+  picture: z.string().nullable().optional(),
   species: z.string().optional(),
   planting_country: z.string().optional(),
   stock: z.number().int().nonnegative().or(z.string().transform(Number)).optional(),

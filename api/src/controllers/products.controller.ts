@@ -1,5 +1,5 @@
 import * as z from "zod";
-import { HttpClientError } from "../lib/error";
+import { HttpClientError, NotFoundError } from "../lib/error";
 import { prisma } from "../models/index.ts";
 import {
   createProductSchema,
@@ -147,6 +147,20 @@ export const productsController = {
   async updateProduct(req, res) {
     try {
       const { slug } = req.params;
+
+      const existingProduct = await prisma.product.findUnique({ where: { slug } });
+      if (!existingProduct) {
+        throw new NotFoundError('Le produit n\'existe pas');
+      }
+
+      if (req.file) {
+        req.body.picture = `/uploads/${req.file.filename}`;
+      } else if (req.body.picture === '' || req.body.picture === null || req.body.picture === undefined) {
+        req.body.picture = null;
+      } else {
+        req.body.picture = existingProduct.picture;
+      }
+
       const validatedData = updateProductSchema.parse(req.body);
 
       let newSlug = slug;
@@ -160,6 +174,7 @@ export const productsController = {
           slug: newSlug,
         },
       });
+
       res.status(200).json(product);
     } catch (error) {
       console.error(error);

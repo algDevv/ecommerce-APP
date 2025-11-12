@@ -147,7 +147,7 @@ const DataProvider = {
       const formData = createProductFormData(params);
       formData.append("id", String(params.id));
 
-      const response = await fetch(`${apiUrl}/${resource}`, {
+      const response = await fetch(`${apiUrl}/${resource}/${params.id}`, {
         method: "PUT",
         body: formData as unknown as BodyInit,
         headers: undefined,
