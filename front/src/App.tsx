@@ -9,7 +9,7 @@ import Checkout from "./pages/Checkout";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
-import Contact from "./pages/Contact";
+import Contact from "./pages/Contact/Contact";
 import ErrorPage from "./pages/ErrorPage";
 import Story from "./pages/Story";
 

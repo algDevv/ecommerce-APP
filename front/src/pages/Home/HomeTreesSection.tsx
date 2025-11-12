@@ -1,6 +1,10 @@
 import { motion } from "framer-motion";
 
-const HomeTreesSection = () => {
+interface HomeTreesSectionProps {
+  startAnimation?: boolean;
+}
+
+const HomeTreesSection = ({ startAnimation = false }: HomeTreesSectionProps) => {
   return (
     <section className="py-20 px-6 md:px-12">
       {/* Bloc 1 - Châtaignier */}
@@ -9,9 +13,8 @@ const HomeTreesSection = () => {
         <motion.div
           className="order-2 md:order-1"
           initial={{ opacity: 0, x: -100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
+          animate={startAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
           <h2 className="text-2xl font-semibold mb-2">Châtaignier</h2>
           <p className="text-gray-600 mb-4">
@@ -21,10 +24,7 @@ const HomeTreesSection = () => {
           </p>
           <motion.button
             className="bg-gradient-to-br from-green-700 to-green-950 text-white px-4 py-2 rounded"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0px 5px 15px rgba(0,0,0,0.3)",
-            }}
+            whileHover={{ scale: 1.05, boxShadow: "0px 5px 15px rgba(0,0,0,0.3)" }}
             whileTap={{ scale: 0.95 }}
           >
             Découvrir
@@ -35,9 +35,8 @@ const HomeTreesSection = () => {
         <motion.div
           className="order-1 md:order-2 rounded-lg w-full max-w-[400px] aspect-square md:ml-auto mx-auto md:mx-0 overflow-hidden"
           initial={{ opacity: 0, x: 100 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-          viewport={{ once: true }}
+          animate={startAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: 100 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
           <img
             src="https://images.unsplash.com/photo-1721830800850-378fe5b17394?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=1974"
@@ -80,10 +79,7 @@ const HomeTreesSection = () => {
           </p>
           <motion.button
             className="bg-gradient-to-br from-green-700 to-green-950 text-white px-4 py-2 rounded"
-            whileHover={{
-              scale: 1.05,
-              boxShadow: "0px 5px 15px rgba(0,0,0,0.3)",
-            }}
+            whileHover={{ scale: 1.05, boxShadow: "0px 5px 15px rgba(0,0,0,0.3)" }}
             whileTap={{ scale: 0.95 }}
           >
             Découvrir
