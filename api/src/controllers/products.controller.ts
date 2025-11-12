@@ -1,11 +1,12 @@
 import * as z from "zod";
-import { HttpClientError } from "../lib/error";
+import { HttpClientError, NotFoundError } from "../lib/error";
 import { prisma } from "../models/index.ts";
 import {
   createProductSchema,
   updateProductSchema,
 } from "../schemas/products.schema.ts";
 import slugify from "slugify";
+import { uploadFile } from "../services/uploadService.ts";
 
 export const productsController = {
   // GetALL
@@ -93,13 +94,13 @@ export const productsController = {
   async createProduct(req, res) {
     try {
       const validatedData = createProductSchema.parse(req.body);
+      const pictureUrl = uploadFile(req.file);
 
       const {
         name,
         price,
         scientific_name,
         description,
-        picture,
         species,
         planting_country,
         stock,
@@ -113,7 +114,7 @@ export const productsController = {
           scientific_name,
           description,
           price,
-          picture,
+          picture: pictureUrl,
           species,
           slug,
           planting_country,
@@ -146,6 +147,31 @@ export const productsController = {
   async updateProduct(req, res) {
     try {
       const { slug } = req.params;
+
+      const existingProduct = await prisma.product.findUnique({ where: { slug } });
+      if (!existingProduct) {
+        throw new NotFoundError('Le produit n\'existe pas');
+      }
+
+      // Gestion de l'image avec détection des trois états :
+      // 1. Nouvelle image uploadée (req.file existe)
+      // 2. Image supprimée (req.body.picture === '')
+      // 3. Image non modifiée (req.body.picture contient le chemin existant)
+
+      if (req.file) {
+        // Cas 1 : Nouvelle image uploadée
+        req.body.picture = `/uploads/${req.file.filename}`;
+      } else if (req.body.picture === '') {
+        // Cas 2 : Image supprimée (utilisateur a cliqué sur le bouton delete)
+        req.body.picture = null;
+      } else if (req.body.picture && typeof req.body.picture === 'string') {
+        // Cas 3 : Image existante non modifiée (chemin conservé)
+        req.body.picture = req.body.picture;
+      } else if (req.body.picture === undefined || req.body.picture === null) {
+        // Fallback : pas d'image envoyée, conserver l'existante
+        req.body.picture = existingProduct.picture;
+      }
+
       const validatedData = updateProductSchema.parse(req.body);
 
       let newSlug = slug;
@@ -159,6 +185,7 @@ export const productsController = {
           slug: newSlug,
         },
       });
+
       res.status(200).json(product);
     } catch (error) {
       console.error(error);
