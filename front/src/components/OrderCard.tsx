@@ -3,7 +3,6 @@ import { FaCcVisa } from "react-icons/fa";
 import { FaCcMastercard } from "react-icons/fa";
 import { FaCcAmex } from "react-icons/fa";
 import { FaPaypal } from "react-icons/fa";
-import type { CartItemType } from "../@types";
 import { useEffect, useState } from "react";
 import SkeletonCart from "./SkeletonCart";
 import { motion } from "framer-motion";
@@ -12,9 +11,11 @@ import OrderItems from "./OrderItems";
 
 const OrderCard = () => {
 
-  const { cart } = useCart();
-
+  const { cart, totalOrder } = useCart();
+  const [delivery, setDelivery] = useState<number>(6.99);
+  const [reduction, setReduction] = useState<number>(0);
   const [isLoading, setIsLoading] = useState(true);
+
 
   useEffect(() => {
     setTimeout(() => {
@@ -40,22 +41,22 @@ const OrderCard = () => {
           <div className="flex flex-col gap-3 justify-start w-full my-auto">
             {
               cart.map((item) => (
-                <OrderItems key={item.id} item={item}/>
+                <OrderItems key={item.id} item={item} />
               ))
             }
           </div>
           <div className="w-full my-auto">
             <div className="flex justify-between items-center">
               <h2 className="text-sm md:text-md font-normal tracking-tighter">Réduction</h2>
-              <span className="text-sm font-semibold tracking-tighter">0$</span>
+              <span className="text-sm font-semibold tracking-tighter">{reduction}€</span>
             </div>
             <div className="flex justify-between items-center">
               <h2 className="text-sm md:text-md font-normal tracking-tighter">Livraison</h2>
-              <span className="text-sm font-semibold tracking-tighter">6,99$</span>
+              <span className="text-sm font-semibold tracking-tighter">{delivery}€</span>
             </div>
             <div className="flex justify-between items-center">
               <h2 className="text-sm md:text-md font-bold tracking-tighter">PRIX TOTAL</h2>
-              <span className="text-lg md:text-xl font-bold tracking-tighter">120$</span>
+              <span className="text-lg md:text-xl font-bold tracking-tighter">{totalOrder + delivery - reduction}€</span>
             </div>
             <div className="flex flex-col items-start mt-8 gap-2">
               <h2 className="text-sm md:text-md font-bold tracking-tighter">PAIEMENT SÉCURISÉ</h2>

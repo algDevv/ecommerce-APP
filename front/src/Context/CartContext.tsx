@@ -7,7 +7,8 @@ type CartContextProviderProps = {
 
 type CartContextType = {
     cart: CartItemType[];
-    setCart: React.Dispatch<React.SetStateAction<CartItemType[]>>
+    setCart: React.Dispatch<React.SetStateAction<CartItemType[]>>;
+    totalOrder: number;
 };
 
 export const CartContext =
@@ -19,10 +20,15 @@ export default function CartContextProvider({
 
 
     const [cart, setCart] = useState<CartItemType[]>([])
+    const [totalOrder, setTotalOrder] = useState<number>(0)
+
+
+
 
     const contextValues = {
         cart,
-        setCart
+        setCart,
+        totalOrder
     };
 
     const fetchCart = async () => {
@@ -40,7 +46,13 @@ export default function CartContextProvider({
         const data = await res.json();
         setCart(data.cart);
     }
-
+    useEffect(() => {
+        const totalProductPrice= cart.reduce(
+            (acc, item) => acc + item.qty * Number(item.product.price),
+            0
+        );
+        setTotalOrder(totalProductPrice);
+    }, [cart]);
     return (
         <CartContext.Provider value={contextValues}>
             {children}

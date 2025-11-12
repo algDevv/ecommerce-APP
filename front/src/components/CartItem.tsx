@@ -5,10 +5,9 @@ import { useCart } from "../Context/CartContext";
 
 interface CartItemProps {
     item: CartItemType;
-    layoutId: string;
 }
 
-const CartItem = ({ item, layoutId }: CartItemProps) => {
+const CartItem = ({ item }: CartItemProps) => {
     const [productToUpdate, setProductToUpdate] = useState<CartItemType>()
     const [productToDelete, setProductToDelete] = useState<CartItemType>()
     const { cart, setCart } = useCart();
@@ -23,7 +22,6 @@ const CartItem = ({ item, layoutId }: CartItemProps) => {
         }
         )
         setCart(updatedCart);
-        console.log(updatedCart);
         const URL = `http://localhost:3000/api/v1/cart/${item.product_id}`;
         const token = localStorage.getItem("token")
 
@@ -116,7 +114,7 @@ const CartItem = ({ item, layoutId }: CartItemProps) => {
                         +
                     </button>
 
-                    <span className="px-4 py-2 text-md">{item.qty}</span>
+                    <span className="py-2 text-md">{item.qty}</span>
 
                     <button
                         className="px-4 py-2 bg-black text-white font-bold rounded cursor-pointer"

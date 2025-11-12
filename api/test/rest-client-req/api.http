@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwYzY0YjQxYS1jNDU3LTQ4OGQtODk4ZC1iMGMwNzhmN2E0ZGIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MjUzMDk3MiwiZXhwIjoxNzYyNTM0NTcyfQ.NqJRN-odVEOhl2vpXyg0L_hxdo_T-vCHbnX5srZOWM8
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwYzY0YjQxYS1jNDU3LTQ4OGQtODk4ZC1iMGMwNzhmN2E0ZGIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Mjk2MjEwOSwiZXhwIjoxNzYyOTY1NzA5fQ.nL8SwifkRHHpiC4OBTtlBD37oVGHjO3KA5IG8WD0-iw
 @product1 = b27c80aa-6598-4531-978f-e9300d7c6792
 @product2 = b96522b0-db94-47ac-b62a-111a2428c254
 
@@ -40,7 +40,23 @@ Content-Type: application/json
 
 ### Add item to cart
 
+POST {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
+### Add item to cart
+
 POST {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
+### Update incremente item to cart
+
+PATCH {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -60,7 +76,7 @@ DELETE {{baseUrl}}/carts
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
-### Get current user 
+### Get current user
 
 GET {{baseUrl}}/auth/me
 Authorization: Bearer {{accessToken}}

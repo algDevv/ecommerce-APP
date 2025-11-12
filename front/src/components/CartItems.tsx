@@ -86,7 +86,6 @@ const CartItemsList = () => {
                                     ) : (
                                         <CartItem
                                             key={item.product.id}
-                                            layoutId={`cart-${item.product.id}`}
                                             item={item}
                                         />
                                     )
