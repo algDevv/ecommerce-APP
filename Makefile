@@ -16,7 +16,7 @@ build:
 ## Start all containers in background
 up:
 	@echo "🚀 Starting containers..."
-	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
+	$(DOCKER_COMPOSE) --env-file .env.docker up -d
 
 ## Stop and remove all containers
 down:
