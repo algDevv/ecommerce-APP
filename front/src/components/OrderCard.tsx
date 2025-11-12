@@ -7,65 +7,12 @@ import type { CartItemType } from "../@types";
 import { useEffect, useState } from "react";
 import SkeletonCart from "./SkeletonCart";
 import { motion } from "framer-motion";
+import { useCart } from "../Context/CartContext";
+import OrderItems from "./OrderItems";
 
 const OrderCard = () => {
 
-  const [data, setData] = useState<CartItemType[]>([
-    {
-      id: "c1",
-      qty: 2,
-      user_id: "u1",
-      product_id: "p1",
-      product: {
-        id: "p1",
-        name: "Érable",
-        scientific_name: "Acer saccharum",
-        description: "Arbre décoratif avec des feuilles rouges en automne.",
-        price: "30",
-        picture: "https://images.unsplash.com/photo-1503785640985-f62e3aeee448?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-        species: "Arbre",
-        slug: "erable",
-        planting_country: "Canada",
-        stock: 15
-      }
-    },
-    {
-      id: "c2",
-      qty: 1,
-      user_id: "u1",
-      product_id: "p2",
-      product: {
-        id: "p2",
-        name: "Olivier",
-        scientific_name: "Olea europaea",
-        description: "Arbre méditerranéen robuste et durable.",
-        price: "45",
-        picture: "https://images.unsplash.com/photo-1503785640985-f62e3aeee448?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-        species: "Arbre",
-        slug: "olivier",
-        planting_country: "Italie",
-        stock: 8
-      }
-    },
-    {
-      id: "c3",
-      qty: 3,
-      user_id: "u1",
-      product_id: "p3",
-      product: {
-        id: "p3",
-        name: "Sylvestre",
-        scientific_name: "Pinus sylvestris",
-        description: "Conifère résistant au froid.",
-        price: "25",
-        picture: "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-        species: "Arbre",
-        slug: "pin-sylvestre",
-        planting_country: "Finlande",
-        stock: 20
-      }
-    }
-  ])
+  const { cart } = useCart();
 
   const [isLoading, setIsLoading] = useState(true);
 
@@ -92,13 +39,8 @@ const OrderCard = () => {
           </div>
           <div className="flex flex-col gap-3 justify-start w-full my-auto">
             {
-              data.map((item) => (
-                <div className="flex justify-baseline gap-3 items-center w-full">
-                  <img src={item.product.picture} className="w-10 h-10 rounded-md ring-1" alt="arbres" />
-                  <h3 className="text-sm md:text-md font-semibold tracking-tighter w-[7%]">{item.product.name}</h3>
-                  <span className="text-sm md:text-md font-semibold tracking-tighter ml-auto" >x{item.qty}</span>
-                  <span className="text-sm md:text-md font-semibold tracking-tighter ml-auto">{item.product.price}$</span>
-                </div>
+              cart.map((item) => (
+                <OrderItems key={item.id} item={item}/>
               ))
             }
           </div>

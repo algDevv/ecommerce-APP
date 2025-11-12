@@ -1,82 +1,42 @@
 import { useEffect, useState } from 'react'
-import type { CartItemType } from '../@types'
 import CartItem from './CartItem'
-import { HiOutlineShoppingBag } from "react-icons/hi";
+import { HiArrowRight, HiOutlineShoppingBag } from "react-icons/hi";
 import SkeletonItem from './SkeletonItem';
 import { motion } from 'framer-motion';
 import OrderCard from './OrderCard';
-
-
+import { useCart } from '../Context/CartContext';
+import { LuPackageOpen } from 'react-icons/lu';
+import { Link } from 'react-router';
 
 const CartItemsList = () => {
-
-    const [data, setData] = useState<CartItemType[]>([
-        {
-            id: "c1",
-            qty: 2,
-            user_id: "u1",
-            product_id: "p1",
-            product: {
-                id: "p1",
-                name: "Érable",
-                scientific_name: "Acer saccharum",
-                description: "Arbre décoratif avec des feuilles rouges en automne.",
-                price: "30",
-                picture: "https://images.unsplash.com/photo-1503785640985-f62e3aeee448?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-                species: "Arbre",
-                slug: "erable",
-                planting_country: "Canada",
-                stock: 15
-            }
-        },
-        {
-            id: "c2",
-            qty: 1,
-            user_id: "u1",
-            product_id: "p2",
-            product: {
-                id: "p2",
-                name: "Olivier",
-                scientific_name: "Olea europaea",
-                description: "Arbre méditerranéen robuste et durable.",
-                price: "45",
-                picture: "https://images.unsplash.com/photo-1503785640985-f62e3aeee448?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8M3x8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-                species: "Arbre",
-                slug: "olivier",
-                planting_country: "Italie",
-                stock: 8
-            }
-        },
-        {
-            id: "c3",
-            qty: 3,
-            user_id: "u1",
-            product_id: "p3",
-            product: {
-                id: "p3",
-                name: "Sylvestre",
-                scientific_name: "Pinus sylvestris",
-                description: "Conifère résistant au froid.",
-                price: "25",
-                picture: "https://images.unsplash.com/photo-1599940824399-b87987ceb72a?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8YXJicmVzfGVufDB8fDB8fHww&auto=format&fit=crop&q=60&w=500",
-                species: "Arbre",
-                slug: "pin-sylvestre",
-                planting_country: "Finlande",
-                stock: 20
-            }
-        }
-    ])
-
+    const { cart, setCart } = useCart();
     const [isLoading, setIsLoading] = useState(true)
 
+    const fetchCart = async () => {
+        const URL = "http://localhost:3000/api/v1/carts";
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(URL, {
+            headers: {
+                "Authorization": `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            method: "GET",
+        })
+        const data = await res.json();
+        setCart(data.cart);
+    }
+
     useEffect(() => {
+        fetchCart();
         setTimeout(() => {
             setIsLoading(false);
         }, 1500);
-    })
+    }, [])
+
     return (
         <div className='max-w-7xl mx-auto'>
-            <div className='flex justify-center flex-col lg:justify-baseline gap-6'>
+            <div className='flex justify-center flex-col lg:justify-baseline gap-6 my-14'>
                 <div className='flex flex-col text-black font-bold text-3xl md:text-4xl p-6'>
                     <motion.div className='flex flex-row'
                         initial={{ x: -200, opacity: 0 }}
@@ -102,12 +62,39 @@ const CartItemsList = () => {
                 </div>
                 <div className='w-full flex flex-col md:flex-row gap-12 md:gap-5 p-4 lg:px-6 lg:py-8'>
                     <div className='flex sm:min-w-[60%] lg:w-[70%] flex-col gap-2 md:gap-10 w-full'>
-                        {data.map((item) => (
-                            isLoading ? <SkeletonItem /> : (
-                                <CartItem key={item.id} item={item} />)
-                        ))}
+                        {isLoading ? <SkeletonItem /> : cart.length === 0 ?
+                            <div className="flex flex-col items-center justify-center mt-auto p-6 lg:py-8 text-center">
+                                <LuPackageOpen className="text-7xl mb-4 text-(--green-dark)" />
+
+                                <p className="text-xl font-semibold underline text-(--green-dark) decoration-(--green-dark) decoration-2 underline-offset-4">
+                                    Votre panier est vide
+                                </p>
+
+                                <p className="text-sm font-medium text-(--green-dark) mt-1">
+                                    Ajoutez des articles pour commencer vos achats.
+                                </p>
+
+                                <Link to={"/products"} className="flex gap-1 cursor-pointer hover:ring-1 hover:ring-(--green-dark) items-center mt-6 px-6 py-2 bg-(--green-dark) text-white hover:text-black hover:bg-white transition-colors">
+                                    Continuer mes achats
+                                    <HiArrowRight />
+                                </Link>
+                            </div> : (
+                                cart.length > 0 &&
+                                cart.map((item) =>
+                                    isLoading ? (
+                                        <SkeletonItem key={`skeleton-${item.product.id}`} />
+                                    ) : (
+                                        <CartItem
+                                            key={item.product.id}
+                                            layoutId={`cart-${item.product.id}`}
+                                            item={item}
+                                        />
+                                    )
+                                )
+                            )
+                        }
                     </div>
-                    <div className='w-full'>
+                    <div className='w-full min-h-58'>
                         <OrderCard />
                     </div>
                 </div>

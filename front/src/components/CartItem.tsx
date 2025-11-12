@@ -1,22 +1,83 @@
 import { useState } from "react";
 import type { CartItemType } from "../@types";
 import { motion } from "framer-motion";
+import { useCart } from "../Context/CartContext";
 
 interface CartItemProps {
     item: CartItemType;
+    layoutId: string;
 }
 
-const CartItem = ({ item }: CartItemProps) => {
-    const [quantity, setQuantity] = useState(0)
+const CartItem = ({ item, layoutId }: CartItemProps) => {
+    const [productToUpdate, setProductToUpdate] = useState<CartItemType>()
+    const [productToDelete, setProductToDelete] = useState<CartItemType>()
+    const { cart, setCart } = useCart();
+
+    const fetchUpdateItemFromCart = async (item: CartItemType) => {
+
+
+        const updatedCart = cart.map((product) => {
+            if (item.product.id === product.product.id) {
+                return { ...product, qty: product.qty + 1 }
+            } else return product;
+        }
+        )
+        setCart(updatedCart);
+        console.log(updatedCart);
+        const URL = `http://localhost:3000/api/v1/cart/${item.product_id}`;
+        const token = localStorage.getItem("token")
+
+        const res = await fetch(URL, {
+            method: "PATCH",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+            },
+        })
+        if (!res.ok) {
+            throw new Error("echec lors de la modification d'un element au panier")
+        }
+
+    }
+
+    const fetchRemoveItemFromCart = async (item: CartItemType) => {
+
+        const updatedCart: CartItemType[] = cart.map((product) => {
+            if (item.product_id === product.product_id) {
+                if (product.qty > 1) {
+                    return { ...product, qty: product.qty - 1 }
+                } else return null
+            } else return product
+        }).filter((p): p is CartItemType => p !== null && p !== undefined);
+
+        setCart(updatedCart);
+        const URL = `http://localhost:3000/api/v1/cart/${item.product_id}`;
+        const token = localStorage.getItem("token")
+
+        const res = await fetch(URL, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${token}`,
+            },
+        })
+        if (!res.ok) {
+            throw new Error("echec lors de la modification d'un element au panier")
+        }
+    }
+
+
+
+
     return (
         <div className="flex justify-between w-full custom-shadow shadow-(--shadow) ">
-            <motion.div className="flex w-full gap-5 py-6 lg:gap-6 lg:py-8 px-6 h-44 lg:h-58"
+            <motion.div
+                layout
+                layoutId={`cart-${item.product.id}`}
+                className="flex w-full gap-5 py-6 lg:gap-6 lg:py-8 px-6 h-44 lg:h-58"
                 initial={{ y: 30, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
-                transition={{
-                    duration: 0.3,
-                    ease: "easeOut"
-                }}
+                transition={{ duration: 0.3, ease: "easeOut" }}
             >
                 <div className="w-[125px] md:w-[150px] h-full">
                     <img
@@ -50,18 +111,16 @@ const CartItem = ({ item }: CartItemProps) => {
                 <div className="flex flex-col justify-center items-center mr-2 ml-auto lg:mr-20">
                     <button
                         className="px-4 py-2 outline-1 -outline-offset-2 rounded text-black font-bold cursor-pointer"
-                        onClick={() => setQuantity(quantity + 1)}
+                        onClick={() => { fetchUpdateItemFromCart(item), setProductToUpdate(item) }}
                     >
                         +
                     </button>
 
-                    <span className="px-4 py-2 text-md">{quantity}</span>
+                    <span className="px-4 py-2 text-md">{item.qty}</span>
 
                     <button
                         className="px-4 py-2 bg-black text-white font-bold rounded cursor-pointer"
-                        onClick={() =>
-                            quantity === 0 ? setQuantity(0) : setQuantity(quantity - 1)
-                        }
+                        onClick={() => { fetchRemoveItemFromCart(item), setProductToDelete(item) }}
                     >
                         -
                     </button>

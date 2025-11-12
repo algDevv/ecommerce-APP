@@ -6,12 +6,10 @@ import { FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router";
 
 const Navbar = () => {
-<<<<<<< HEAD
-=======
+
 
   const naviguate = useNavigate();
 
->>>>>>> 542be22 (feat(cart&checkout) - Ajout des types et des Composants pour la partie cart et debut du design de la page panier)
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
