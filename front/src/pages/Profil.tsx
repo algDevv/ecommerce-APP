@@ -1,7 +1,7 @@
 import React from "react";
 
 const Profil = () => {
-  return <div> Page</div>;
+  return <div> Page Profil</div>;
 };
 
 export default Profil;

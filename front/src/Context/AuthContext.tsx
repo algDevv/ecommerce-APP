@@ -49,9 +49,6 @@ export default function AuthContextProvider({
     setToken
   };
 
-  console.log(token);
-  console.log(user);
-  console.log(isUserConnected);
 
   return (
     <AuthContext.Provider value={contextValues}>

@@ -3,8 +3,13 @@ import { Link, useLocation } from "react-router";
 import { useAuth } from "../Context/AuthContext";
 import { FiShoppingCart } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
+import { useNavigate } from "react-router";
 
 const Navbar = () => {
+
+
+  const naviguate = useNavigate();
+
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
@@ -16,6 +21,7 @@ const Navbar = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("isUserConnected");
+    naviguate("/");
   };
 
   const isActive = (path: string) => location.pathname === path;
@@ -105,12 +111,16 @@ const Navbar = () => {
                     Déconnexion
                   </button>
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                    <FiShoppingCart className="w-5 h-5 cursor-pointer" />
-                    <span className="absolute -top-2.5 left-3.5 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white ">
+                    <Link to={"/cart"}>
+                      <FiShoppingCart className="w-6 h-6 cursor-pointer" />
+                    </Link>
+                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white ">
                       3
                     </span>
                   </div>
-                  <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  <Link to={"/profil"}>
+                    <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  </Link>
                 </div>
               ) : (
                 <Link to={"/auth/login"}>
@@ -122,45 +132,49 @@ const Navbar = () => {
             </div>
             {/* Bouton hamburger mobile */}
             <div className="flex gap-4 justify-center items-center md:hidden">
-              <button
-                onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="md:hidden rounded-lg hover:bg-gray-100 transition-colors"
-                aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
-              >
-                <svg
-                  className="w-4 h-4 text-gray-700"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
+              <div className="flex gap-3 flex-row justify-center items-center">
+                <button
+                  onClick={() => setIsMenuOpen(!isMenuOpen)}
+                  className="md:hidden rounded-lg hover:bg-gray-100 cursor-pointer transition-colors"
+                  aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
                 >
-                  {isMenuOpen ? (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M6 18L18 6M6 6l12 12"
-                    />
-                  ) : (
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={2}
-                      d="M4 6h16M4 12h16M4 18h16"
-                    />
-                  )}
-                </svg>
-              </button>
-              {isUserConnected && (
-                <div className="flex gap-3 justify-center items-center">
+                  <svg
+                    className="w-7 h-7 text-gray-700"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    {isMenuOpen ? (
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M6 18L18 6M6 6l12 12"
+                      />
+                    ) : (
+                      <path
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        strokeWidth={2}
+                        d="M4 6h16M4 12h16M4 18h16"
+                      />
+                    )}
+                  </svg>
+                </button>
+                {isUserConnected && (
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
-                    <FiShoppingCart className="w-4 h-4 cursor-pointer" />
-                    <span className="absolute -top-1.5 left-2.5 bg-amber-900 rounded-full w-3 h-3 flex items-center justify-center text-[0.6rem] text-white ">
+                    <Link to={"/cart"}>
+                      <FiShoppingCart className="w-6 h-6 cursor-pointer" />
+                    </Link>
+                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-[0.6rem] text-white ">
                       3
                     </span>
                   </div>
-                  <FaUserCircle className="w-5 h-5 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
-                </div>
-              )}
+                )}
+                <Link to={"/profil"}>
+                  <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                </Link>
+              </div>
             </div>
           </div>
         </div>

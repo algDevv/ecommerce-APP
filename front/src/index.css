@@ -1,24 +1,28 @@
-@tailwind utilities;
-
-
 @import "tailwindcss";
-/* @theme {
-  --color-greenroots-green: #166534;
-  --color-greenroots-green-dark: #14532d;
-} */
 
+/* daisyUI uniquement pour les composants, sans thèmes ni styles globaux */
+@plugin "daisyui";
+
+/* Variables globales que tu veux garder */
 :root {
   --white: #fff;
-  --green-dark: #202F19;
+  --green-dark: #202f19;
   --gray-light: #f3f4f6;
-  --gray: #6b7280;
+  --gray: rgb(204, 203, 203);
+  --tw-text-shadow-color: #000;
+}
+.shadow-black {
+  --tw-shadow-color: #000 !important;
 }
 
-/* * {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-} */
+.custom-shadow {
+  --shadow: 
+    /* bas : flou et plus gros */ 0 4px 12px rgba(20, 16, 16, 0.3);
+
+  box-shadow: var(--shadow);
+  background-color: var(--white);
+}
+/* Reset de base */
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
@@ -31,33 +35,11 @@ input:focus {
   box-shadow: none !important;
 }
 
-
-
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
 input:-webkit-autofill:active {
   transition: background-color 9999s ease-in-out 0s;
   -webkit-text-fill-color: inherit !important;
-  box-shadow: 0 0 0px 1000px var(--bg) inset !important;  /* remet ton background normal */
-}
-
-
-/* largeur de la scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-/* background (rail) */
-::-webkit-scrollbar-track {
-  background: var(--gray-light); /* ton fond clair */
-}
-/* partie draggable (thumb) */
-::-webkit-scrollbar-thumb {
-  background: var(--green-dark); /* ✅ ta couleur */
-  border-radius: 9999px;
-}
-/* hover du thumb */
-::-webkit-scrollbar-thumb:hover {
-  background: var(--green);
+  box-shadow: 0 0 0px 1000px var(--bg) inset !important;
 }
