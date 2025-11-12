@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { productsController } from '../controllers/products.controller';
+import upload from '../services/uploadService';
 
 export const productsRouter = Router();
 
@@ -10,10 +11,10 @@ productsRouter.get('/products', productsController.getAllProducts);
 productsRouter.get('/products/:slug', productsController.getProductBySlug);
 
 // Post :
-productsRouter.post("/products", productsController.createProduct);
+productsRouter.post("/products", upload.single('picture'), productsController.createProduct);
 
 // Put :
 productsRouter.put("/products/:slug", productsController.updateProduct);
 
-// Delete : 
+// Delete :
 productsRouter.delete("/products/:slug", productsController.deleteProduct);

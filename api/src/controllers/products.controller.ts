@@ -6,6 +6,7 @@ import {
   updateProductSchema,
 } from "../schemas/products.schema.ts";
 import slugify from "slugify";
+import { uploadFile } from "../services/uploadService.ts";
 
 export const productsController = {
   // GetALL
@@ -93,13 +94,13 @@ export const productsController = {
   async createProduct(req, res) {
     try {
       const validatedData = createProductSchema.parse(req.body);
+      const pictureUrl = uploadFile(req.file);
 
       const {
         name,
         price,
         scientific_name,
         description,
-        picture,
         species,
         planting_country,
         stock,
@@ -113,7 +114,7 @@ export const productsController = {
           scientific_name,
           description,
           price,
-          picture,
+          picture: pictureUrl,
           species,
           slug,
           planting_country,
