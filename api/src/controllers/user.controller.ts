@@ -2,9 +2,51 @@ import { prisma } from "../models";
 import { Request, Response } from "express";
 
 export async function getUsers(req: Request, res: Response) {
-  const users = await prisma.user.findMany();
+  const {
+    sort = "name",        // champ de tri par défaut
+    order = "asc",        // asc | desc
+    page = "1",           // numéro de page
+    limit = "12",         // produits par page (par défaut 12)
+  } = req.query as Record<string, string>;
 
-  console.log(users)
+  const take = parseInt(limit);
+  const skip = (parseInt(page) - 1) * take;
 
-  res.status(200).json({ user: users })
+  const validSortFields = [
+    "firstname",
+    "lastname",
+    "role",
+    "email",
+    "city",
+    "country",
+    "postcode",
+    "last_connection"
+  ];
+
+  const sortField = validSortFields.includes(sort) ? sort : 'firstname';
+
+  const [users, total] = await Promise.all([
+    prisma.user.findMany({
+      orderBy: { [sortField]: order.toLocaleLowerCase() === "desc" ? "desc" : "asc"},
+      skip,
+      take,
+    }),
+    prisma.user.count()
+  ]);
+
+  const totalPages = Math.ceil(total / take);
+
+
+  res.set("Content-Range", `users 0-${users.length -1}/${users.length}`);
+  res.set("Access-Control-Expose-Headers", "Content-Range");
+
+  res.status(200).json({
+    page: parseInt(page),
+    limit: take,
+    total,
+    totalPages,
+    sort: sortField,
+    order: order.toLocaleLowerCase(),
+    users: users
+  });
 }
