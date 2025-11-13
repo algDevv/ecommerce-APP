@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwYzY0YjQxYS1jNDU3LTQ4OGQtODk4ZC1iMGMwNzhmN2E0ZGIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Mjk2MjEwOSwiZXhwIjoxNzYyOTY1NzA5fQ.nL8SwifkRHHpiC4OBTtlBD37oVGHjO3KA5IG8WD0-iw
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3YjgzYTdjYy01NDVkLTQzMTMtYTRhZS0zZmQyZjhiODQwMzciLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwMzc3MDksImV4cCI6MTc2MzA0MTMwOX0.l18aBVPFozmz_RX63WUZkql29zdtsr-6c_IIs1bMiV8
 @product1 = b27c80aa-6598-4531-978f-e9300d7c6792
 @product2 = b96522b0-db94-47ac-b62a-111a2428c254
 
@@ -11,7 +11,7 @@ POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "email": "nouvelutilisateur@test.com",
+    "email": "ouvelutilisateur@test.com",
     "password": "MonMotDePasse1!",
     "confirm": "MonMotDePasse1!",
     "firstname": "Ali",
@@ -27,6 +27,15 @@ Content-Type: application/json
 {
   "email": "rahimmebrouka@gmail.com",
   "password": "MotDePasse123!"
+}
+### Login with the user
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "ouvelutilisateur@test.com",
+    "password": "MonMotDePasse1!"
 }
 
 ### Test route /test avec token valide
@@ -88,5 +97,44 @@ Content-Type: application/json
 ### test récupération product
 GET http://localhost:3000/api/v1/products
 
+<<<<<<< HEAD
 ### Récupération des utilisateurs
 GET http://localhost:3000/api/v1/users
+=======
+POST {{baseUrl}}/order
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "firstname": "John",
+  "lastname": "Doe",
+  "phone": "0601020304",
+  "address": "123 Rue Exemple",
+  "city": "Paris",
+  "postcode": "75001",
+  "country": "France",
+  "total": 120.50,
+  "total_vat": 144.60,
+  "vat": 24.10,
+  "payment_method": "card",
+  "status": "pending",
+  "order_items": [
+    {
+      "product_id": "01fac2e3-cf25-499d-9b13-3962e7ed7188",
+      "qty": 2,
+      "price": 28
+    },
+    {
+      "product_id": "02be9e14-9de7-4779-a0b5-aa3b37b58096",
+      "qty": 1,
+      "price": 30
+    }
+  ]
+}
+
+###
+
+GET {{baseUrl}}/orders
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+>>>>>>> bb2f8a9 (feat(cart&checkout) - Routes pour créer une commande et récuperer pour unuser ses commandes, et pour un admin, toutes les commandes)

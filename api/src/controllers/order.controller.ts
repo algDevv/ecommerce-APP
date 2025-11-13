@@ -1,33 +1,113 @@
 import { Request, Response } from "express";
-
+import { OrderItem, Prisma, prisma } from "../models";
+import { NotFoundError, UnauthorizedError } from "../lib/error";
+import z from "zod";
 
 export async function getAllOrder(req: Request, res: Response) {
 
-    
-    res.status(200).json({message: "pour recup toutes les commandes d'un produit"})
+    const { userId } = req;
+    let isAdmin = false;
+
+    const user = await prisma.user.findUnique({ where: { id: userId } })
+
+    if (!user) {
+        throw new NotFoundError("User not found");
+    }
+    if (user.role === "admin") {
+        isAdmin = true;
+    }
+    // si il est admin il récupere toutes les commandes pas uniquement celle d'un utilisateur
+    if (isAdmin) {
+        const orders = await prisma.order.findMany({
+            include: {
+                order_items: true
+            }
+        })
+        res.status(200).json({ orders });
+    }
+    // si c'est un user je veux récuperer que ses commandes à lui
+    const orders = await prisma.order.findMany({
+        where: {
+            user_id: userId
+        },
+        include: {
+            order_items: true
+        }
+    })
+    res.status(200).json({ orders });
 }
 
 export async function createOrder(req: Request, res: Response) {
-    res.status(200).json({message: "pour passer une commande"})
+
+    const { userId } = req;
+
+    if (!userId) {
+        throw new UnauthorizedError("token invalid or expired")
+    }
+
+    const createOrderBodyShema = z.object({
+        firstname: z.string().min(1),
+        lastname: z.string().min(1),
+        phone: z.string().min(1),
+        address: z.string().min(1),
+        city: z.string().min(1),
+        postcode: z.string().min(1).max(5),
+        country: z.string().min(1),
+        total: z.number().positive(),
+        total_vat: z.number().positive(),
+        vat: z.number().positive(),
+        payment_method: z.string().min(1),
+        status: z.string().min(1)
+    })
+
+    const { firstname, lastname, phone, address, city, postcode, country, total,
+        total_vat, vat, payment_method, status } = await createOrderBodyShema.parseAsync(req.body)
+
+    const { order_items } = req.body;
+
+    const nbOrder = await prisma.order.count();
+
+    const createdOrder = await prisma.order.create({
+        data: {
+            firstname: firstname,
+            lastname: lastname,
+            phone: phone,
+            address: address,
+            city: city,
+            postcode: postcode,
+            country: country,
+            order_number: String(nbOrder + 1),
+            total: total,
+            total_vat: total_vat,
+            vat: vat,
+            payment_method: payment_method,
+            status: status,
+            order_items: {
+                create: order_items
+            },
+            user_id: userId
+        }
+    })
+    res.status(200).json({ createdOrder })
 }
 
 
 
 export async function getOneOrder(req: Request, res: Response) {
 
-    
-    res.status(200).json({message: "pour recup une commande"})
+
+    res.status(200).json({ message: "pour recup une commande" })
 }
 
 export async function updateOrder(req: Request, res: Response) {
 
-    
-    res.status(200).json({message: "pour modif une commande"})
+
+    res.status(200).json({ message: "pour modif une commande" })
 }
 
 // Pour annuler une commande passée
-export async function deleteOrder(req: Request, res: Response) { 
+export async function deleteOrder(req: Request, res: Response) {
 
-    
-    res.status(200).json({message: "pour annuler une commande"})
+
+    res.status(200).json({ message: "pour annuler une commande" })
 }
