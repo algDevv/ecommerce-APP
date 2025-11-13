@@ -10,11 +10,11 @@ export default function ProductDescription() {
 
   const {slug} = useParams();
   const [product, setProduct] = useState<Product>();
-  const url = `http://localhost:3000/api/v1/products/`;
+  const url = `http://localhost:3000/api/v1/products`;
 
   async function fetchProduct() {
     try {
-      const response =  await fetch (`${url}${slug}`);
+      const response =  await fetch (`${url}/${slug}`);
       if(!response.ok) {
         throw new Error(`Erreur lors de la récupération du produit : ${response.status}`);
       }
@@ -91,9 +91,33 @@ export default function ProductDescription() {
 
   // Produits similaires
 
-  async function similarProducts () {
-    
+  const [products, setProducts] = useState<Product[]>([]);
+  const [sameCountries, setSameCountries] = useState<Product[]>([]);
+
+  async function fetchSimilarProducts() {
+    try {
+      const response = await fetch("http://localhost:3000/api/v1/products");
+      if (!response.ok) throw new Error(`Erreur ${response.status}`);
+
+      const result = await response.json();
+
+      const similar = result.products.filter(
+        (p: Product) =>
+          p.planting_country?.trim().toLowerCase() === product?.planting_country?.trim().toLowerCase() &&
+          p.id !== product?.id
+      );
+
+      setSameCountries(similar);
+    } catch (error) {
+      console.error(error);
+    }
   }
+
+  useEffect(() => {
+    if (!product) return;
+    fetchSimilarProducts();
+  }, [product]);
+
 
 
   if (!product) {
@@ -162,12 +186,15 @@ return (
     <p className="bg-[#e8ddd0] p-10 mt-5">{product.description}</p>
   </div>
 
-  <h3 className="flex justify-center font-semibold text-3xl">Produits similaires</h3>
-  <div className="flex flex-wrap justify-center p-5 gap-3 mt-5">
-    {/*<ProductCard/>*/}
-  </div>
+  <h3 className="text-3xl font-semibold text-center m-10">
+  Produits similaires
+  </h3>
+
+  
+
+
 
 </div>
   
-  )
+)
 };

@@ -47,7 +47,6 @@ const TypewriterText = ({
 export default function AllProducts() {
   const url = "http://localhost:3000/api/v1/products";
 
-  const [allProducts, setAllProducts] = useState<Product[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
 
   const [page, setPage] = useState<number>(1);
@@ -71,7 +70,6 @@ export default function AllProducts() {
 
       const result = await response.json();
 
-      setAllProducts(result.products);
       setProducts(result.products);
       setTotalPages(result.totalPages);
     } catch (error) {
@@ -98,14 +96,14 @@ export default function AllProducts() {
   const handleSearch = () => {
     const filter = search.toLowerCase().trim();
 
-    const filteredProducts = allProducts.filter(
-      (product) =>
-        (product.name || "").toLowerCase().includes(filter) ||
-        (product.slug || "").toLowerCase().includes(filter) ||
-        (product.scientific_name || "").toLowerCase().includes(filter) ||
-        (product.species || "").toLowerCase().includes(filter) ||
-        (product.planting_country || "").toLowerCase().includes(filter)
-    );
+  const filteredProducts = products.filter(
+    (product) =>
+      (product.name || "").toLowerCase().includes(filter) ||
+      (product.slug || "").toLowerCase().includes(filter) ||
+      (product.scientific_name || "").toLowerCase().includes(filter) ||
+      (product.species || "").toLowerCase().includes(filter) ||
+      (product.planting_country || "").toLowerCase().includes(filter)
+  );
 
     setProducts(filteredProducts);
     setPage(1);
