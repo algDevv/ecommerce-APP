@@ -1,7 +1,10 @@
-import { NotFoundError } from "../lib/error";
+import * as z from "zod";
+import { BadRequestError, NotFoundError } from "../lib/error";
 import { prisma } from "../models";
 import { Request, Response } from "express";
 import type { ReqWithUser } from "../@types/express";
+import { updateUserSchema } from "../schemas/users.schema";
+import argon2 from "argon2";
 
 export async function getUsers(req: Request, res: Response) {
   const {
@@ -85,5 +88,48 @@ export async function getUserById(req: ReqWithUser, res: Response) {
 }
 
 export async function updateUserById(req: Request, res: Response) {
-  res.status(200).json('hello');
+  let id: string | undefined;
+
+  try {
+    if (req.headers['x-client-type'] === 'admin') {
+      id = req.params.id;
+    } else {
+      if (req.userId) {
+        id = req.userId;
+      }
+    }
+    if (!id) throw new NotFoundError("User not found");
+
+    const existingUser = await prisma.user.findUnique({ where: { id }});
+    if (!existingUser) throw new NotFoundError('User not found');
+
+    const validatedData = updateUserSchema.parse(req.body);
+
+     const updateData: any = {
+      ...validatedData,
+      updated_at: new Date(),
+    };
+
+    if (validatedData.password) {
+      const hashedPassword = await argon2.hash(validatedData.password);
+      updateData.password = hashedPassword;
+    }
+
+    const user = await prisma.user.update({
+      where: { id: id },
+      data: updateData,
+      select: {
+        id: true,
+        email: true,
+        firstname: true,
+        lastname: true,
+        role: true,
+        updated_at: true,
+      },
+    })
+
+    res.status(200).json(user);
+  } catch (error) {
+    if (error instanceof z.ZodError) throw new BadRequestError('Data is not validate');
+  };
 }
