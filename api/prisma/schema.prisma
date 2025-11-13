@@ -55,7 +55,6 @@ model Product {
   order_items OrderItem[]
   cart_items  CartItem[]
 }
-
 model Order {
   id             String   @id @default(uuid())
   firstname      String
@@ -78,7 +77,7 @@ model Order {
   // Relations
   user_id     String
   user        User        @relation(fields: [user_id], references: [id])
-  order_items OrderItem[]
+  order_items OrderItem[] // <-- juste la relation normale, pas de onDelete ici
 }
 
 model OrderItem {
@@ -91,7 +90,7 @@ model OrderItem {
   // Relations
   order_id   String
   product_id String
-  order      Order   @relation(fields: [order_id], references: [id])
+  order      Order   @relation(fields: [order_id], references: [id], onDelete: Cascade) // <-- ici !!
   product    Product @relation(fields: [product_id], references: [id])
 }
 

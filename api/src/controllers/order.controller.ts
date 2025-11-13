@@ -128,6 +128,28 @@ export async function updateOrder(req: Request, res: Response) {
 // Pour annuler une commande passée
 export async function deleteOrder(req: Request, res: Response) {
 
+    const { userId } = req;
+    const { orderId } = req.params;
 
-    res.status(200).json({ message: "pour annuler une commande" })
+    const orderToDelete = await prisma.order.findFirst({
+        where: {
+            id: orderId
+        },
+        include: {
+            user: true
+        }
+    })
+    if(!orderToDelete){
+        throw new NotFoundError("Order not found")
+    }
+
+    if (userId !== orderToDelete.user.id) {
+        throw new UnauthorizedError("This is not your order")
+    }
+    const order = await prisma.order.delete({
+        where: {
+            id: orderId
+        }
+    })
+    res.status(200).json({ message: `Votre commande N°${order.order_number} à été supprimé avec succées`, order })
 }

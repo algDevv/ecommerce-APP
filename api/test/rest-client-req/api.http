@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkYjllOGI4Zi01YWNhLTRkYzctYjhmYy1lYmM3YjAyYjM1MGQiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA0MzM3OSwiZXhwIjoxNzYzMDQ2OTc5fQ.1Huc9ua883sghByVBcdyR1f1RWw7s-4WjXQeqwiIgVY
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwODg3ZjM5OS1iOGM1LTQ0NDItYWNkNy0wYTE0ZGExYjViNjAiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA0NTY2MCwiZXhwIjoxNzYzMDQ5MjYwfQ.mtniIzOIBJg-QKxDPinSI3tu_xkIBc18PmUh8UyouLA
 @product1 = 01fac2e3-cf25-499d-9b13-3962e7ed7188
 @product2 = 02be9e14-9de7-4779-a0b5-aa3b37b58096
 
@@ -48,7 +48,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/02be9e14-9de7-4779-a0b5-aa3b37b58096
+POST {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -56,7 +56,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/01fac2e3-cf25-499d-9b13-3962e7ed7188
+POST {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -64,7 +64,7 @@ Content-Type: application/json
 
 ### Update incremente item to cart
 
-PATCH {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+PATCH {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -72,7 +72,7 @@ Content-Type: application/json
 
 ### Remove item from cart
 
-DELETE {{baseUrl}}/cart/02be9e14-9de7-4779-a0b5-aa3b37b58096
+DELETE {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -98,7 +98,7 @@ Content-Type: application/json
 ### test récupération product
 GET http://localhost:3000/api/v1/products
 
-<<<<<<< HEAD
+
 ### Récupération des utilisateurs
 GET http://localhost:3000/api/v1/users
 =======
@@ -121,12 +121,12 @@ Authorization: Bearer {{accessToken}}
   "status": "pending",
   "order_items": [
     {
-      "product_id": "01fac2e3-cf25-499d-9b13-3962e7ed7188",
+      "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
       "qty": 2,
       "price": 28
     },
     {
-      "product_id": "02be9e14-9de7-4779-a0b5-aa3b37b58096",
+      "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
       "qty": 1,
       "price": 30
     }
@@ -137,18 +137,19 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/e380a887-6202-4041-97e3-9fcb4048d9ea
+GET {{baseUrl}}/order/0b1ecc75-b481-49c0-b936-e3c21006dd00
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
+
+### Get all orders
 
 GET {{baseUrl}}/orders
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
-<<<<<<< HEAD
->>>>>>> bb2f8a9 (feat(cart&checkout) - Routes pour créer une commande et récuperer pour unuser ses commandes, et pour un admin, toutes les commandes)
-=======
 
-###
->>>>>>> 5576c4f (feat(cart&checkout) - Routes pour récuperer une seule commande terminé)
+### Delete an order by ID
+DELETE {{baseUrl}}/order/c8a47efe-aaa1-497c-a248-63d312f3d51f
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json

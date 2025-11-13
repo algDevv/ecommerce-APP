@@ -8,4 +8,4 @@ router.get("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.ge
 router.get("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.getOneOrder)
 router.post("/order", checkRoleAndSetUser(["user"]), orderController.createOrder)
 router.patch("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.updateOrder)
-router.delete("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)
+router.delete("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)
