@@ -2,8 +2,8 @@
 
 @baseUrl = http://localhost:3000/api/v1
 @accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwODg3ZjM5OS1iOGM1LTQ0NDItYWNkNy0wYTE0ZGExYjViNjAiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA1MjAyNCwiZXhwIjoxNzYzMDU1NjI0fQ.kR2aTZ_ys93CL2ySDPUB8nwLPWx8FVj_frbc2e1M8tc
-@product1 = 01fac2e3-cf25-499d-9b13-3962e7ed7188
-@product2 = 02be9e14-9de7-4779-a0b5-aa3b37b58096
+@product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
+@product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 
 ### Register a new user with valid password
 
@@ -57,7 +57,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
+POST {{baseUrl}}/cart/3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -90,6 +90,14 @@ DELETE {{baseUrl}}/carts
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
+### Get current cart
+
+GET {{baseUrl}}/carts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
 ### Get current user
 
 GET {{baseUrl}}/auth/me
@@ -104,6 +112,7 @@ GET http://localhost:3000/api/v1/products
 
 ###
 
+### Création d'une commande
 POST {{baseUrl}}/order
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
@@ -139,7 +148,7 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/31fafdd4-72e9-4101-87e4-7c45ecbf7b84
+GET {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -153,7 +162,7 @@ Content-Type: application/json
 
 ### Delete an order by ID
 
-DELETE {{baseUrl}}/order/c969dff6-9d39-4497-b29a-a4a6b3d511dc
+DELETE {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -161,7 +170,7 @@ Content-Type: application/json
 
 ### Update an existing order
 
-PATCH {{baseUrl}}/order/31fafdd4-72e9-4101-87e4-7c45ecbf7b84
+PATCH {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
