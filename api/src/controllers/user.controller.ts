@@ -1,6 +1,7 @@
 import { NotFoundError } from "../lib/error";
 import { prisma } from "../models";
 import { Request, Response } from "express";
+import type { ReqWithUser } from "../@types/express";
 
 export async function getUsers(req: Request, res: Response) {
   const {
@@ -52,7 +53,7 @@ export async function getUsers(req: Request, res: Response) {
   });
 }
 
-export async function getUserById(req: Request, res: Response) {
+export async function getUserById(req: ReqWithUser, res: Response) {
   let id: string | undefined;
 
   if (req.headers['x-client-type'] === 'admin') {
