@@ -3,7 +3,7 @@ import { productsRouter } from "./products.router";
 import { router as authRoutes } from "./auth.routes.ts"
 import { router as cartRoutes } from "./cart.routes.ts"
 import { router as orderRoutes} from "./orders.router.ts"
-import { router as userRoutes } from "./admin/user.routes.ts"
+import { router as userRoutes } from "./user.routes.ts"
 
 
 export const router = Router();

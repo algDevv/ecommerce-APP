@@ -1,3 +1,4 @@
+import { NotFoundError } from "../lib/error";
 import { prisma } from "../models";
 import { Request, Response } from "express";
 
@@ -49,4 +50,27 @@ export async function getUsers(req: Request, res: Response) {
     order: order.toLocaleLowerCase(),
     users: users
   });
+}
+
+export async function getUserById(req: Request, res: Response) {
+  const { id } = req.params;
+
+  const user = await prisma.user.findFirst({
+    where: {
+      id: id
+    },
+    omit: {
+      password: true
+    },
+  })
+
+  if (!user) {
+    throw new NotFoundError("User not found");
+  }
+
+  res.status(200).json(user)
+}
+
+export async function updateUserById(req: Request, res: Response) {
+  res.status(200).json('hello');
 }
