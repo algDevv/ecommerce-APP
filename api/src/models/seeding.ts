@@ -5,7 +5,7 @@ async function main() {
   // -------------------------
   // 1. Users
   // -------------------------
-  const hashedPassword = await argon2.hash("password123"); // hash commun pour les tests
+  const hashedPassword = await argon2.hash("Password123!"); // hash commun pour les tests
 
   const user1 = await prisma.user.create({
     data: {

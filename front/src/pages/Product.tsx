@@ -1,19 +1,20 @@
 import { useEffect, useState } from 'react';
 import type { Product } from "../@types";
 import { useParams } from 'react-router';
+import { useAuth } from '../Context/AuthContext.tsx';
 import { ProductCard } from "../components/ProductCard";
 
 export default function ProductDescription() {
 
-  {/*Get product*/}
+  /*Get product*/
 
   const {slug} = useParams();
   const [product, setProduct] = useState<Product>();
-  const url = `http://localhost:3000/api/v1/products/${slug}`;
+  const url = `http://localhost:3000/api/v1/products/`;
 
   async function fetchProduct() {
     try {
-      const response =  await fetch (url);
+      const response =  await fetch (`${url}${slug}`);
       if(!response.ok) {
         throw new Error(`Erreur lors de la récupération du produit : ${response.status}`);
       }
@@ -29,7 +30,7 @@ export default function ProductDescription() {
   }, [slug]);
 
 
-  {/*Pricing*/}
+  /*Pricing*/
 
   const [quantity, setQuantity] = useState(1);
 
@@ -41,7 +42,7 @@ export default function ProductDescription() {
   }
 
   function reduceQuantity () {
-    if (quantity > 0) {
+    if (quantity > 1) {
       const reduceOne = quantity - 1;
       setQuantity(reduceOne)
     }
@@ -52,8 +53,55 @@ export default function ProductDescription() {
   }, [addQuantity, reduceQuantity])
 
 
+  /*Add to cart*/
+
+  const {user, token} = useAuth();
+  const [message, setMessage] = useState("");
+
+  async function addToCart() {
+  if (!user || !token) {
+    setMessage("Connectez-vous pour ajouter un produit au panier");
+    return;
+  }
+
+  try {
+    const response = await fetch(`http://localhost:3000/api/v1/cart/${product.id}`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Authorization": `Bearer ${token}`,
+      },
+      body: JSON.stringify({
+        quantity,
+      }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur ${response.status}`);
+    }
+
+    const result = await response.json();
+    alert("✅ Produit ajouté au panier !");
+    console.log("Réponse serveur :", result);
+  } catch (error) {
+    console.error("Erreur :", error);
+    setMessage("❌ Erreur lors de l'ajout au panier");
+  }
+}
+
+  // Produits similaires
+
+  async function similarProducts () {
+    
+  }
+
+
   if (!product) {
-    return <p>Chargement...</p>;
+    return (
+    <div className="flex justify-center items-center h-screen">
+      <p className="font-medium text-lg">Chargement...</p>
+    </div>
+    );
   }
 
 return (
@@ -99,8 +147,12 @@ return (
             <button onClick={addQuantity} className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">+</button>
           </div>
         </div>
+
       </div>
-      <button className="bg-green-800 text-white p-2 rounded-xl hover:bg-green-900 mx-auto w-fit">Ajouter au panier</button>
+
+      <button onClick={addToCart} className="bg-green-800 text-white p-2 rounded-xl hover:bg-green-900 hover:scale-105 mx-auto w-fit">
+      Ajouter au panier</button>
+      <span className="mx-auto text-orange-400">{message}</span>
       
     </section>
   </div>

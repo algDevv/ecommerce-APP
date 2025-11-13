@@ -1,5 +1,6 @@
 import type {Product} from '../@types/index';
 import {Link} from 'react-router';
+import ProductDescription from '../pages/Products.tsx';
 
 type ProductCardProps = {
   product: Product;
@@ -22,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className='pl-2 pb-1'>Nom latin : {product.scientific_name}</p>
         <p className='pl-2 pb-1'>Espèce : {product.species}</p>
         <p className='pl-2 pb-1'>Pays : {product.planting_country}</p>
-        <Link className='flex items-center justify-center hover:scale-110 transition-transform duration-300 border rounded-lg w-15 p-0.25 m-2 text-sm mt-auto ml-auto' to={`/products/${product.slug}`}>Détails</Link>
+        <Link onClick={ProductDescription} className='flex items-center justify-center hover:scale-110 transition-transform duration-300 border rounded-lg w-15 p-0.25 m-2 text-sm mt-auto ml-auto bg-green-800 text-white font-medium' to={`/products/${product.slug}`}>Détails</Link>
       </article>
     );
 };
