@@ -160,16 +160,27 @@ const DataProvider = {
     resource: string,
     params: GetOneParams,
   ): Promise<GetOneResult> => {
-    const slug: string = params.id;
+    if (resource === "products") {
+      const slug: string = params.id;
 
-    const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
+      const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
+      return {
+        data: {
+          ...json,
+          id: slug,
+        },
+      };
+    }
 
-    return {
-      data: {
-        ...json,
-        id: slug,
-      },
-    };
+    if (resource === "users") {
+      const { json } = await httpClient(`${apiUrl}/${resource}/${params.id}`);
+
+      return {
+        data: json,
+      };
+    }
+
+    return baseProvider.getOne(resource, params);
   },
   create: async (
     resource: string,
