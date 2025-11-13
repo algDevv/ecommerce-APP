@@ -48,3 +48,20 @@ export interface GetUsersResponse {
   order: string;
   users: UserItem[];
 }
+
+export type ProductParams = {
+  name: string;
+  scientific_name?: string;
+  description?: string;
+  price: number;
+  picture?:
+    | {
+        rawFile?: File;
+        src?: string;
+      }
+    | string
+    | null;
+  species?: string;
+  planting_country?: string;
+  stock?: number;
+};
