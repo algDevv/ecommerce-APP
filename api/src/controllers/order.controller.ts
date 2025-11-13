@@ -2,8 +2,8 @@ import { Request, Response } from "express";
 import { OrderItem, Prisma, prisma } from "../models";
 import { BadRequestError, NotFoundError, UnauthorizedError } from "../lib/error";
 import z from "zod";
-import { profileEnd } from "console";
-import { notDeepEqual } from "assert";
+import { getTotal, getTotalVat } from "../lib/totalOrder";
+import { v4 as uuidv4 } from "uuid";
 
 export async function getAllOrder(req: Request, res: Response) {
 
@@ -67,7 +67,12 @@ export async function createOrder(req: Request, res: Response) {
 
     const { order_items } = req.body;
 
-    const nbOrder = await prisma.order.count();
+    // fonction qui permet de calculer le total en back avant de l'enregistrer 
+    const currTotal = getTotal(order_items);
+    // fonction qui permet de calculer le total vat en back avant de l'enregistrer 
+    const currTotalVat = getTotalVat(order_items, vat);
+
+    const order_number = uuidv4();
 
     const createdOrder = await prisma.order.create({
         data: {
@@ -78,9 +83,9 @@ export async function createOrder(req: Request, res: Response) {
             city: city,
             postcode: postcode,
             country: country,
-            order_number: String(nbOrder + 1),
-            total: total,
-            total_vat: total_vat,
+            order_number: String(order_number),
+            total: currTotal,
+            total_vat: currTotalVat,
             vat: vat,
             payment_method: payment_method,
             status: status,

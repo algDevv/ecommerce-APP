@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwODg3ZjM5OS1iOGM1LTQ0NDItYWNkNy0wYTE0ZGExYjViNjAiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA0NTY2MCwiZXhwIjoxNzYzMDQ5MjYwfQ.mtniIzOIBJg-QKxDPinSI3tu_xkIBc18PmUh8UyouLA
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwODg3ZjM5OS1iOGM1LTQ0NDItYWNkNy0wYTE0ZGExYjViNjAiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA1MjAyNCwiZXhwIjoxNzYzMDU1NjI0fQ.kR2aTZ_ys93CL2ySDPUB8nwLPWx8FVj_frbc2e1M8tc
 @product1 = 01fac2e3-cf25-499d-9b13-3962e7ed7188
 @product2 = 02be9e14-9de7-4779-a0b5-aa3b37b58096
 
@@ -40,6 +40,7 @@ Content-Type: application/json
 }
 
 ### Test route /test avec token valide
+
 GET http://localhost:3000/test
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxYzA0MGZmZi02NGEyLTRjZWItOTdlNC03ZTdlZWZhMDU5NDkiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjIyMDM1NjIsImV4cCI6MTc2MjIwNzE2Mn0.niU_W5oNXr-FppitcPdWayQKWvCRr8FRBxsFi0Vg5ZE
 Content-Type: application/json
@@ -78,11 +79,12 @@ Content-Type: application/json
 
 ###
 
-### Delete all items from cart
 ### Test route /test sans token
+
 GET http://localhost:3000/test
 Content-Type: application/json
 
+### Delete all items from cart
 
 DELETE {{baseUrl}}/carts
 Authorization: Bearer {{accessToken}}
@@ -95,12 +97,12 @@ Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
+
 ### test récupération product
+
 GET http://localhost:3000/api/v1/products
 
-
-### Récupération des utilisateurs
-GET http://localhost:3000/api/v1/users
+###
 
 POST {{baseUrl}}/order
 Content-Type: application/json
@@ -150,36 +152,38 @@ Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ### Delete an order by ID
-DELETE {{baseUrl}}/order/0b1ecc75-b481-49c0-b936-e3c21006dd00
+
+DELETE {{baseUrl}}/order/c969dff6-9d39-4497-b29a-a4a6b3d511dc
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
 
 ### Update an existing order
+
 PATCH {{baseUrl}}/order/31fafdd4-72e9-4101-87e4-7c45ecbf7b84
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 {
-  "firstname": "John Updated",
-  "lastname": "Doe Updated",
-  "phone": "0605050505",
-  "address": "45 Rue Modifiée",
-  "city": "Lyon",
-  "postcode": "69000",
-  "country": "France",
-  "payment_method": "cartecadeaux",
-  "order_items": [
-    {
-      "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
-      "qty": 1000,
-      "price": 25.5
-    },
-    {
-      "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
-      "qty": 1000,
-      "price": 29.99
-    }
-  ]
+    "firstname": "John Updated",
+    "lastname": "Doe Updated",
+    "phone": "0605050505",
+    "address": "45 Rue Modifiée",
+    "city": "Lyon",
+    "postcode": "69000",
+    "country": "France",
+    "payment_method": "cartecadeaux",
+    "order_items": [
+        {
+            "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
+            "qty": 1000,
+            "price": 25.5
+        },
+        {
+            "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
+            "qty": 1000,
+            "price": 29.99
+        }
+    ]
 }
