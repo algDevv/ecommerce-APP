@@ -45,6 +45,7 @@ const httpClient = (url: string, options: any = {}) => {
   const token = localStorage.getItem("auth_token");
   if (token) {
     options.headers.set("Authorization", `Bearer ${token}`);
+    options.headers.set("X-Client-Type", "admin");
   }
 
   return fetchUtils.fetchJson(url, options);

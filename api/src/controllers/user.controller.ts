@@ -53,7 +53,19 @@ export async function getUsers(req: Request, res: Response) {
 }
 
 export async function getUserById(req: Request, res: Response) {
-  const { id } = req.params;
+  let id: string | undefined;
+
+  if (req.headers['x-client-type'] === 'admin') {
+    id = req.params.id;
+  } else {
+    if (req.userId){
+      id = req.userId;
+    }
+  }
+
+   if (!id) {
+    throw new NotFoundError("Missing user ID");
+  }
 
   const user = await prisma.user.findFirst({
     where: {
