@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { passwordZodSchema } from "./utils.ts";
 import z from "zod";
-import { BadRequestError, ConflictError, NotFoundError, UnauthorizedError } from "../lib/error.ts";
+import { BadRequestError, ConflictError, UnauthorizedError } from "../lib/error.ts";
 import { prisma } from "../models/index.ts"
 import * as argon2 from "argon2";
 import { GenerateToken } from "../lib/token.ts";
@@ -81,36 +81,9 @@ export async function Login(req: Request, res: Response) {
     address: user.address,
     city: user.city,
     postcode: user.postcode,
-    country: user.country
+    country: user.country,
+    role: user.role
   }
 
   res.status(200).json({ token: accessToken, currentUser: userWithoutPassword });
-}
-
-export async function GetMe(req: Request, res: Response) {
-
-  const { userId } = req;
-
-  const userWithPassword = await prisma.user.findFirst({
-    where: {
-      id: userId
-    }
-  })
-
-  if (!userWithPassword) {
-    throw new NotFoundError("User not found");
-  }
-
-  const userWithoutPassword = {
-    email: userWithPassword.email,
-    firstname: userWithPassword.firstname,
-    lastname: userWithPassword.lastname,
-    phone: userWithPassword.phone,
-    address: userWithPassword.address,
-    city: userWithPassword.city,
-    postcode: userWithPassword.postcode,
-    country: userWithPassword.country
-  }
-
-  res.status(200).json({ userWithoutPassword })
 }
