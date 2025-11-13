@@ -27,6 +27,4 @@ export function checkRoleAndSetUser(role: Roles[]) {
         req.userId = user.id;
         next();
     }
-
-
 }
