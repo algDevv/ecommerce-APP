@@ -80,7 +80,10 @@ const FooterMain = () => {
           </h3>
           <ul className="space-y-1.5">
             <li>
-              <NavLink to="/notre-histoire" label="Notre histoire" disabled />
+              <NavLink 
+              to="/our-story" 
+              label="Notre histoire"
+              />
             </li>
             <li>
               <Link to="/contact" className="hover:text-white transition">
