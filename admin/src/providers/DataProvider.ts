@@ -12,17 +12,24 @@ import {
   UpdateResult,
 } from "react-admin";
 import simpleRestProvider from "ra-data-simple-rest";
-import { GetProductsResponse, ProductItem } from "../@types/dataprovider";
+import {
+  GetProductsResponse,
+  GetUsersResponse,
+  ProductItem,
+} from "../@types/dataprovider";
 
 type ProductParams = {
   name: string;
   scientific_name?: string;
   description?: string;
   price: number;
-  picture?: {
-    rawFile?: File;
-    src?: string;
-  } | string | null;
+  picture?:
+    | {
+        rawFile?: File;
+        src?: string;
+      }
+    | string
+    | null;
   species?: string;
   planting_country?: string;
   stock?: number;
@@ -55,7 +62,12 @@ const createProductFormData = (
   // Gestion de l'image
   const pictureValue = params.data.picture;
 
-  if (typeof pictureValue === "object" && pictureValue !== null && "rawFile" in pictureValue && pictureValue.rawFile instanceof File) {
+  if (
+    typeof pictureValue === "object" &&
+    pictureValue !== null &&
+    "rawFile" in pictureValue &&
+    pictureValue.rawFile instanceof File
+  ) {
     // Cas 1 : Nouvelle image uploadée
     formData.append("picture", pictureValue.rawFile);
   } else if ("id" in params && params.id) {
@@ -64,7 +76,12 @@ const createProductFormData = (
       // Cas 2 : Image supprimée (utilisateur a cliqué sur le bouton delete)
       // Envoyer une chaîne vide pour signaler la suppression
       formData.append("picture", "");
-    } else if (typeof pictureValue === "object" && pictureValue !== null && "src" in pictureValue && pictureValue.src) {
+    } else if (
+      typeof pictureValue === "object" &&
+      pictureValue !== null &&
+      "src" in pictureValue &&
+      pictureValue.src
+    ) {
       // Cas 3 : Image existante non modifiée
       // Envoyer le chemin existant
       formData.append("picture", pictureValue.src);
@@ -113,17 +130,31 @@ const DataProvider = {
       order,
     });
 
-    const { json } = (await httpClient(
+    const { json } = await httpClient(
       `${apiUrl}/${resource}?${query.toString()}`,
-    )) as { json: GetProductsResponse };
+    );
 
-    return {
-      data: json.products.map((item: ProductItem) => ({
-        ...item,
-        id: item.slug,
-      })),
-      total: json.total,
-    };
+    if (resource === "products") {
+      const JsonResult = json as GetProductsResponse;
+
+      return {
+        data: JsonResult.products.map((item: ProductItem) => ({
+          ...item,
+          id: item.slug,
+        })),
+        total: json.total,
+      };
+    }
+
+    if (resource === "users") {
+      const jsonResult = json as GetUsersResponse;
+      return {
+        data: jsonResult.users,
+        total: jsonResult.total,
+      };
+    }
+
+    return baseProvider.getList(resource, params);
   },
   getOne: async (
     resource: string,
