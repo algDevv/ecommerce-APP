@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router";
 import { useAuth } from "../Context/AuthContext";
 import { FiShoppingCart } from "react-icons/fi";
@@ -11,10 +11,22 @@ const Navbar = () => {
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isAtTop, setIsAtTop] = useState(true);
 
   // Pages où la navbar reste blanche
   const whiteNavbarPages = ["/", "/products"];
   const isWhiteNavbar = whiteNavbarPages.includes(location.pathname);
+
+  // Détection si on est en haut de page
+  useEffect(() => {
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setIsAtTop(scrollY < 100); // Visible si < 100px du haut
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   // Couleurs dynamiques selon la page
   const navBg = isWhiteNavbar ? "bg-transparent" : "bg-white shadow-md";
@@ -45,7 +57,9 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg} ${
+          isAtTop ? "translate-y-0" : "-translate-y-full"
+        }`}
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
