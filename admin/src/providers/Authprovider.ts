@@ -23,8 +23,6 @@ export const authProvider: AuthProvider = {
 
     const data = await response.json();
 
-    console.log(data);
-
     const token = data.token.token;
     if (!token) throw new Error("Aucun token renvoyé par le serveur");
 
