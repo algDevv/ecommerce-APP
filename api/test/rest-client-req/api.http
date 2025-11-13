@@ -1,9 +1,9 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3YjgzYTdjYy01NDVkLTQzMTMtYTRhZS0zZmQyZjhiODQwMzciLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMwMzc3MDksImV4cCI6MTc2MzA0MTMwOX0.l18aBVPFozmz_RX63WUZkql29zdtsr-6c_IIs1bMiV8
-@product1 = b27c80aa-6598-4531-978f-e9300d7c6792
-@product2 = b96522b0-db94-47ac-b62a-111a2428c254
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJkYjllOGI4Zi01YWNhLTRkYzctYjhmYy1lYmM3YjAyYjM1MGQiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA0MzM3OSwiZXhwIjoxNzYzMDQ2OTc5fQ.1Huc9ua883sghByVBcdyR1f1RWw7s-4WjXQeqwiIgVY
+@product1 = 01fac2e3-cf25-499d-9b13-3962e7ed7188
+@product2 = 02be9e14-9de7-4779-a0b5-aa3b37b58096
 
 ### Register a new user with valid password
 
@@ -11,7 +11,7 @@ POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "email": "ouvelutilisateur@test.com",
+    "email": "uvelutilisateur@test.com",
     "password": "MonMotDePasse1!",
     "confirm": "MonMotDePasse1!",
     "firstname": "Ali",
@@ -20,8 +20,9 @@ Content-Type: application/json
 
 ###
 
-### Route for login
-POST http://localhost:3000/api/v1/auth/login
+### Login with the admin
+
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
@@ -34,7 +35,7 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "email": "ouvelutilisateur@test.com",
+    "email": "uvelutilisateur@test.com",
     "password": "MonMotDePasse1!"
 }
 
@@ -47,7 +48,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+POST {{baseUrl}}/cart/02be9e14-9de7-4779-a0b5-aa3b37b58096
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -55,7 +56,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+POST {{baseUrl}}/cart/01fac2e3-cf25-499d-9b13-3962e7ed7188
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -71,7 +72,7 @@ Content-Type: application/json
 
 ### Remove item from cart
 
-DELETE {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+DELETE {{baseUrl}}/cart/02be9e14-9de7-4779-a0b5-aa3b37b58096
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -134,7 +135,20 @@ Authorization: Bearer {{accessToken}}
 
 ###
 
+### Get one order by ID
+
+GET {{baseUrl}}/order/e380a887-6202-4041-97e3-9fcb4048d9ea
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
 GET {{baseUrl}}/orders
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
+<<<<<<< HEAD
 >>>>>>> bb2f8a9 (feat(cart&checkout) - Routes pour créer une commande et récuperer pour unuser ses commandes, et pour un admin, toutes les commandes)
+=======
+
+###
+>>>>>>> 5576c4f (feat(cart&checkout) - Routes pour récuperer une seule commande terminé)

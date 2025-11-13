@@ -2,6 +2,7 @@ import { Request, Response } from "express";
 import { OrderItem, Prisma, prisma } from "../models";
 import { NotFoundError, UnauthorizedError } from "../lib/error";
 import z from "zod";
+import { profileEnd } from "console";
 
 export async function getAllOrder(req: Request, res: Response) {
 
@@ -95,8 +96,27 @@ export async function createOrder(req: Request, res: Response) {
 
 export async function getOneOrder(req: Request, res: Response) {
 
+    const { userId } = req;
 
-    res.status(200).json({ message: "pour recup une commande" })
+    const { orderId } = req.params;
+
+    const order = await prisma.order.findFirst({
+        where: {
+            id: orderId
+        },
+        include: {
+            order_items: true,
+            user: true
+        }
+    })
+
+    if (!order) {
+        throw new NotFoundError("Commande introuvable");
+    }
+    if (order.user_id !== userId) {
+        throw new UnauthorizedError("Cette commande ne vous appartient pas")
+    }
+    res.status(200).json({ order })
 }
 
 export async function updateOrder(req: Request, res: Response) {
