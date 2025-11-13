@@ -6,13 +6,29 @@ import { FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router";
 
 const Navbar = () => {
-
-
-  const naviguate = useNavigate();
-
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const navigate = useNavigate();
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
+
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  // Pages où la navbar reste blanche
+  const whiteNavbarPages = ["/", "/products"];
+  const isWhiteNavbar = whiteNavbarPages.includes(location.pathname);
+
+  // Couleurs dynamiques selon la page
+  const navBg = isWhiteNavbar ? "bg-transparent" : "bg-white shadow-md";
+  const textColor = isWhiteNavbar ? "text-white" : "text-gray-800";
+  const textColorHover = isWhiteNavbar
+    ? "hover:text-green-300"
+    : "hover:text-green-700";
+  const iconColor = isWhiteNavbar ? "text-white" : "text-gray-800";
+  const logoTextColor = isWhiteNavbar ? "text-white" : "text-gray-900";
+  const logoTextHover = isWhiteNavbar
+    ? "group-hover:text-green-300"
+    : "group-hover:text-green-700";
+  const hamburgerColor = isWhiteNavbar ? "text-white" : "text-gray-700";
+  const textShadow = isWhiteNavbar ? "0 2px 8px rgba(0, 0, 0, 0.5)" : "";
 
   const handleLogout = () => {
     setIsUserConnected(false);
@@ -21,14 +37,16 @@ const Navbar = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("isUserConnected");
-    naviguate("/");
+    navigate("/");
   };
 
   const isActive = (path: string) => location.pathname === path;
 
   return (
     <>
-      <nav>
+      <nav
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg}`}
+      >
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -36,21 +54,23 @@ const Navbar = () => {
               <div className="w-8 h-8 bg-gradient-to-br from-green-700 to-green-950 rounded-lg flex items-center justify-center transform group-hover:rotate-12 transition-transform duration-300">
                 <span className="text-white font-bold text-lg">G</span>
               </div>
-              <span className="text-xl font-bold text-white group-hover:text-green-700 transition-colors">
+              <span
+                className={`text-xl font-bold ${logoTextColor} ${logoTextHover} transition-colors`}
+              >
                 GreenRoots
               </span>
             </Link>
 
-            {/* Navigation */}
+            {/* Navigation Desktop */}
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 to="/"
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/")
                     ? "text-green-700"
-                    : "text-white hover:text-green-700"
+                    : `${textColor} ${textColorHover}`
                 }`}
-                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
+                style={{ textShadow: textShadow }}
               >
                 Accueil
                 <span
@@ -67,9 +87,9 @@ const Navbar = () => {
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/products")
                     ? "text-green-700"
-                    : "text-white hover:text-green-700"
+                    : `${textColor} ${textColorHover}`
                 }`}
-                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
+                style={{ textShadow: textShadow }}
               >
                 Nos Arbres
                 <span
@@ -86,9 +106,9 @@ const Navbar = () => {
                 className={`text-sm font-medium transition-colors relative group ${
                   isActive("/contact")
                     ? "text-green-700"
-                    : "text-white hover:text-green-700"
+                    : `${textColor} ${textColorHover}`
                 }`}
-                style={{ textShadow: "0 2px 8px rgba(0, 0, 0, 0.5)" }}
+                style={{ textShadow: textShadow }}
               >
                 Contact
                 <span
@@ -100,7 +120,8 @@ const Navbar = () => {
                 ></span>
               </Link>
             </div>
-            {/* Bouton avec condition - caché sur mobile */}
+
+            {/* Boutons Desktop */}
             <div className="hidden md:block">
               {isUserConnected ? (
                 <div className="flex justify-center gap-5 items-center p-5">
@@ -112,14 +133,18 @@ const Navbar = () => {
                   </button>
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
                     <Link to={"/cart"}>
-                      <FiShoppingCart className="w-6 h-6 cursor-pointer" />
+                      <FiShoppingCart
+                        className={`w-6 h-6 cursor-pointer ${iconColor}`}
+                      />
                     </Link>
-                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white ">
+                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white">
                       3
                     </span>
                   </div>
                   <Link to={"/profil"}>
-                    <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                    <FaUserCircle
+                      className={`w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150 ${iconColor}`}
+                    />
                   </Link>
                 </div>
               ) : (
@@ -130,7 +155,8 @@ const Navbar = () => {
                 </Link>
               )}
             </div>
-            {/* Bouton hamburger mobile */}
+
+            {/* Boutons Mobile */}
             <div className="flex gap-4 justify-center items-center md:hidden">
               <div className="flex gap-3 flex-row justify-center items-center">
                 <button
@@ -139,7 +165,7 @@ const Navbar = () => {
                   aria-label={isMenuOpen ? "Fermer le menu" : "Ouvrir le menu"}
                 >
                   <svg
-                    className="w-7 h-7 text-gray-700"
+                    className={`w-7 h-7 ${hamburgerColor}`}
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
@@ -164,34 +190,35 @@ const Navbar = () => {
                 {isUserConnected && (
                   <div className="relative hover:-translate-y-0.5 transition-all duration-150">
                     <Link to={"/cart"}>
-                      <FiShoppingCart className="w-6 h-6 cursor-pointer" />
+                      <FiShoppingCart
+                        className={`w-6 h-6 cursor-pointer ${iconColor}`}
+                      />
                     </Link>
-                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-[0.6rem] text-white ">
+                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-[0.6rem] text-white">
                       3
                     </span>
                   </div>
                 )}
                 <Link to={"/profil"}>
-                  <FaUserCircle className="w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150" />
+                  <FaUserCircle
+                    className={`w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150 ${iconColor}`}
+                  />
                 </Link>
               </div>
             </div>
           </div>
         </div>
       </nav>
+
       {/* Menu Mobile */}
       {isMenuOpen && (
         <>
-          {/* Fond noir semi-transparent */}
           <div
             className="fixed inset-0 bg-black/10 z-40 md:hidden"
             onClick={() => setIsMenuOpen(false)}
           />
-
-          {/* Sidebar qui glisse depuis la droite */}
           <div className="fixed top-16 right-0 bottom-0 w-64 bg-white shadow-xl z-50 md:hidden">
             <div className="flex flex-col p-6 space-y-6">
-              {/* Navigation Links */}
               <div className="space-y-1">
                 <Link
                   to="/"
@@ -228,10 +255,8 @@ const Navbar = () => {
                 </Link>
               </div>
 
-              {/* Divider */}
               <div className="border-t border-gray-200" />
 
-              {/* Bouton Mobile */}
               {isUserConnected ? (
                 <Link to={"/"}>
                   <button
@@ -247,9 +272,7 @@ const Navbar = () => {
               ) : (
                 <Link to={"/auth/login"}>
                   <button
-                    onClick={() => {
-                      setIsMenuOpen(false);
-                    }}
+                    onClick={() => setIsMenuOpen(false)}
                     className="w-full px-6 py-2 bg-gradient-to-br from-green-700 to-green-950 text-white text-sm font-medium cursor-pointer rounded-lg hover:bg-green-800 transition-colors"
                   >
                     Connexion
