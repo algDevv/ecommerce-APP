@@ -5,6 +5,8 @@ import { ProductCard } from "../components/ProductCard";
 
 export default function ProductDescription() {
 
+  {/*Get product*/}
+
   const {slug} = useParams();
   const [product, setProduct] = useState<Product>();
   const url = `http://localhost:3000/api/v1/products/${slug}`;
@@ -22,13 +24,37 @@ export default function ProductDescription() {
     }
   }
 
-useEffect(()=> {
-  fetchProduct();
-}, [slug]);
+  useEffect(()=> {
+    fetchProduct();
+  }, [slug]);
 
-if (!product) {
-  return <p>Chargement...</p>;
-}
+
+  {/*Pricing*/}
+
+  const [quantity, setQuantity] = useState(1);
+
+  function addQuantity () {
+    if (quantity < product.stock) {
+      const addOne = quantity + 1;
+      setQuantity(addOne)
+    }
+  }
+
+  function reduceQuantity () {
+    if (quantity > 0) {
+      const reduceOne = quantity - 1;
+      setQuantity(reduceOne)
+    }
+  }
+
+  useEffect(()=> {
+    quantity;
+  }, [addQuantity, reduceQuantity])
+
+
+  if (!product) {
+    return <p>Chargement...</p>;
+  }
 
 return (
 
@@ -66,11 +92,11 @@ return (
         </div>
 
         <div className="flex flex-col gap-2 items-center">
-          <span>{product.price}€</span>
+          <span>{product.price * quantity}€</span>
           <div className="flex gap-3 items-center">
-            <button className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">-</button>
-            <span className="text-xl font-bold">1</span>
-            <button className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">+</button>
+            <button onClick={reduceQuantity} className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">-</button>
+            <span className="text-xl font-bold">{quantity}</span>
+            <button onClick={addQuantity} className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">+</button>
           </div>
         </div>
       </div>
