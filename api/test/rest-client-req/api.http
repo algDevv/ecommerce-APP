@@ -101,7 +101,7 @@ GET http://localhost:3000/api/v1/products
 
 ### Récupération des utilisateurs
 GET http://localhost:3000/api/v1/users
-=======
+
 POST {{baseUrl}}/order
 Content-Type: application/json
 Authorization: Bearer {{accessToken}}
@@ -121,14 +121,14 @@ Authorization: Bearer {{accessToken}}
   "status": "pending",
   "order_items": [
     {
-      "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
+      "product_id": "21ce63cb-a21c-4394-ad31-e510a34244f5",
       "qty": 2,
-      "price": 28
+      "price": 37
     },
     {
-      "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
+      "product_id": "2742711c-23bb-4837-b313-c2d3fb4e6fd9",
       "qty": 1,
-      "price": 30
+      "price": 33
     }
   ]
 }
@@ -137,7 +137,7 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/0b1ecc75-b481-49c0-b936-e3c21006dd00
+GET {{baseUrl}}/order/31fafdd4-72e9-4101-87e4-7c45ecbf7b84
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -150,6 +150,36 @@ Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ### Delete an order by ID
-DELETE {{baseUrl}}/order/c8a47efe-aaa1-497c-a248-63d312f3d51f
+DELETE {{baseUrl}}/order/0b1ecc75-b481-49c0-b936-e3c21006dd00
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
+
+###
+
+### Update an existing order
+PATCH {{baseUrl}}/order/31fafdd4-72e9-4101-87e4-7c45ecbf7b84
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+  "firstname": "John Updated",
+  "lastname": "Doe Updated",
+  "phone": "0605050505",
+  "address": "45 Rue Modifiée",
+  "city": "Lyon",
+  "postcode": "69000",
+  "country": "France",
+  "payment_method": "cartecadeaux",
+  "order_items": [
+    {
+      "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
+      "qty": 1000,
+      "price": 25.5
+    },
+    {
+      "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
+      "qty": 1000,
+      "price": 29.99
+    }
+  ]
+}

@@ -1,8 +1,9 @@
 import { Request, Response } from "express";
 import { OrderItem, Prisma, prisma } from "../models";
-import { NotFoundError, UnauthorizedError } from "../lib/error";
+import { BadRequestError, NotFoundError, UnauthorizedError } from "../lib/error";
 import z from "zod";
 import { profileEnd } from "console";
+import { notDeepEqual } from "assert";
 
 export async function getAllOrder(req: Request, res: Response) {
 
@@ -121,8 +122,54 @@ export async function getOneOrder(req: Request, res: Response) {
 
 export async function updateOrder(req: Request, res: Response) {
 
+    const { userId } = req;
+    const { orderId } = req.params;
 
-    res.status(200).json({ message: "pour modif une commande" })
+    if (!userId) {
+        throw new UnauthorizedError("token invalid or expired")
+    }
+
+    const createOrderBodyShema = z.object({
+        firstname: z.string().min(1).optional(),
+        lastname: z.string().min(1).optional(),
+        phone: z.string().min(1).optional(),
+        address: z.string().min(1).optional(),
+        city: z.string().min(1).optional(),
+        postcode: z.string().min(1).max(5).optional(),
+        country: z.string().min(1).optional(),
+        payment_method: z.string().min(1).optional(),
+    })
+
+    const { firstname, lastname, phone, address, city, postcode, country, payment_method } = await createOrderBodyShema.parseAsync(req.body)
+
+    const { order_items } = req.body;
+
+    const orderToDelete = await prisma.order.findFirst({ where: { id: orderId } })
+
+    if (!orderToDelete) {
+        throw new BadRequestError("You can't update this order");
+    }
+    const updatedOrder = await prisma.order.update({
+        where: {
+            id: orderId
+        },
+        data: {
+            firstname: firstname,
+            lastname: lastname,
+            phone: phone,
+            address: address,
+            city: city,
+            postcode: postcode,
+            country: country,
+            payment_method: payment_method,
+            order_items: {
+                deleteMany: {},
+                create: order_items
+            },
+        }, include: { order_items: true }
+    })
+    res.status(200).json({ updatedOrder })
+
 }
 
 // Pour annuler une commande passée
@@ -139,7 +186,7 @@ export async function deleteOrder(req: Request, res: Response) {
             user: true
         }
     })
-    if(!orderToDelete){
+    if (!orderToDelete) {
         throw new NotFoundError("Order not found")
     }
 
