@@ -112,7 +112,16 @@ export async function getOneOrder(req: Request, res: Response) {
         },
         include: {
             order_items: true,
-            user: true
+            user: {
+                select: {
+                    id: true,
+                    email: true,
+                    firstname: true,
+                    lastname: true,
+                    role: true
+                }
+
+            }
         }
     })
 
@@ -143,9 +152,10 @@ export async function updateOrder(req: Request, res: Response) {
         postcode: z.string().min(1).max(5).optional(),
         country: z.string().min(1).optional(),
         payment_method: z.string().min(1).optional(),
+        vat: z.number().min(1)
     })
 
-    const { firstname, lastname, phone, address, city, postcode, country, payment_method } = await createOrderBodyShema.parseAsync(req.body)
+    const { firstname, lastname, phone, address, city, postcode, country, payment_method, vat } = await createOrderBodyShema.parseAsync(req.body)
 
     const { order_items } = req.body;
 
@@ -154,6 +164,12 @@ export async function updateOrder(req: Request, res: Response) {
     if (!orderToDelete) {
         throw new BadRequestError("You can't update this order");
     }
+
+    // pour calculer le total coté back et non pas coté front
+    
+    const total = getTotal(order_items);
+    const total_vat = getTotalVat(order_items, vat)
+
     const updatedOrder = await prisma.order.update({
         where: {
             id: orderId
@@ -167,6 +183,9 @@ export async function updateOrder(req: Request, res: Response) {
             postcode: postcode,
             country: country,
             payment_method: payment_method,
+            total: total,
+            total_vat: total_vat,
+            vat: vat,
             order_items: {
                 deleteMany: {},
                 create: order_items

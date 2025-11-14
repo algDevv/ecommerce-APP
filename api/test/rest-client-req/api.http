@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwODg3ZjM5OS1iOGM1LTQ0NDItYWNkNy0wYTE0ZGExYjViNjAiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzA1MjAyNCwiZXhwIjoxNzYzMDU1NjI0fQ.kR2aTZ_ys93CL2ySDPUB8nwLPWx8FVj_frbc2e1M8tc
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3ZTQ5MDM4OC05ODUwLTQ2OTQtODM5Ny05MjA3MjE5MzMzODkiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzExMDQyNiwiZXhwIjoxNzYzMTE0MDI2fQ.bWpUUDPFoc3UCAS3ZrtSSJ4yRMkWEwPhIZ5_0FsEphs
 @product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 @product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 
@@ -35,8 +35,8 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-    "email": "uvelutilisateur@test.com",
-    "password": "MonMotDePasse1!"
+    "email": "nouvelutilisateur@test.com",
+    "password": "MonMotDePasse123!"
 }
 
 ### Test route /test avec token valide
@@ -148,7 +148,7 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
+GET {{baseUrl}}/order/97a35c84-70aa-4c28-9203-75f858644379
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -170,7 +170,7 @@ Content-Type: application/json
 
 ### Update an existing order
 
-PATCH {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
+PATCH {{baseUrl}}/order/338c7cf6-42e9-4886-af48-cf3e2748f18b
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -183,6 +183,7 @@ Content-Type: application/json
     "postcode": "69000",
     "country": "France",
     "payment_method": "cartecadeaux",
+    "vat" : 10,
     "order_items": [
         {
             "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
