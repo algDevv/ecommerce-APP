@@ -8,26 +8,27 @@ import { v4 as uuidv4 } from "uuid";
 export async function getAllOrder(req: Request, res: Response) {
 
     const { userId } = req;
-    let isAdmin = false;
 
     const user = await prisma.user.findUnique({ where: { id: userId } })
 
     if (!user) {
         throw new NotFoundError("User not found");
     }
-    if (user.role === "admin") {
-        isAdmin = true;
-    }
-    // si il est admin il récupere toutes les commandes pas uniquement celle d'un utilisateur
-    if (isAdmin) {
-        const orders = await prisma.order.findMany({
-            include: {
-                order_items: true
-            }
-        })
-        res.status(200).json({ orders });
-    }
-    // si c'est un user je veux récuperer que ses commandes à lui
+
+    const orders = await prisma.order.findMany({
+        include: {
+            order_items: true
+        }
+    })
+
+    res.status(200).json({ orders });
+}
+
+export async function getAllOrderByUserId(req: Request, res: Response) {
+
+
+    const { userId } = req;
+    // si c'est un user ou un admin je veux récuperer que ses commandes à lui
     const orders = await prisma.order.findMany({
         where: {
             user_id: userId
@@ -125,11 +126,14 @@ export async function getOneOrder(req: Request, res: Response) {
         }
     })
 
+    const user = await prisma.user.findFirst({ where: { id: userId } });
+
     if (!order) {
         throw new NotFoundError("Commande introuvable");
     }
     if (order.user_id !== userId) {
-        throw new UnauthorizedError("Cette commande ne vous appartient pas")
+        if (user?.role === "user")
+            throw new UnauthorizedError("Cette commande ne vous appartient pas")
     }
     res.status(200).json({ order })
 }
@@ -160,13 +164,19 @@ export async function updateOrder(req: Request, res: Response) {
     const { order_items } = req.body;
 
     const orderToDelete = await prisma.order.findFirst({ where: { id: orderId } })
+    const user = await prisma.user.findFirst({ where: { id: userId } })
 
     if (!orderToDelete) {
-        throw new BadRequestError("You can't update this order");
+        throw new NotFoundError("Order not found");
+    }
+    if (user?.role === "user") {
+        if (orderToDelete.user_id !== userId) {
+            throw new BadRequestError("You can't update this order");
+        }
     }
 
     // pour calculer le total coté back et non pas coté front
-    
+
     const total = getTotal(order_items);
     const total_vat = getTotalVat(order_items, vat)
 
@@ -213,9 +223,11 @@ export async function deleteOrder(req: Request, res: Response) {
     if (!orderToDelete) {
         throw new NotFoundError("Order not found")
     }
+    const user = await prisma.user.findUnique({ where: { id: userId } });
 
     if (userId !== orderToDelete.user.id) {
-        throw new UnauthorizedError("This is not your order")
+        if (user?.role === "user")
+            throw new UnauthorizedError("This is not your order")
     }
     const order = await prisma.order.delete({
         where: {

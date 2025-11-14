@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI3ZTQ5MDM4OC05ODUwLTQ2OTQtODM5Ny05MjA3MjE5MzMzODkiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzExMDQyNiwiZXhwIjoxNzYzMTE0MDI2fQ.bWpUUDPFoc3UCAS3ZrtSSJ4yRMkWEwPhIZ5_0FsEphs
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NjNjYmMwMy00NjE5LTQ0OWMtYjY2OS1hOWU1ZDFlZDJmYTIiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMxMzk2MDAsImV4cCI6MTc2MzE0MzIwMH0.10iQbFc43M1TgipZkPovlZEVkYhc5mWjzcEbWmPXlB0
 @product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 @product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 
@@ -11,7 +11,7 @@ POST {{baseUrl}}/auth/register
 Content-Type: application/json
 
 {
-    "email": "uvelutilisateur@test.com",
+    "email": "nouvelutilisateur@test.com",
     "password": "MonMotDePasse1!",
     "confirm": "MonMotDePasse1!",
     "firstname": "Ali",
@@ -26,8 +26,8 @@ POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "rahimmebrouka@gmail.com",
-  "password": "MotDePasse123!"
+    "email": "admin@admin.com",
+    "password": "Azerty1234!"
 }
 ### Login with the user
 
@@ -36,7 +36,7 @@ Content-Type: application/json
 
 {
     "email": "nouvelutilisateur@test.com",
-    "password": "MonMotDePasse123!"
+    "password": "MonMotDePasse1!"
 }
 
 ### Test route /test avec token valide
@@ -132,12 +132,12 @@ Authorization: Bearer {{accessToken}}
   "status": "pending",
   "order_items": [
     {
-      "product_id": "21ce63cb-a21c-4394-ad31-e510a34244f5",
+      "product_id": "06829002-0ef5-46f3-829a-57ca258e7cfb",
       "qty": 2,
       "price": 37
     },
     {
-      "product_id": "2742711c-23bb-4837-b313-c2d3fb4e6fd9",
+      "product_id": "081fe18e-47ff-4f7b-97d1-1df5314421f4",
       "qty": 1,
       "price": 33
     }
@@ -148,21 +148,27 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/97a35c84-70aa-4c28-9203-75f858644379
+GET {{baseUrl}}/order/75674000-b498-4870-9387-7975a21dedd6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
 
-### Get all orders
-
-GET {{baseUrl}}/orders
-Authorization: Bearer {{accessToken}}
+### Récupérer toutes les commandes (admin uniquement)
+GET {{baseUrl}}/admin/orders
 Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Récupérer les commandes de l'utilisateur connecté
+GET {{baseUrl}}/orders
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
 
 ### Delete an order by ID
 
-DELETE {{baseUrl}}/order/680e4b69-e545-40d8-a348-753110236df1
+DELETE {{baseUrl}}/order/e96a7f40-abe1-428c-8742-43f27bd9e8d0
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -170,7 +176,7 @@ Content-Type: application/json
 
 ### Update an existing order
 
-PATCH {{baseUrl}}/order/338c7cf6-42e9-4886-af48-cf3e2748f18b
+PATCH {{baseUrl}}/order/e3805770-7127-4b69-baf6-f93e8d3d773f
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -186,13 +192,13 @@ Content-Type: application/json
     "vat" : 10,
     "order_items": [
         {
-            "product_id": "10503d6f-5f5d-41a5-ac90-8d5dc08988c6",
-            "qty": 1000,
+            "product_id": "06829002-0ef5-46f3-829a-57ca258e7cfb",
+            "qty": 10,
             "price": 25.5
         },
         {
-            "product_id": "11cc07b0-26ff-42a6-ae1a-aae4eb5c3a0c",
-            "qty": 1000,
+            "product_id": "081fe18e-47ff-4f7b-97d1-1df5314421f4",
+            "qty": 5,
             "price": 29.99
         }
     ]
