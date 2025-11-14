@@ -7,7 +7,7 @@ import * as argon2 from "argon2";
 import { GenerateToken } from "../lib/token.ts";
 
 
-export async function Register(req: Request, res: Response) {
+export async function register(req: Request, res: Response) {
 
   const registerUserBodySchema = z.object({
     email: z.email(),
@@ -55,7 +55,7 @@ export async function Register(req: Request, res: Response) {
   res.status(201).json({ message: "User created successfully", userWithoutPassword });
 
 }
-export async function Login(req: Request, res: Response) {
+export async function login(req: Request, res: Response) {
 
   const loginUserBodySchema = z.object({
     email: z.email(),
