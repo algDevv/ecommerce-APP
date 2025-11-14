@@ -1,5 +1,6 @@
 import type {Product} from '../@types/index';
 import {Link} from 'react-router';
+import ProductDescription from '../pages/Products.tsx';
 
 type ProductCardProps = {
   product: Product;
@@ -9,7 +10,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="flex flex-col w-full h-100 bg-[#e8ddd0] border rounded-2xl hover:scale-105 transition-transform duration-300 overflow-hidden">
+      <article className="flex flex-col w-full h-100 bg-[#e8ddd0] border rounded-2xl hover:scale-105 transition-transform duration-300 overflow-hidden grow">
         <img
           src={`${API_BASE_URL}${product.picture.startsWith('/') ? '' : '/'}${product.picture}`}
           alt={product.name}
@@ -22,7 +23,7 @@ export function ProductCard({ product }: ProductCardProps) {
         <p className='pl-2 pb-1'>Nom latin : {product.scientific_name}</p>
         <p className='pl-2 pb-1'>Espèce : {product.species}</p>
         <p className='pl-2 pb-1'>Pays : {product.planting_country}</p>
-        <Link className='flex items-center justify-center hover:scale-110 transition-transform duration-300 border rounded-lg w-15 p-0.25 m-2 text-sm mt-auto ml-auto' to={`/products/${product.slug}`}>Détails</Link>
+        <Link onClick={ProductDescription} className='flex items-center justify-center hover:scale-110 transition-transform duration-300 border rounded-lg w-15 p-0.25 m-2 text-sm mt-auto ml-auto bg-green-800 text-white font-medium' to={`/products/${product.slug}`}>Détails</Link>
       </article>
     );
 };
