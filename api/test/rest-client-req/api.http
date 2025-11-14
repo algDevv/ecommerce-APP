@@ -87,3 +87,6 @@ Content-Type: application/json
 ###
 ### test récupération product
 GET http://localhost:3000/api/v1/products
+
+### Récupération des utilisateurs
+GET http://localhost:3000/api/v1/users

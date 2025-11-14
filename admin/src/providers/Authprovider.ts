@@ -23,14 +23,15 @@ export const authProvider: AuthProvider = {
 
     const data = await response.json();
 
-    const token = data.token;
+    const token = data.token.token;
     if (!token) throw new Error("Aucun token renvoyé par le serveur");
 
     localStorage.setItem("auth_token", token);
 
-    if (data.user.role !== "admin") throw new Error("Unauthorized user");
+    if (data.currentUser.role !== "admin") throw new Error("Unauthorized user");
 
-    if (data.user) localStorage.setItem("auth_user", JSON.stringify(data.user));
+    if (data.currentUser)
+      localStorage.setItem("auth_user", JSON.stringify(data.currentUser));
 
     return Promise.resolve();
   },

@@ -8,6 +8,9 @@ import { ProductsList } from "./resources/Products/Products";
 import { ProductShow } from "./resources/Products/ProductShow";
 import { ProductEdit } from "./resources/Products/ProductEdit";
 import { ProductCreate } from "./resources/Products/ProductCreate";
+import { UsersList } from "./resources/Users/Users";
+import { UserShow } from "./resources/Users/UserShow";
+import { UserEdit } from "./resources/Users/UserEdit";
 
 export const App = () => (
   <Admin
@@ -17,6 +20,8 @@ export const App = () => (
     loginPage={LoginWithEmail}
     requireAuth
   >
+    <Resource name="users" list={UsersList} show={UserShow} edit={UserEdit} />
+
     <Resource
       name="products"
       create={ProductCreate}
