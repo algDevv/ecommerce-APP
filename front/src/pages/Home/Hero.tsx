@@ -30,8 +30,6 @@ const TypewriterText = ({
     animateText();
   }, [controls, delay, duration]);
 
-  console.log("api_base_path:", api_base_path);
-
   return (
     <div className="relative inline-block">
       <span className={`${className} invisible`}>{text}</span>
