@@ -90,8 +90,9 @@ export async function getUserById(req: ReqWithUser, res: Response) {
 export async function updateUserById(req: Request, res: Response) {
   let id: string | undefined;
 
-  try {
+  try {    
     if (req.headers['x-client-type'] === 'admin') {
+      // Admin peut modifier n'importe quel user
       id = req.params.id;
     } else {
       if (req.userId) {
@@ -103,7 +104,11 @@ export async function updateUserById(req: Request, res: Response) {
     const existingUser = await prisma.user.findUnique({ where: { id }});
     if (!existingUser) throw new NotFoundError('User not found');
 
+    console.log('reqbody: ', req.body)
+
     const validatedData = updateUserSchema.parse(req.body);
+
+    console.log('validateData', validatedData)
 
      const updateData: any = {
       ...validatedData,
