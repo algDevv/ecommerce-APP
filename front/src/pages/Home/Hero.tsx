@@ -8,6 +8,8 @@ interface TypewriterTextProps {
   duration?: number;
 }
 
+const api_base_path = import.meta.env.VITE_API_BASE_URL;
+
 const TypewriterText = ({
   text,
   className,
@@ -58,11 +60,9 @@ const Hero = ({ onAnimationComplete }: HeroProps) => {
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage:
-            "url('https://images.unsplash.com/photo-1715614412216-244d0dfc4bde?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&q=80&w=2076')",
+          backgroundImage: `url(${api_base_path}/uploads/Background-Hero.jpg)`,
         }}
       ></div>
-
       {/* Overlay vert */}
       <div className="absolute inset-0 bg-green-950/30"></div>
 
