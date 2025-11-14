@@ -16,12 +16,14 @@ import Story from "./pages/Story";
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
+import ScrollToTop from "./components/ScrollToTop"; 
 
 const App = () => {
   const [isValideMessage, setIsValideMessage] = useState(false);
 
   return (
     <>
+      <ScrollToTop />
       <div className="relative">
         <Routes>
           <Route path="/" element={<MainHomeLayout />}>

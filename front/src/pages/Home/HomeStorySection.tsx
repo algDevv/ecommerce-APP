@@ -1,6 +1,8 @@
 import { motion } from "framer-motion";
+import { useNavigate } from "react-router";
 
 const HomeStorySection = () => {
+  const navigate = useNavigate();
   return (
     <section className="text-center py-20 px-6 md:px-12 bg-gradient-to-b from-white to-gray-50">
       <motion.div
@@ -15,16 +17,17 @@ const HomeStorySection = () => {
           Découvrez notre passion pour la nature et l'impact de chaque arbre que
           nous plantons.
         </p>
-        <motion.button
-          className="bg-gradient-to-br from-green-700 to-green-950 text-white px-6 py-3 rounded-lg text-lg"
-          whileHover={{
-            scale: 1.05,
-            boxShadow: "0px 5px 15px rgba(0,0,0,0.3)",
-          }}
-          whileTap={{ scale: 0.95 }}
-        >
-          À propos
-        </motion.button>
+          <motion.button
+            onClick={() => navigate("/our-story")}
+            className="bg-gradient-to-br from-green-700 to-green-950 text-white px-6 py-3 rounded-lg text-lg"
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0px 5px 15px rgba(0,0,0,0.3)",
+            }}
+            whileTap={{ scale: 0.95 }}
+          >
+            À propos
+          </motion.button>
       </motion.div>
     </section>
   );

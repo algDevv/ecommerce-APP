@@ -5,7 +5,9 @@ import { useAuth } from "../../Context/AuthContext";
 
 const ProfilInfo = () => {
   const { user } = useAuth();
+
   const [isEditing, setIsEditing] = useState(false);
+  
   const [formData, setFormData] = useState({
     nom: user?.nom || "",
     prenom: user?.prenom || "",
