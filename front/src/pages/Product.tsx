@@ -91,7 +91,6 @@ export default function ProductDescription() {
 
   // Produits similaires
 
-  const [products, setProducts] = useState<Product[]>([]);
   const [sameCountries, setSameCountries] = useState<Product[]>([]);
 
   async function fetchSimilarProducts() {
@@ -103,8 +102,8 @@ export default function ProductDescription() {
 
       const similar = result.products.filter(
         (p: Product) =>
-          p.planting_country?.trim().toLowerCase() === product?.planting_country?.trim().toLowerCase() &&
-          p.id !== product?.id
+          p.planting_country?.trim().toLowerCase() === product.planting_country.trim().toLowerCase() &&
+          p.id !== product.id
       );
 
       setSameCountries(similar);
@@ -118,6 +117,33 @@ export default function ProductDescription() {
     fetchSimilarProducts();
   }, [product]);
 
+
+  // Carousel
+  const [index, setIndex] = useState(0);
+
+  // Mobile < 768px ? => 1 carte sinon 3 cartes
+  const [itemsPerView, setItemsPerView] = useState(3);
+
+  useEffect(() => {
+    const updateItems = () => {
+      setItemsPerView(window.innerWidth < 768 ? 1 : 3);
+    };
+    updateItems();
+    window.addEventListener("resize", updateItems);
+    return () => window.removeEventListener("resize", updateItems);
+  }, []);
+
+  const next = () => {
+    if (index < sameCountries.length - itemsPerView) {
+      setIndex(i => i + 1);
+    }
+  };
+
+  const prev = () => {
+    if (index > 0) {
+      setIndex(i => i - 1);
+    }
+  };
 
 
   if (!product) {
@@ -190,9 +216,56 @@ return (
   Produits similaires
   </h3>
 
-  
+  <div className="relative w-full md:w-2/3 mx-auto m-10 flex justify-center">
 
+    <button
+      onClick={prev}
+      className="absolute left-0 top-1/2 -translate-y-1/2 z-10
+                bg-white shadow rounded-full w-10 h-10 text-2xl
+                flex items-center justify-center hover:scale-110"
+    >
+      -
+    </button>
 
+    {/* Fenêtre visible */}
+    <div className="overflow-hidden w-full flex justify-center">
+
+      {/* Track */}
+      <div
+        className="flex transition-transform duration-300"
+        style={{
+          width: `${(sameCountries.length * 100) / itemsPerView}%`,
+          transform: `translateX(-${(index * 100) / itemsPerView}%)`,
+        }}
+      >
+        {sameCountries.map((product) => (
+          <div
+            key={product.id}
+            className="p-3 flex justify-center"
+            style={{
+              flex: `0 0 calc(100% / ${itemsPerView})`,
+            }}
+          >
+            {/* Card container */}
+            <div className={`
+              ${itemsPerView === 1 ? "w-[75%] max-w-[300px]" : "w-[90%]"}
+            `}>
+              <ProductCard product={product} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <button
+      onClick={next}
+      className="absolute right-0 top-1/2 -translate-y-1/2 z-10
+                bg-white shadow rounded-full w-10 h-10 text-2xl
+                flex items-center justify-center hover:scale-110"
+    >
+      +
+    </button>
+  </div>
 
 </div>
   
