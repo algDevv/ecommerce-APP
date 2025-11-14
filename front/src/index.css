@@ -3,6 +3,10 @@
 /* daisyUI uniquement pour les composants, sans thèmes ni styles globaux */
 @plugin "daisyui";
 
+@utility no-scrollbar {
+  @apply [scrollbar-width:none] [&::-webkit-scrollbar]:hidden;
+}
+
 /* Variables globales que tu veux garder */
 :root {
   --white: #fff;

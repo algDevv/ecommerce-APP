@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Product } from "../@types";
 import { useParams } from 'react-router';
 import { useAuth } from '../Context/AuthContext.tsx';
 import { ProductCard } from "../components/ProductCard";
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export default function ProductDescription() {
 
@@ -10,8 +12,8 @@ export default function ProductDescription() {
 
   const {slug} = useParams();
   const [product, setProduct] = useState<Product>();
-  const url = `http://localhost:3000/api/v1/products`;
-
+  const url = `${API_BASE_URL}/api/v1/products`;
+  
   async function fetchProduct() {
     try {
       const response =  await fetch (`${url}/${slug}`);
@@ -65,7 +67,7 @@ export default function ProductDescription() {
   }
 
   try {
-    const response = await fetch(`http://localhost:3000/api/v1/cart/${product.id}`, {
+    const response = await fetch(`${API_BASE_URL}/api/v1/cart/${product.id}`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -82,7 +84,6 @@ export default function ProductDescription() {
 
     const result = await response.json();
     alert("✅ Produit ajouté au panier !");
-    console.log("Réponse serveur :", result);
   } catch (error) {
     console.error("Erreur :", error);
     setMessage("❌ Erreur lors de l'ajout au panier");
@@ -91,11 +92,21 @@ export default function ProductDescription() {
 
   // Produits similaires
 
+  const carouselRef = useRef<HTMLDivElement>(null);
+
+  const scrollLeft = () => {
+    carouselRef.current?.scrollBy({ left: -carouselRef.current.offsetWidth, behavior: "smooth" });
+  };
+
+  const scrollRight = () => {
+    carouselRef.current?.scrollBy({ left: carouselRef.current.offsetWidth, behavior: "smooth" });
+  };
+
   const [sameCountries, setSameCountries] = useState<Product[]>([]);
 
-  async function fetchSimilarProducts() {
+  async function fetchSimilarProducts(orderPlanting: string) {
     try {
-      const response = await fetch("http://localhost:3000/api/v1/products");
+      const response = await fetch(`${API_BASE_URL}/api/v1/products?sort=${orderPlanting}&limit=40`);
       if (!response.ok) throw new Error(`Erreur ${response.status}`);
 
       const result = await response.json();
@@ -114,36 +125,9 @@ export default function ProductDescription() {
 
   useEffect(() => {
     if (!product) return;
-    fetchSimilarProducts();
+    fetchSimilarProducts(product.planting_country);
   }, [product]);
 
-
-  // Carousel
-  const [index, setIndex] = useState(0);
-
-  // Mobile < 768px ? => 1 carte sinon 3 cartes
-  const [itemsPerView, setItemsPerView] = useState(3);
-
-  useEffect(() => {
-    const updateItems = () => {
-      setItemsPerView(window.innerWidth < 768 ? 1 : 3);
-    };
-    updateItems();
-    window.addEventListener("resize", updateItems);
-    return () => window.removeEventListener("resize", updateItems);
-  }, []);
-
-  const next = () => {
-    if (index < sameCountries.length - itemsPerView) {
-      setIndex(i => i + 1);
-    }
-  };
-
-  const prev = () => {
-    if (index > 0) {
-      setIndex(i => i - 1);
-    }
-  };
 
 
   if (!product) {
@@ -212,62 +196,46 @@ return (
     <p className="bg-[#e8ddd0] p-10 mt-5">{product.description}</p>
   </div>
 
-  <h3 className="text-3xl font-semibold text-center m-10">
-  Produits similaires
-  </h3>
 
-  <div className="relative w-full md:w-2/3 mx-auto m-10 flex justify-center">
 
-    <button
-      onClick={prev}
-      className="absolute left-0 top-1/2 -translate-y-1/2 z-10
-                bg-white shadow rounded-full w-10 h-10 text-2xl
-                flex items-center justify-center hover:scale-110"
-    >
-      -
-    </button>
+    {sameCountries.length > 0 && (
+      <div className='lg:max-w-2/3 mx-auto flex flex-col gap-4 items-center mb-10'>
+        <h3 className="text-3xl font-semibold text-center m-10">
+          Produits similaires
+        </h3>
+        <div className='relative w-full overflow-hidden'>
+          {/* Flèche gauche */}
+          {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
+            <a 
+              className="btn btn-circle absolute inset-y-1/2 left-0 lg:-translate-y-1/2 z-20"
+              onClick={scrollLeft}
+            >
+              ❮
+            </a>
+          )}
+          <div ref={carouselRef} className="flex w-full overflow-x-scroll scroll-smooth no-scrollbar gap-4">
+            {sameCountries.map((sameCountry) => (
+              <div key={sameCountry.id} className="shrink-0 w-full lg:w-1/3">
 
-    {/* Fenêtre visible */}
-    <div className="overflow-hidden w-full flex justify-center">
-
-      {/* Track */}
-      <div
-        className="flex transition-transform duration-300"
-        style={{
-          width: `${(sameCountries.length * 100) / itemsPerView}%`,
-          transform: `translateX(-${(index * 100) / itemsPerView}%)`,
-        }}
-      >
-        {sameCountries.map((product) => (
-          <div
-            key={product.id}
-            className="p-3 flex justify-center"
-            style={{
-              flex: `0 0 calc(100% / ${itemsPerView})`,
-            }}
-          >
-            {/* Card container */}
-            <div className={`
-              ${itemsPerView === 1 ? "w-[75%] max-w-[300px]" : "w-[90%]"}
-            `}>
-              <ProductCard product={product} />
-            </div>
+                <ProductCard product={sameCountry} />
+              
+              </div>
+            ))}
           </div>
-        ))}
+          {/* Flèche droite */}
+          {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
+            <a 
+              className="btn btn-circle absolute inset-y-1/2 right-0 lg:-translate-y-1/2 z-20"
+              onClick={scrollRight}
+            >
+              ❯
+            </a>
+          )}
+        </div>
       </div>
-    </div>
-
-    <button
-      onClick={next}
-      className="absolute right-0 top-1/2 -translate-y-1/2 z-10
-                bg-white shadow rounded-full w-10 h-10 text-2xl
-                flex items-center justify-center hover:scale-110"
-    >
-      +
-    </button>
-  </div>
-
-</div>
+       
+     )}
   
-)
-};
+</div>
+)}
+

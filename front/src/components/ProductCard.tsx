@@ -10,7 +10,7 @@ const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-      <article className="flex flex-col w-full h-100 bg-[#e8ddd0] border rounded-2xl hover:scale-105 transition-transform duration-300 overflow-hidden">
+      <article className="flex flex-col w-full h-100 bg-[#e8ddd0] border rounded-2xl hover:scale-105 transition-transform duration-300 overflow-hidden grow">
         <img
           src={`${API_BASE_URL}${product.picture.startsWith('/') ? '' : '/'}${product.picture}`}
           alt={product.name}

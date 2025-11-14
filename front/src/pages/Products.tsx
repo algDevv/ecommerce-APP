@@ -44,8 +44,11 @@ const TypewriterText = ({
   );
 };
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
+
 export default function AllProducts() {
-  const url = "http://localhost:3000/api/v1/products";
+  
+  const url = `${API_BASE_URL}/api/v1/products`;
 
   const [products, setProducts] = useState<Product[]>([]);
 
