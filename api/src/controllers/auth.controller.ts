@@ -15,15 +15,21 @@ export async function Register(req: Request, res: Response) {
     confirm: passwordZodSchema,
     firstname: z.string().min(1),
     lastname: z.string().min(1),
+    role: z.enum(['user', 'admin']).default('user'),
+    phone: z.string().optional(),
+    address: z.string().optional(),
+    city: z.string().optional(),
+    postcode: z.string().optional(),
+    country: z.string().optional()
   });
 
-  const { email, password, confirm, firstname, lastname } = await registerUserBodySchema.parseAsync(req.body);
+  const { password, confirm, ...userData } = await registerUserBodySchema.parseAsync(req.body);
 
   if (password !== confirm) {
     throw new BadRequestError("Password are not the same");
   }
 
-  const isUserExist = await prisma.user.findUnique({ where: { email } })
+  const isUserExist = await prisma.user.findUnique({ where: { email: userData.email } })
 
   if (isUserExist) {
     throw new ConflictError("This email is already taken");
@@ -31,20 +37,19 @@ export async function Register(req: Request, res: Response) {
 
   const hashPassword = await argon2.hash(password);
 
-  await prisma.user.create({
+  const user = await prisma.user.create({
     data: {
-      email: email,
+      ...userData,
       password: hashPassword,
-      firstname: firstname,
-      lastname: lastname,
-      role: "user"
     }
   })
+
   const userWithoutPassword = {
-    email: email,
-    firstname: firstname,
-    lastname: lastname,
-    role: "user"
+    id: user.id,
+    email: user.email,
+    firstname: user.firstname,
+    lastname: user.lastname,
+    role: user.role
   }
 
   res.status(201).json({ message: "User created successfully", userWithoutPassword });

@@ -131,6 +131,18 @@ const DataProvider = {
       return { data: json };
     }
 
+    if (resource === "users") {
+      const response = await fetch(`${apiUrl}/auth/register`, {
+        method: "POST",
+        body: JSON.stringify(params.data),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const json = await response.json();
+
+      return { data: json.userWithoutPassword };
+    }
+
     return baseProvider.create(resource, params);
   },
   update: async (
