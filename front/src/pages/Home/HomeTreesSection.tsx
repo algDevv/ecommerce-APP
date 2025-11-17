@@ -6,7 +6,7 @@ interface HomeTreesSectionProps {
 
 const HomeTreesSection = ({ startAnimation = false }: HomeTreesSectionProps) => {
   return (
-    <section className="py-20 px-6 md:px-12">
+    <section className="py-20 px-6 md:px-12 bg-white">
       {/* Bloc 1 - Châtaignier */}
       <div className="grid md:grid-cols-2 gap-8 items-center mb-16 max-w-6xl mx-auto">
         {/* Texte Châtaignier - arrive de la gauche */}
@@ -16,7 +16,7 @@ const HomeTreesSection = ({ startAnimation = false }: HomeTreesSectionProps) => 
           animate={startAnimation ? { opacity: 1, x: 0 } : { opacity: 0, x: -100 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
         >
-          <h2 className="text-2xl font-semibold mb-2">Châtaignier</h2>
+          <h2 className="text-2xl font-semibold mb-2 text-gray-900">Châtaignier</h2>
           <p className="text-gray-600 mb-4">
             Arbre puissant aux larges feuilles vertes, ses fruits piquants
             cachent une douceur précieuse, et son bois raconte l'histoire des
@@ -71,7 +71,7 @@ const HomeTreesSection = ({ startAnimation = false }: HomeTreesSectionProps) => 
           transition={{ duration: 0.8, ease: "easeOut" }}
           viewport={{ once: true }}
         >
-          <h2 className="text-2xl font-semibold mb-2">Épicea</h2>
+          <h2 className="text-2xl font-semibold mb-2 text-gray-900">Épicea</h2>
           <p className="text-gray-600 mb-4">
             Arbre élancé au feuillage vert dense, dont les branches en cône
             portent des aiguilles et des cônes pendants, symbole de forêt et de

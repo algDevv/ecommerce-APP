@@ -26,7 +26,7 @@ const HomeRootsSection = () => {
   return (
     <section className="py-20 px-6 md:px-12 bg-gray-50">
       <motion.h2
-        className="text-3xl md:text-4xl font-bold mb-12 text-center"
+        className="text-3xl md:text-4xl font-bold mb-12 text-center text-gray-900"
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
