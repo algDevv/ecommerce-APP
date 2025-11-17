@@ -4,18 +4,29 @@ import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
 
 const ProfilInfo = () => {
-  const { user } = useAuth();
+  const { user, token, setUser } = useAuth();
+
+  const getUserId = () => {
+    try {
+    
+      return user.id;
+    } catch (error) {
+      console.error("Erreur décodage JWT:", error);
+      return null;
+    }
+  };
 
   const [isEditing, setIsEditing] = useState(false);
-  
+  const [isSaving, setIsSaving] = useState(false);
+
   const [formData, setFormData] = useState({
-    nom: user?.nom || "",
-    prenom: user?.prenom || "",
+    nom: user?.lastname || "",
+    prenom: user?.firstname || "",
     email: user?.email || "",
-    telephone: user?.telephone || "",
-    adresse: user?.adresse || "",
-    ville: user?.ville || "",
-    codePostal: user?.codePostal || "",
+    telephone: user?.phone || "",
+    adresse: user?.address || "",
+    ville: user?.city || "",
+    codePostal: user?.postcode || "",
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -25,22 +36,86 @@ const ProfilInfo = () => {
     });
   };
 
-  const handleSave = () => {
-    // TODO: Appeler l'API pour sauvegarder
-    console.log("Données sauvegardées:", formData);
-    setIsEditing(false);
+  const handleSave = async () => {
+    setIsSaving(true);
+
+    try {
+      const id = getUserId();
+
+      if (!id) {
+        alert("Erreur : ID utilisateur manquant");
+        return;
+      }
+
+      // Mapper les noms de champs frontend to backend
+      const dataToSend = {
+        firstname: formData.prenom,
+        lastname: formData.nom,
+        email: formData.email,
+        phone: formData.telephone,
+        address: formData.adresse,
+        city: formData.ville,
+        postcode: formData.codePostal,
+      };
+
+      const url = `http://localhost:3000/api/v1/users/${id}`;
+      
+      const response = await fetch(
+        url,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(dataToSend),
+        }
+      );
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Erreur lors de la mise à jour");
+      }
+
+      const updatedUser = await response.json();
+
+      // Créer l'objet user mis à jour avec les nouveaux champs
+      const userWithUpdatedFields = {
+        ...user,
+        prenom: updatedUser.firstname,
+        nom: updatedUser.lastname,
+        email: updatedUser.email,
+        telephone: updatedUser.phone,
+        adresse: updatedUser.address,
+        ville: updatedUser.city,
+        codePostal: updatedUser.postcode,
+      };
+
+      // Mettre à jour le contexte
+      setUser(userWithUpdatedFields);
+
+      // Mettre à jour le localStorage
+      localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
+
+      setIsEditing(false);
+    } catch (error) {
+      console.error("Erreur lors de la mise à jour:", error);
+      alert("Erreur lors de la mise à jour du profil. Veuillez réessayer.");
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleCancel = () => {
     // Réinitialiser avec les données du user
     setFormData({
-      nom: user?.nom || "",
-      prenom: user?.prenom || "",
+      nom: user?.lastname || "",
+      prenom: user?.firstname || "",
       email: user?.email || "",
-      telephone: user?.telephone || "",
-      adresse: user?.adresse || "",
-      ville: user?.ville || "",
-      codePostal: user?.codePostal || "",
+      telephone: user?.phone || "",
+      adresse: user?.address || "",
+      ville: user?.city || "",
+      codePostal: user?.postcode || "",
     });
     setIsEditing(false);
   };
@@ -71,21 +146,31 @@ const ProfilInfo = () => {
           <div className="flex space-x-3">
             <motion.button
               onClick={handleCancel}
-              className="flex items-center space-x-2 px-4 py-2 bg-gray-200 text-gray-700 rounded-lg hover:bg-gray-300 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              disabled={isSaving}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+                isSaving
+                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+              }`}
+              whileHover={!isSaving ? { scale: 1.05 } : {}}
+              whileTap={!isSaving ? { scale: 0.95 } : {}}
             >
               <FiX className="w-4 h-4" />
               <span>Annuler</span>
             </motion.button>
             <motion.button
               onClick={handleSave}
-              className="flex items-center space-x-2 px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              disabled={isSaving}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
+                isSaving
+                  ? "bg-gray-400 cursor-not-allowed text-white"
+                  : "bg-green-700 hover:bg-green-800 text-white"
+              }`}
+              whileHover={!isSaving ? { scale: 1.05 } : {}}
+              whileTap={!isSaving ? { scale: 0.95 } : {}}
             >
               <FiSave className="w-4 h-4" />
-              <span>Sauvegarder</span>
+              <span>{isSaving ? "Sauvegarde..." : "Sauvegarder"}</span>
             </motion.button>
           </div>
         )}
