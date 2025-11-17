@@ -47,7 +47,7 @@ const TypewriterText = ({
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
 export default function AllProducts() {
-  
+
   const url = `${API_BASE_URL}/api/v1/products`;
 
   const [products, setProducts] = useState<Product[]>([]);
@@ -243,7 +243,7 @@ export default function AllProducts() {
       </div>
 
       {/* Products Grid */}
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 justify-center p-10">
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-8 justify-center p-10">
         {products.length > 0 ? (
           products.map((product) => (
             <ProductCard key={product.id} product={product} />
