@@ -4,8 +4,9 @@ import { checkRoleAndSetUser } from "../middlewares/acces-control-middleware";
 
 export const router = Router();
 
-router.get("/orders", checkRoleAndSetUser(["user","admin"]), orderController.getAllOrder)
+router.get("/admin/orders", checkRoleAndSetUser(["admin"]), orderController.getAllOrder);
+router.get("/orders", checkRoleAndSetUser(["user","admin"]), orderController.getAllOrderByUserId)
 router.get("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.getOneOrder)
-router.post("/order", checkRoleAndSetUser(["user"]), orderController.createOrder)
-router.patch("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.updateOrder)
-router.delete("/orders", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)
+router.post("/order", checkRoleAndSetUser(["user","admin"]), orderController.createOrder)
+router.patch("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.updateOrder)
+router.delete("/order/:orderId", checkRoleAndSetUser(["user", "admin"]), orderController.deleteOrder)

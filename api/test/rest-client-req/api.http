@@ -1,9 +1,9 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIwYzY0YjQxYS1jNDU3LTQ4OGQtODk4ZC1iMGMwNzhmN2E0ZGIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2Mjk2MjEwOSwiZXhwIjoxNzYyOTY1NzA5fQ.nL8SwifkRHHpiC4OBTtlBD37oVGHjO3KA5IG8WD0-iw
-@product1 = b27c80aa-6598-4531-978f-e9300d7c6792
-@product2 = b96522b0-db94-47ac-b62a-111a2428c254
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzM3MTg1MywiZXhwIjoxNzYzMzc1NDUzfQ.QsEe3MMaoLAjPCpmalK-p8Q1OUQ0_uGYLpNZlbQ0h-A
+@product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
+@product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 
 ### Register a new user with valid password
 
@@ -20,16 +20,27 @@ Content-Type: application/json
 
 ###
 
-### Route for login
-POST http://localhost:3000/api/v1/auth/login
+### Login with the admin
+
+POST {{baseUrl}}/auth/login
 Content-Type: application/json
 
 {
-  "email": "rahimmebrouka@gmail.com",
-  "password": "MotDePasse123!"
+    "email": "admin@admin.com",
+    "password": "Azerty1234!"
+}
+### Login with the user
+
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+    "email": "nouvelutilisateur@test.com",
+    "password": "MonMotDePasse1!"
 }
 
 ### Test route /test avec token valide
+
 GET http://localhost:3000/test
 Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiIxYzA0MGZmZi02NGEyLTRjZWItOTdlNC03ZTdlZWZhMDU5NDkiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjIyMDM1NjIsImV4cCI6MTc2MjIwNzE2Mn0.niU_W5oNXr-FppitcPdWayQKWvCRr8FRBxsFi0Vg5ZE
 Content-Type: application/json
@@ -38,7 +49,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+POST {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -46,7 +57,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+POST {{baseUrl}}/cart/081fe18e-47ff-4f7b-97d1-1df5314421f4
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -54,7 +65,7 @@ Content-Type: application/json
 
 ### Update incremente item to cart
 
-PATCH {{baseUrl}}/cart/b27c80aa-6598-4531-978f-e9300d7c6792
+PATCH {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -62,21 +73,30 @@ Content-Type: application/json
 
 ### Remove item from cart
 
-DELETE {{baseUrl}}/cart/b96522b0-db94-47ac-b62a-111a2428c254
+DELETE {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
 
-### Delete all items from cart
 ### Test route /test sans token
+
 GET http://localhost:3000/test
 Content-Type: application/json
 
+### Delete all items from cart
 
 DELETE {{baseUrl}}/carts
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
+
+### Get current cart
+
+GET {{baseUrl}}/carts
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
 
 ### Get current user
 
@@ -85,8 +105,101 @@ Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
 ###
+
 ### test récupération product
+
 GET http://localhost:3000/api/v1/products
 
-### Récupération des utilisateurs
-GET http://localhost:3000/api/v1/users
+###
+
+### Création d'une commande
+POST {{baseUrl}}/order
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+{
+  "firstname": "John",
+  "lastname": "Doe",
+  "phone": "0601020304",
+  "address": "123 Rue Exemple",
+  "city": "Paris",
+  "postcode": "75001",
+  "country": "France",
+  "total": 120.50,
+  "total_vat": 144.60,
+  "vat": 24.10,
+  "payment_method": "card",
+  "status": "pending",
+  "order_items": [
+    {
+      "product_id": "06829002-0ef5-46f3-829a-57ca258e7cfb",
+      "qty": 2,
+      "price": 37
+    },
+    {
+      "product_id": "081fe18e-47ff-4f7b-97d1-1df5314421f4",
+      "qty": 1,
+      "price": 33
+    }
+  ]
+}
+
+###
+
+### Get one order by ID
+
+GET {{baseUrl}}/order/75674000-b498-4870-9387-7975a21dedd6
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
+### Récupérer toutes les commandes (admin uniquement)
+GET {{baseUrl}}/admin/orders
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+###
+
+### Récupérer les commandes de l'utilisateur connecté
+GET {{baseUrl}}/orders
+Content-Type: application/json
+Authorization: Bearer {{accessToken}}
+
+### Delete an order by ID
+
+DELETE {{baseUrl}}/order/e96a7f40-abe1-428c-8742-43f27bd9e8d0
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+###
+
+### Update an existing order
+
+PATCH {{baseUrl}}/order/e3805770-7127-4b69-baf6-f93e8d3d773f
+Authorization: Bearer {{accessToken}}
+Content-Type: application/json
+
+{
+    "firstname": "John Updated",
+    "lastname": "Doe Updated",
+    "phone": "0605050505",
+    "address": "45 Rue Modifiée",
+    "city": "Lyon",
+    "postcode": "69000",
+    "country": "France",
+    "payment_method": "cartecadeaux",
+    "vat" : 10,
+    "order_items": [
+        {
+            "product_id": "06829002-0ef5-46f3-829a-57ca258e7cfb",
+            "qty": 10,
+            "price": 25.5
+        },
+        {
+            "product_id": "081fe18e-47ff-4f7b-97d1-1df5314421f4",
+            "qty": 5,
+            "price": 29.99
+        }
+    ]
+}
