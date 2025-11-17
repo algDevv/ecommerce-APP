@@ -59,12 +59,7 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
-      console.log("USER ID:", userId);
-      console.log("DATA TO SEND:", dataToSend);
-
       const url = `http://localhost:3000/api/v1/users/${userId}`;
-      console.log("🔍 URL CONSTRUITE:", url);
-      console.log("🔍 TYPE DE userId:", typeof userId);
       
       const response = await fetch(
         url,
@@ -103,7 +98,6 @@ const ProfilInfo = () => {
       // Mettre à jour le localStorage
       localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
-      console.log("Profil mis à jour avec succès");
       setIsEditing(false);
     } catch (error) {
       console.error("Erreur lors de la mise à jour:", error);
