@@ -19,7 +19,7 @@ const HomeStorySection = () => {
         className="relative max-w-3xl mx-auto"
       >
         <h2 className="text-3xl md:text-4xl font-bold mb-4 text-white text-shadow-lg">Notre histoire</h2>
-        <p className="text-white-500 text-lg mb-8 max-w-2xl mx-auto text-shadow-xl">
+        <p className="text-white text-lg mb-8 max-w-2xl mx-auto text-shadow-xl">
           Découvrez notre passion pour la nature et l'impact de chaque arbre que
           nous plantons.
         </p>
