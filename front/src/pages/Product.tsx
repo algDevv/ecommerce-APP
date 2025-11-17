@@ -13,7 +13,7 @@ export default function ProductDescription() {
   const {slug} = useParams();
   const [product, setProduct] = useState<Product>();
   const url = `${API_BASE_URL}/api/v1/products`;
-  
+
   async function fetchProduct() {
     try {
       const response =  await fetch (`${url}/${slug}`);
@@ -142,15 +142,15 @@ return (
 
 <div>
 
-  <div className="flex flex-wrap justify-center p-5 gap-3 mt-20">
+  <div className="grid grid-cols-1 md:grid-cols-2 justify-items-center p-5 gap-3 mt-20">
 
     <img
-      src={product.picture}
+      src={`${API_BASE_URL}${product.picture.startsWith('/') ? '' : '/'}${product.picture}`}
       alt={product.name}
-      className="w-full md:w-6/12 bg-green-100 rounded-xl"
+      className="w-full md:w-6/12 max-h-96 rounded-md object-contain"
     />
 
-    <section className="w-full md:w-5/12 bg-[#e8ddd0] rounded-xl p-8 gap-3 flex flex-col justify-start">
+    <section className="w-full bg-[#e8ddd0] rounded-xl p-8 gap-3 flex flex-col justify-start">
 
       <h1 className="text-4xl font-semibold mb-2">{product.name}</h1>
       <p>
@@ -166,28 +166,37 @@ return (
         <span>{product.planting_country}</span>
       </p>
 
-      <div className="flex justify-center bg-gray-50 mt-5 p-2 rounded-xl gap-5 mx-auto w-fit">
-        
-        <div className="flex flex-col gap-2">
-          <p>Prix : </p>
-          <p>Quantité : </p>
-        </div>
+      <div className='flex flex-col lg:flex-row md:justify-between md:items-center flex-wrap mt-5'>
+            <div className="flex justify-center md:justify-between bg-gray-50 px-4 py-2 rounded-xl gap-5 w-full lg:w-1/2">
 
-        <div className="flex flex-col gap-2 items-center">
-          <span>{product.price * quantity}€</span>
-          <div className="flex gap-3 items-center">
-            <button onClick={reduceQuantity} className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">-</button>
-            <span className="text-xl font-bold">{quantity}</span>
-            <button onClick={addQuantity} className="w-7 h-5 bg-gray-300 rounded-full hover:bg-gray-400 flex items-center justify-center text-xl font-bold">+</button>
-          </div>
-        </div>
+              <div className="flex flex-col gap-2">
+                <p>Prix : </p>
+                <p className='whitespace-nowrap'>Quantité : </p>
+              </div>
 
+              <div className="flex flex-col gap-2 items-center">
+                <span className='font-bold text-lg'>{product.price * quantity}€</span>
+                <div className="flex gap-3 items-center">
+                  <button onClick={reduceQuantity} className="w-6 h-6 bg-green-800 text-white rounded-full hover:bg-green-900 flex items-center justify-center text-xl font-bold px-3 py-1.5">-</button>
+                  <span className="text-lg font-semibold">{quantity}</span>
+                  <button onClick={addQuantity} className="w-6 h-6 bg-green-800 text-white rounded-full hover:bg-green-900 flex items-center justify-center text-xl font-bold px-3 py-1.5">+</button>
+                </div>
+              </div>
+
+            </div>
+
+            <button onClick={addToCart} className="bg-green-800 text-white px-4 py-2 rounded-xl hover:bg-green-900 hover:scale-105 flex justify-center gap-2 items-center mt-2 xl:mt-0">
+              <span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-6 h-6 font-semibold" viewBox="0 0 16 16">
+                  <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                </svg>
+              </span>
+              <span className=''>Ajouter au panier</span>
+            </button>
+            <span className="w-full text-orange-400">{message}</span>
       </div>
 
-      <button onClick={addToCart} className="bg-green-800 text-white p-2 rounded-xl hover:bg-green-900 hover:scale-105 mx-auto w-fit">
-      Ajouter au panier</button>
-      <span className="mx-auto text-orange-400">{message}</span>
-      
+
     </section>
   </div>
 
@@ -206,7 +215,7 @@ return (
         <div className='relative w-full overflow-hidden'>
           {/* Flèche gauche */}
           {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
-            <a 
+            <a
               className="btn btn-circle absolute inset-y-1/2 left-0 lg:-translate-y-1/2 z-20"
               onClick={scrollLeft}
             >
@@ -218,13 +227,13 @@ return (
               <div key={sameCountry.id} className="shrink-0 w-full lg:w-1/3">
 
                 <ProductCard product={sameCountry} />
-              
+
               </div>
             ))}
           </div>
           {/* Flèche droite */}
           {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
-            <a 
+            <a
               className="btn btn-circle absolute inset-y-1/2 right-0 lg:-translate-y-1/2 z-20"
               onClick={scrollRight}
             >
@@ -233,9 +242,9 @@ return (
           )}
         </div>
       </div>
-       
+
      )}
-  
+
 </div>
 )}
 
