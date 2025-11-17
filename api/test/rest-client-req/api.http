@@ -203,3 +203,18 @@ Content-Type: application/json
         }
     ]
 }
+### Récupération des utilisateurs
+GET http://localhost:3000/api/v1/users
+
+
+### Post message dans le formulaire de contact
+POST http://localhost:3000/api/v1/contact
+Content-Type: application/json
+
+{
+       "name": "Jason Test 02",
+       "email": "jason@test.com",
+       "subject": "Test api",
+       "message": "message de test"
+     }
+
