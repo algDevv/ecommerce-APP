@@ -14,57 +14,68 @@ type CartContextType = {
 
 export const CartContext =
     createContext<CartContextType | undefined>(undefined);
+export default function CartContextProvider({ children }: CartContextProviderProps) {
 
-export default function CartContextProvider({
-    children,
-}: CartContextProviderProps) {
+    const [cart, setCart] = useState<CartItemType[]>(() => {
+        const saved = localStorage.getItem("cart");
+        return saved ? JSON.parse(saved) : [];
+    });
 
-    const apiUrl = import.meta.env.VITE_API_BASE_URL;
-    const [cart, setCart] = useState<CartItemType[]>([])
-    const [totalOrder, setTotalOrder] = useState<number>(0)
+    const [totalOrder, setTotalOrder] = useState<number>(0);
 
-    const totalItemToCart = cart.reduce((acc,item)=>{
-        return acc + item.qty;
-    },0)
+    const [totalItemToCart, setTotalItemToCart] = useState<number>(0);
 
-
-
-    const contextValues = {
-        cart,
-        setCart,
-        totalOrder,
-        totalItemToCart
-    };
-
-    async () => {
-        const URL = `${apiUrl}/api/v1/carts`;
-        const token = localStorage.getItem("token");
-
-        const res = await fetch(URL, {
-            headers: {
-                "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json",
-
-            },
-            method: "GET",
-        })
-        const data = await res.json();
-        setCart(data.cart);
-    }
     useEffect(() => {
-        const totalProductPrice= cart.reduce(
+        localStorage.setItem("cart", JSON.stringify(cart));
+        const totalItemToCart = cart.reduce((acc, item) => {
+            return acc + item.qty;
+        }, 0);
+        setTotalItemToCart(totalItemToCart);
+    }, [cart]);
+
+
+    useEffect(() => {
+        const totalProductPrice = cart.reduce(
             (acc, item) => acc + item.qty * Number(item.product.price),
             0
         );
         setTotalOrder(totalProductPrice);
     }, [cart]);
-    
+
+    useEffect(() => {
+        fetchCart();
+    }, []);
+
+    const fetchCart = async () => {
+        const URL = "http://localhost:3000/api/v1/carts";
+        const token = localStorage.getItem("token");
+
+        const res = await fetch(URL, {
+            headers: {
+                Authorization: `Bearer ${token}`,
+                "Content-Type": "application/json",
+            },
+            method: "GET",
+        });
+
+        const data = await res.json();
+        setCart(data.cart);
+    };
+
+    const contextValues = {
+        cart,
+        setCart,
+        totalOrder,
+        totalItemToCart,
+    };
+
     return (
         <CartContext.Provider value={contextValues}>
             {children}
         </CartContext.Provider>
     );
 }
+
 
 export function useCart() {
     const context = useContext(CartContext);
