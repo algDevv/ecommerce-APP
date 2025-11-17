@@ -4,11 +4,13 @@ import { useAuth } from "../Context/AuthContext";
 import { FiShoppingCart } from "react-icons/fi";
 import { FaUserCircle } from "react-icons/fa";
 import { useNavigate } from "react-router";
+import { useCart } from "../Context/CartContext";
 
 const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
+  const {totalItemToCart} = useCart();
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -57,9 +59,8 @@ const Navbar = () => {
   return (
     <>
       <nav
-        className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg} ${
-          isAtTop ? "translate-y-0" : "-translate-y-full"
-        }`}
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${navBg} ${isAtTop ? "translate-y-0" : "-translate-y-full"
+          }`}
       >
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
@@ -79,58 +80,52 @@ const Navbar = () => {
             <div className="hidden md:flex items-center space-x-8">
               <Link
                 to="/"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/")
-                    ? "text-green-700"
-                    : `${textColor} ${textColorHover}`
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/")
+                  ? "text-green-700"
+                  : `${textColor} ${textColorHover}`
+                  }`}
                 style={{ textShadow: textShadow }}
               >
                 Accueil
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
 
               <Link
                 to="/products"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/products")
-                    ? "text-green-700"
-                    : `${textColor} ${textColorHover}`
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/products")
+                  ? "text-green-700"
+                  : `${textColor} ${textColorHover}`
+                  }`}
                 style={{ textShadow: textShadow }}
               >
                 Nos Arbres
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/products")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/products")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
 
               <Link
                 to="/contact"
-                className={`text-sm font-medium transition-colors relative group ${
-                  isActive("/contact")
-                    ? "text-green-700"
-                    : `${textColor} ${textColorHover}`
-                }`}
+                className={`text-sm font-medium transition-colors relative group ${isActive("/contact")
+                  ? "text-green-700"
+                  : `${textColor} ${textColorHover}`
+                  }`}
                 style={{ textShadow: textShadow }}
               >
                 Contact
                 <span
-                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${
-                    isActive("/contact")
-                      ? "scale-x-100"
-                      : "scale-x-0 group-hover:scale-x-100"
-                  }`}
+                  className={`absolute -bottom-1 left-0 right-0 h-0.5 bg-green-700 transition-transform duration-200 origin-left ${isActive("/contact")
+                    ? "scale-x-100"
+                    : "scale-x-0 group-hover:scale-x-100"
+                    }`}
                 ></span>
               </Link>
             </div>
@@ -152,7 +147,7 @@ const Navbar = () => {
                       />
                     </Link>
                     <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white">
-                      3
+                      {totalItemToCart}
                     </span>
                   </div>
                   <Link to={"/profil"}>
@@ -209,7 +204,7 @@ const Navbar = () => {
                       />
                     </Link>
                     <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-[0.6rem] text-white">
-                      3
+                      {totalItemToCart}
                     </span>
                   </div>
                 )}
@@ -237,33 +232,30 @@ const Navbar = () => {
                 <Link
                   to="/"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Accueil
                 </Link>
                 <Link
                   to="/products"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/products")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/products")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Produits
                 </Link>
                 <Link
                   to="/contact"
                   onClick={() => setIsMenuOpen(false)}
-                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${
-                    isActive("/contact")
-                      ? "bg-green-50 text-green-700"
-                      : "text-gray-700 hover:bg-gray-50"
-                  }`}
+                  className={`block px-4 py-3 rounded-lg text-sm font-medium transition-colors ${isActive("/contact")
+                    ? "bg-green-50 text-green-700"
+                    : "text-gray-700 hover:bg-gray-50"
+                    }`}
                 >
                   Contact
                 </Link>
