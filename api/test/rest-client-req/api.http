@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2NjNjYmMwMy00NjE5LTQ0OWMtYjY2OS1hOWU1ZDFlZDJmYTIiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjMxMzk2MDAsImV4cCI6MTc2MzE0MzIwMH0.10iQbFc43M1TgipZkPovlZEVkYhc5mWjzcEbWmPXlB0
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzM3MTg1MywiZXhwIjoxNzYzMzc1NDUzfQ.QsEe3MMaoLAjPCpmalK-p8Q1OUQ0_uGYLpNZlbQ0h-A
 @product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 @product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 
@@ -57,7 +57,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/3978a7ca-000b-40f4-86c0-ce8c2c24bcda
+POST {{baseUrl}}/cart/081fe18e-47ff-4f7b-97d1-1df5314421f4
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
