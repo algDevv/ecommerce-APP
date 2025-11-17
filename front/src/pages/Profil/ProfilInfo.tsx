@@ -2,15 +2,14 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
-import { jwtDecode } from "jwt-decode";
 
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
 
   const getUserId = () => {
     try {
-      const decoded: any = jwtDecode(token);
-      return decoded.userId;
+    
+      return user.id;
     } catch (error) {
       console.error("Erreur décodage JWT:", error);
       return null;
@@ -41,9 +40,9 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      const userId = getUserId(); // récupère l'id du JWT
+      const id = getUserId();
 
-      if (!userId) {
+      if (!id) {
         alert("Erreur : ID utilisateur manquant");
         return;
       }
@@ -59,7 +58,7 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
-      const url = `http://localhost:3000/api/v1/users/${userId}`;
+      const url = `http://localhost:3000/api/v1/users/${id}`;
       
       const response = await fetch(
         url,
