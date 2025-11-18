@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "node --watch --env-file=.env index.ts",
+    "start": "node --env-file=.env index.ts",
     "start:db": "docker run -d --name log_db -p 27018:27017 --rm mongo:latest"
   },
   "author": "",

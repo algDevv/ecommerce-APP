@@ -1,4 +1,4 @@
-FROM node:22 as builder
+FROM node:22
 
 WORKDIR /app
 
@@ -9,16 +9,6 @@ RUN npm ci
 COPY ./ ./
 
 RUN npm run db:generate
-
-FROM node:22
-
-WORKDIR /app
-
-COPY package*.json ./
-
-RUN npm ci --only=production
-
-COPY --from=builder /app/node_modules/.prisma ./node_modules/.prisma
 
 EXPOSE 3000
 
