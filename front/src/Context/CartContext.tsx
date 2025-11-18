@@ -18,7 +18,7 @@ export default function CartContextProvider({
     children,
 }: CartContextProviderProps) {
 
-
+    const apiUrl = import.meta.env.VITE_API_BASE_URL;
     const [cart, setCart] = useState<CartItemType[]>([])
     const [totalOrder, setTotalOrder] = useState<number>(0)
 
@@ -31,8 +31,8 @@ export default function CartContextProvider({
         totalOrder
     };
 
-    const fetchCart = async () => {
-        const URL = "http://localhost:3000/api/v1/carts";
+    async () => {
+        const URL = `${apiUrl}/api/v1/carts`;
         const token = localStorage.getItem("token");
 
         const res = await fetch(URL, {
