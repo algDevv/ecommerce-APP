@@ -3,12 +3,14 @@ import { useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL;
+
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
 
   const getUserId = () => {
     try {
-    
+      if (!user) throw new Error('User does\'t exist');
       return user.id;
     } catch (error) {
       console.error("Erreur décodage JWT:", error);
@@ -58,8 +60,8 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
-      const url = `http://localhost:3000/api/v1/users/${id}`;
-      
+      const url = `${apiUrl}/api/v1/users/${id}`;
+
       const response = await fetch(
         url,
         {
