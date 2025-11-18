@@ -111,6 +111,10 @@ export default function AllProducts() {
     setProducts(filteredProducts);
     setPage(1);
     setTotalPages(Math.max(1, Math.ceil(filteredProducts.length / limit)));
+
+    if (search === "") {
+      fetchProducts();
+    }
   };
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {

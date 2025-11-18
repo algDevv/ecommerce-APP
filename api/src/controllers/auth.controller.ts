@@ -87,3 +87,37 @@ export async function Login(req: Request, res: Response) {
 
   res.status(200).json({ token: accessToken, currentUser: userWithoutPassword });
 }
+
+export async function refreshToken(req: Request, res: Response) {
+  const refrechTokenBodySchema = z.object({
+    token: z.string().min(1),
+  });
+  const { token: refreshToken } = await refrechTokenBodySchema.parseAsync(req.body);
+  const storedToken = await prisma.refreshToken.findUnique({
+    where: { token: refreshToken },
+    include: { user: true },
+  });
+
+  if (!storedToken) {
+    throw new UnauthorizedError("Invalid refresh token");
+  }
+
+  if (storedToken.expiresAt < new Date()) {
+    throw new UnauthorizedError("Refresh token has expired");
+  }
+
+  const user = storedToken.user;
+   if (!user) {
+    throw new UnauthorizedError("User not found");
+  }
+
+  const {accessToken: newAccessToken, refreshToken: newRefreshToken} = GenerateToken(req, res, user);
+  await prisma.refreshToken.delete({
+    where: { id: storedToken.id } });
+
+  res.json({
+    accessToken: newAccessToken,
+    refreshToken: newRefreshToken,
+  });
+
+}
