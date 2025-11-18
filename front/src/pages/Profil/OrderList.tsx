@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import OrderCard from './OrderCard';
 import type { Order, OrderItem } from '../../@types';
+import OrderMobile from './OrderMobile';
 
 const OrderList = () => {
 
@@ -25,7 +26,6 @@ const OrderList = () => {
         }
         const data = await res.json();
         setOrder(data.orders);
-        console.log(data)
 
     }
 
@@ -36,7 +36,7 @@ const OrderList = () => {
     return (
 
         <div className='w-full my-10 py-6'>
-            <div className="overflow-x-auto w-full">
+            <div className="hidden md:block overflow-x-auto w-full">
                 <table className="table">
                     {/* head */}
                     <thead>
@@ -59,8 +59,12 @@ const OrderList = () => {
                 </table>
             </div>
             {/* Mobile Layout */}
-            <div className='hidden w-full'>
-                Mobile Layout
+            <div className='md:hidden w-full'>
+                {
+                    orders.map((item) => (
+                                <OrderMobile key={item.order_number} order={item}/>
+                            ))
+                }
             </div>
         </div>
 

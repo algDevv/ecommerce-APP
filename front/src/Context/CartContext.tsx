@@ -16,11 +16,17 @@ export const CartContext =
     createContext<CartContextType | undefined>(undefined);
 export default function CartContextProvider({ children }: CartContextProviderProps) {
 
+
     const [cart, setCart] = useState<CartItemType[]>(() => {
         const saved = localStorage.getItem("cart");
-        return saved ? JSON.parse(saved) : [];
+        if (!saved) return [];
+        try {
+            return JSON.parse(saved);
+        } catch {
+            localStorage.removeItem("cart");
+            return [];
+        }
     });
-
     const [totalOrder, setTotalOrder] = useState<number>(0);
 
     const [totalItemToCart, setTotalItemToCart] = useState<number>(0);
@@ -31,6 +37,7 @@ export default function CartContextProvider({ children }: CartContextProviderPro
             return acc + item.qty;
         }, 0);
         setTotalItemToCart(totalItemToCart);
+        localStorage.setItem("totalItems", JSON.stringify(totalItemToCart))
     }, [cart]);
 
 
@@ -47,20 +54,42 @@ export default function CartContextProvider({ children }: CartContextProviderPro
     }, []);
 
     const fetchCart = async () => {
-        const URL = "http://localhost:3000/api/v1/carts";
         const token = localStorage.getItem("token");
+        const userConnected = localStorage.getItem("isUserConnected")
 
-        const res = await fetch(URL, {
-            headers: {
-                Authorization: `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            method: "GET",
-        });
+        if (!token) return;
+        if (userConnected === "false") return;
 
-        const data = await res.json();
-        setCart(data.cart);
+        try {
+            const res = await fetch("http://localhost:3000/api/v1/carts", {
+                method: "GET",
+                headers: {
+                    Authorization: `Bearer ${token}`,
+                    "Content-Type": "application/json",
+                },
+            });
+
+            if (res.status === 401) {
+                setCart([]);
+                localStorage.setItem("isUserConnected", "false");
+                localStorage.setItem("token", "");
+                window.location.href = "/"
+                return;
+            }
+
+            const data = await res.json();
+
+            if (!data.cart || !Array.isArray(data.cart)) {
+                return;
+            }
+
+            setCart(data.cart);
+
+        } catch (error) {
+            console.error("fetchCart error :", error);
+        }
     };
+
 
     const contextValues = {
         cart,
