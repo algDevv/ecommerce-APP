@@ -67,6 +67,8 @@ export default function ProductDescription() {
   }
 
   try {
+    if (!product) throw Error('Product doesn\'t exist');
+
     const response = await fetch(`${API_BASE_URL}/api/v1/cart/${product.id}`, {
       method: "POST",
       headers: {
@@ -82,7 +84,7 @@ export default function ProductDescription() {
       throw new Error(`Erreur ${response.status}`);
     }
 
-    const result = await response.json();
+    await response.json();
     alert("✅ Produit ajouté au panier !");
   } catch (error) {
     console.error("Erreur :", error);
@@ -106,6 +108,8 @@ export default function ProductDescription() {
 
   async function fetchSimilarProducts(orderPlanting: string) {
     try {
+      if (!product) throw new Error('Product doesn\'t exit');
+
       const response = await fetch(`${API_BASE_URL}/api/v1/products?sort=${orderPlanting}&limit=40`);
       if (!response.ok) throw new Error(`Erreur ${response.status}`);
 
