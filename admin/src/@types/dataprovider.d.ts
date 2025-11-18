@@ -65,3 +65,4 @@ export type ProductParams = {
   planting_country?: string;
   stock?: number;
 };
+

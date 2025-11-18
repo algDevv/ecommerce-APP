@@ -1,5 +1,9 @@
 import { Admin, LoginWithEmail, Resource } from "react-admin";
 import { Layout } from "./Layout";
+import DataProvider from "./providers/DataProvider";
+import { ProductsList } from "./resources/Products";
+import { ProductShow } from "./resources/ProductShow";
+import { ProductEdit } from "./resources/ProductEdit";
 
 import dataProvider from "./providers/DataProvider";
 import authProvider from "./providers/Authprovider";
