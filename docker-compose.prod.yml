@@ -1,0 +1,107 @@
+services:
+  api:
+    build:
+      context: ./api
+      dockerfile: Dockerfile.prod
+    container_name: api
+    ports:
+      - "${API_LOCAL_PORT}:3000"
+      - "5555:5555"
+    environment:
+        ALLOWED_ORIGIN: ${ALLOWED_ORIGIN}
+        JWT_SECRET: ${JWT_SECRET}
+        DATABASE_URL: postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+        NODE_ENV: production
+    depends_on:
+      - db
+    command: npm start
+    restart: always
+    networks:
+      - greenroots-networks
+  db:
+    image: postgres:17
+    container_name: postgres
+    ports:
+      - "${POSTGRES_LOCAL_PORT}:5432"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: always
+    networks:
+      - greenroots-networks
+
+  front:
+    build:
+      context: ./front
+      dockerfile: Dockerfile.prod
+      args:
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+    container_name: front
+    ports:
+      - "${FRONT_LOCAL_PORT}:5173"
+    environment:
+      - NODE_ENV: production
+    depends_on:
+      - api
+    restart: always
+    networks:
+      - greenroots-networks
+
+  admin:
+    build:
+      context: ./admin
+      dockerfile: Dockerfile.prod
+      args:
+        - VITE_API_BASE_URL=${VITE_API_BASE_URL}
+    container_name: admin
+    ports:
+      - "${ADMIN_LOCAL_PORT}:5175"
+    environment:
+      - NODE_ENV: production
+    depends_on:
+      - api
+    restart: always
+    networks:
+      - greenroots-networks
+
+  logs-db:
+    image: mongo:latest
+    container_name: logs_db
+    ports:
+      - "${LOGS_DB_LOCAL_PORT}:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD}
+      MONGO_INITDB_DATABASE: ${MONGO_DB_NAME}
+    volumes:
+      - logs_db_data:/data/db
+    restart: always
+    networks:
+      - greenroots-networks
+
+  logs-services:
+    build:
+      context: ./logs-services
+      dockerfile: Dockerfile.prod
+    container_name: logs_services
+    ports:
+      - "${LOGS_SERVICES_LOCAL_PORT}:3001"
+    environment:
+      DATABASE_URL: mongodb://${MONGO_ROOT_USER}:${MONGO_ROOT_PASSWORD}@logs-db:27017/${MONGO_DB_NAME}?authSource=admin
+      NODE_ENV: production
+    depends_on:
+      - logs-db
+    command: npm start
+    restart: always
+    networks:
+      - greenroots-networks
+
+volumes:
+  db_data:
+  logs_db_data:
+
+networks:
+  greenroots-networks:
