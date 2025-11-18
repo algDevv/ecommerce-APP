@@ -8,7 +8,7 @@ RUN npm ci
 
 COPY ./ ./
 
-RUN npm run db:generate
+RUN PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1 npm run db:generate
 
 EXPOSE 3000
 
