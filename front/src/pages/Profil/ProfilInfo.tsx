@@ -6,16 +6,6 @@ import { useAuth } from "../../Context/AuthContext";
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
 
-  const getUserId = () => {
-    try {
-    
-      return user.id;
-    } catch (error) {
-      console.error("Erreur décodage JWT:", error);
-      return null;
-    }
-  };
-
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -40,14 +30,7 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      const id = getUserId();
-
-      if (!id) {
-        alert("Erreur : ID utilisateur manquant");
-        return;
-      }
-
-      // Mapper les noms de champs frontend to backend
+      // Mapper les noms de champs frontend vers backend
       const dataToSend = {
         firstname: formData.prenom,
         lastname: formData.nom,
@@ -58,19 +41,17 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
-      const url = `http://localhost:3000/api/v1/users/${id}`;
-      
-      const response = await fetch(
-        url,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
-          },
-          body: JSON.stringify(dataToSend),
-        }
-      );
+      // Le backend identifie l'utilisateur via le JWT
+      const url = `http://localhost:3000/api/v1/users/me`;
+
+      const response = await fetch(url, {
+        method: "PUT",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify(dataToSend),
+      });
 
       if (!response.ok) {
         const errorData = await response.json();
@@ -82,13 +63,13 @@ const ProfilInfo = () => {
       // Créer l'objet user mis à jour avec les nouveaux champs
       const userWithUpdatedFields = {
         ...user,
-        prenom: updatedUser.firstname,
-        nom: updatedUser.lastname,
+        firstname: updatedUser.firstname,
+        lastname: updatedUser.lastname,
         email: updatedUser.email,
-        telephone: updatedUser.phone,
-        adresse: updatedUser.address,
-        ville: updatedUser.city,
-        codePostal: updatedUser.postcode,
+        phone: updatedUser.phone,
+        address: updatedUser.address,
+        city: updatedUser.city,
+        postcode: updatedUser.postcode,
       };
 
       // Mettre à jour le contexte
@@ -98,6 +79,7 @@ const ProfilInfo = () => {
       localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
       setIsEditing(false);
+      alert("Profil mis à jour avec succès !");
     } catch (error) {
       console.error("Erreur lors de la mise à jour:", error);
       alert("Erreur lors de la mise à jour du profil. Veuillez réessayer.");
