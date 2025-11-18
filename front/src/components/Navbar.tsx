@@ -10,7 +10,8 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
-  const {totalItemToCart} = useCart();
+  const { totalItemToCart } = useCart();
+  const totalItemfromLocalStorage: string | null = localStorage.getItem("totalItems");
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isAtTop, setIsAtTop] = useState(true);
@@ -146,9 +147,13 @@ const Navbar = () => {
                         className={`w-6 h-6 cursor-pointer ${iconColor}`}
                       />
                     </Link>
-                    <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white">
-                      {totalItemToCart}
-                    </span>
+                    {
+                      totalItemfromLocalStorage ? <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white">
+                        {totalItemfromLocalStorage}
+                      </span> : <span className="absolute -top-2 -right-2 bg-amber-900 rounded-full w-4 h-4 flex items-center justify-center text-xs text-white">
+                        {totalItemToCart}
+                      </span>
+                    }
                   </div>
                   <Link to={"/profil"}>
                     <FaUserCircle
@@ -208,11 +213,13 @@ const Navbar = () => {
                     </span>
                   </div>
                 )}
-                <Link to={"/profil"}>
+                {
+                  isUserConnected && <Link to={"/profil"}>
                   <FaUserCircle
                     className={`w-6 h-6 cursor-pointer hover:-translate-y-0.5 transition-all duration-150 ${iconColor}`}
                   />
                 </Link>
+                }
               </div>
             </div>
           </div>

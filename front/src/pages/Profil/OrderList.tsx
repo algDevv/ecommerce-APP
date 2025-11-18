@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import OrderCard from './OrderCard';
-import type { Order, OrderItem } from '../../@types';
+import type { Order } from '../../@types';
 import OrderMobile from './OrderMobile';
 
 const OrderList = () => {
@@ -35,7 +35,8 @@ const OrderList = () => {
 
     return (
 
-        <div className='w-full my-10 py-6'>
+        <div className='w-full md:mt-10 py-6'>
+             {/* Desktop Layout */}
             <div className="hidden md:block overflow-x-auto w-full">
                 <table className="table">
                     {/* head */}

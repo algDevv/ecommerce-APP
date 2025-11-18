@@ -49,16 +49,9 @@ export default function CartContextProvider({ children }: CartContextProviderPro
         setTotalOrder(totalProductPrice);
     }, [cart]);
 
-    useEffect(() => {
-        fetchCart();
-    }, []);
-
     const fetchCart = async () => {
         const token = localStorage.getItem("token");
         const userConnected = localStorage.getItem("isUserConnected")
-
-        if (!token) return;
-        if (userConnected === "false") return;
 
         try {
             const res = await fetch("http://localhost:3000/api/v1/carts", {
@@ -70,7 +63,6 @@ export default function CartContextProvider({ children }: CartContextProviderPro
             });
 
             if (res.status === 401) {
-                setCart([]);
                 localStorage.setItem("isUserConnected", "false");
                 localStorage.setItem("token", "");
                 window.location.href = "/"
@@ -89,6 +81,15 @@ export default function CartContextProvider({ children }: CartContextProviderPro
             console.error("fetchCart error :", error);
         }
     };
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        const userConnected = localStorage.getItem("isUserConnected")
+
+        if (!token) return;
+        if (userConnected === "false") return;
+        fetchCart();
+    });
+
 
 
     const contextValues = {
