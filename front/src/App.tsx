@@ -1,46 +1,57 @@
 import { Routes, Route } from "react-router";
 import "./index.css";
-import Home from "./pages/Home";
-import Profil from "./pages/Profil";
+import Home from "./pages/Home/Home";
+import Profil from "./pages/Profil/Profil";
 import Order from "./pages/Order";
-import Register from "./pages/Register";
 import Login from "./pages/Login";
+import RegisterPage from "./pages/RegisterPage";
 import Checkout from "./pages/Checkout";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
-import Contact from "./pages/Contact";
+import Contact from "./pages/Contact/Contact";
 import ErrorPage from "./pages/ErrorPage";
 import Story from "./pages/Story";
 
-
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
+import { useState } from "react";
+import ScrollToTop from "./components/ScrollToTop"; 
 
 const App = () => {
+  const [isValideMessage, setIsValideMessage] = useState(false);
+
   return (
     <>
-      <Routes>
-        
-        <Route path="/" element={<MainHomeLayout />}>
-          <Route index element={<Home />} />
-          <Route path="profil" element={<Profil />} />
-          <Route path="profil/order/:orderId" element={<Order/>} />
-          <Route path="products" element={<Products />} />
-          <Route path="products/:slug" element={<Product />} />
-          <Route path="cart" element={<Cart />} />
-          <Route path="contact" element={<Contact />} />
-          <Route path="our-story" element={<Story />} />
-        </Route>
+      <ScrollToTop />
+      <div className="relative">
+        <Routes>
+          <Route path="/" element={<MainHomeLayout />}>
+            <Route index element={<Home />} />
+            <Route path="profil" element={<Profil />} />
+            <Route path="profil/order/:orderId" element={<Order />} />
+            <Route path="products" element={<Products />} />
+            <Route path="products/:slug" element={<Product />} />
+            <Route path="cart" element={<Cart />} />
+            <Route path="contact" element={<Contact />} />
+            <Route path="our-story" element={<Story />} />
+          </Route>
 
-        <Route path="/auth" element={<AuthLayout />}>
-          <Route path="register" element={<Register />} />
-          <Route path="login" element={<Login />} />
-        </Route>
-        <Route path="/checkout" element={<Checkout />} />
+          <Route path="/auth" element={<AuthLayout />}>
+            <Route
+              path="register"
+              element={<RegisterPage setisAccCreated={setIsValideMessage} />}
+            />
+            <Route
+              path="login"
+              element={<Login isAccCreated={isValideMessage} />}
+            />
+          </Route>
+          <Route path="/checkout" element={<Checkout />} />
 
-        <Route path="/404" element={<ErrorPage />} />
-      </Routes>
+          <Route path="/404" element={<ErrorPage />} />
+        </Routes>
+      </div>
     </>
   );
 };

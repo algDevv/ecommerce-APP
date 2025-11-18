@@ -2,6 +2,10 @@ FROM node:20-alpine AS base
 
 WORKDIR /usr/src/app
 
+# Build arg pour la variable VITE_API_BASE_URL
+ARG VITE_API_BASE_URL
+ENV VITE_API_BASE_URL=$VITE_API_BASE_URL
+
 COPY package*.json ./
 
 RUN npm install

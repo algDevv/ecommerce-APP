@@ -1,4 +1,4 @@
-// Configuration Swiper 
+// Configuration Swiper
 const swiper = new Swiper(".swiper", {
   loop: true,
   loopAdditionalSlides: 2,
@@ -43,14 +43,12 @@ const discoverBtn = document.getElementById("discover-btn");
 
 // Redirection vers l'application React
 discoverBtn.addEventListener("click", () => {
-  window.location.href = "http://localhost:5173/home";
+  window.location.href = "http://localhost:5173/";
 });
 
 // Logo GreenRoots - Redirection vers l'application React
 const logoBtn = document.getElementById("logo-btn");
 
 logoBtn.addEventListener("click", () => {
-  window.location.href = "http://localhost:5173/home";
+  window.location.href = "http://localhost:5173/";
 });
-
-

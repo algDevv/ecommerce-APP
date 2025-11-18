@@ -1,4 +1,6 @@
 import {
+  CreateParams,
+  CreateResult,
   fetchUtils,
   GetListParams,
   GetListResult,
@@ -6,11 +8,19 @@ import {
   GetOneResult,
   PaginationPayload,
   SortPayload,
+  UpdateParams,
+  UpdateResult,
 } from "react-admin";
 import simpleRestProvider from "ra-data-simple-rest";
-import { GetProductsResponse, ProductItem } from "../@types/dataprovider";
+import {
+  GetProductsResponse,
+  GetUsersResponse,
+  ProductItem,
+  ProductParams,
+} from "../@types/dataprovider";
+import { createProductFormData } from "../services/FormData";
 
-const apiUrl = "http://localhost:3000/api/v1";
+const apiUrl = `${import.meta.env.VITE_API_BASE_URL}/api/v1`;
 
 const httpClient = (url: string, options: any = {}) => {
   if (!options.headers) {
@@ -20,6 +30,7 @@ const httpClient = (url: string, options: any = {}) => {
   const token = localStorage.getItem("auth_token");
   if (token) {
     options.headers.set("Authorization", `Bearer ${token}`);
+    options.headers.set("X-Client-Type", "admin");
   }
 
   return fetchUtils.fetchJson(url, options);
@@ -51,29 +62,109 @@ const DataProvider = {
       order,
     });
 
-    const { json } = (await httpClient(
+    const { json } = await httpClient(
       `${apiUrl}/${resource}?${query.toString()}`,
-    )) as { json: GetProductsResponse };
+    );
 
-    return {
-      data: json.data.map((item: ProductItem) => ({ ...item, id: item.slug })),
-      total: json.total,
-    };
+    if (resource === "products") {
+      const JsonResult = json as GetProductsResponse;
+
+      return {
+        data: JsonResult.products.map((item: ProductItem) => ({
+          ...item,
+          id: item.slug,
+        })),
+        total: json.total,
+      };
+    }
+
+    if (resource === "users") {
+      const jsonResult = json as GetUsersResponse;
+      return {
+        data: jsonResult.users,
+        total: jsonResult.total,
+      };
+    }
+
+    return baseProvider.getList(resource, params);
   },
   getOne: async (
     resource: string,
     params: GetOneParams,
   ): Promise<GetOneResult> => {
-    const slug: string = params.id;
+    if (resource === "products") {
+      const slug: string = params.id;
 
-    const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
+      const { json } = await httpClient(`${apiUrl}/${resource}/${slug}`);
+      return {
+        data: {
+          ...json,
+          id: slug,
+        },
+      };
+    }
 
-    return {
-      data: {
-        ...json,
-        id: slug,
-      },
-    };
+    if (resource === "users") {
+      const { json } = await httpClient(`${apiUrl}/${resource}/${params.id}`);
+
+      return {
+        data: json,
+      };
+    }
+
+    return baseProvider.getOne(resource, params);
+  },
+  create: async (
+    resource: string,
+    params: CreateParams<ProductParams>,
+  ): Promise<CreateResult<ProductParams & { id: string }>> => {
+    if (resource === "products") {
+      const formData = createProductFormData(params);
+
+      const response = await fetch(`${apiUrl}/${resource}`, {
+        method: "POST",
+        body: formData as unknown as BodyInit,
+        headers: undefined,
+      });
+
+      const json = await response.json();
+      return { data: json };
+    }
+
+    if (resource === "users") {
+      const response = await fetch(`${apiUrl}/auth/register`, {
+        method: "POST",
+        body: JSON.stringify(params.data),
+        headers: { "Content-Type": "application/json" },
+      });
+
+      const json = await response.json();
+
+      return { data: json.userWithoutPassword };
+    }
+
+    return baseProvider.create(resource, params);
+  },
+  update: async (
+    resource: string,
+    params: UpdateParams<ProductParams & { id: string }>,
+  ): Promise<UpdateResult<ProductParams & { id: string }>> => {
+    if (resource === "products") {
+      const formData = createProductFormData(params);
+      formData.append("id", String(params.id));
+
+      const response = await fetch(`${apiUrl}/${resource}/${params.id}`, {
+        method: "PUT",
+        body: formData as unknown as BodyInit,
+        headers: undefined,
+      });
+
+      const json = await response.json();
+
+      return { data: json };
+    }
+
+    return baseProvider.update(resource, params);
   },
 };
 
