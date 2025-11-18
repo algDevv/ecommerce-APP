@@ -3,8 +3,12 @@ import { useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
 
+
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
+
+  const api_base_path = import.meta.env.VITE_API_BASE_URL;
+
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -42,7 +46,7 @@ const ProfilInfo = () => {
       };
 
       // Le backend identifie l'utilisateur via le JWT
-      const url = `http://localhost:3000/api/v1/users/me`;
+      const url = `${api_base_path}/api/v1/users/me`;
 
       const response = await fetch(url, {
         method: "PUT",
