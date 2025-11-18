@@ -3,7 +3,7 @@ DOCKER_COMPOSE = docker compose
 PROJECT_NAME = greenroots
 ENV_FILE = .env.docker
 
-.PHONY: build up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate logs-shell logs-watch
+.PHONY: build build-prod up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate logs-shell logs-watch
 
 ## Build all containers
 build:
@@ -12,6 +12,15 @@ build:
 # 	sudo chown -R $USER:$USER /var/www/html/greenroots-cda/*/
 	cd front/ && npm i && cd .. && cd api/ && npm i
 	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
+
+## Build production containers
+build-prod:
+	@echo "🔨 Building production containers..."
+	cd api/ && npm i && npm run db:generate && cd ..
+	cd front/ && npm i && cd ..
+	cd admin/ && npm i && cd ..
+	cd logs-services/ && npm i && cd ..
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod build
 
 ## Start all containers in background
 up:
