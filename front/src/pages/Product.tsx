@@ -37,7 +37,7 @@ export default function ProductDescription() {
   const [quantity, setQuantity] = useState(1);
 
   function addQuantity () {
-    if (quantity < product.stock) {
+    if (product && quantity < product.stock) {
       const addOne = quantity + 1;
       setQuantity(addOne)
     }
