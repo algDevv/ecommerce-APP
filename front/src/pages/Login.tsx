@@ -13,7 +13,7 @@ const Login = ({ isAccCreated }: LoginProps) => {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>();
-  const { token, user, setUser, setIsUserConnected, setToken } = useAuth();
+  const { setUser, setIsUserConnected, setToken } = useAuth();
   const [showMessage, setShowMessage] = useState(isAccCreated)
 
 
