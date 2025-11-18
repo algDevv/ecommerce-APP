@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+const api_base_path = import.meta.env.VITE_API_BASE_URL;
+
+
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     nom: "",
@@ -38,7 +41,7 @@ const ContactForm = () => {
       };
 
       // Appel API vers le backend
-      const response = await fetch("http://localhost:3000/api/v1/contact", {
+      const response = await fetch(`${api_base_path}/api/v1/contact`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
