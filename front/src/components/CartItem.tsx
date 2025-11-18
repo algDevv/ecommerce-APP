@@ -1,4 +1,3 @@
-import { useState } from "react";
 import type { CartItemType } from "../@types";
 import { motion } from "framer-motion";
 import { useCart } from "../Context/CartContext";
@@ -7,9 +6,9 @@ interface CartItemProps {
     item: CartItemType;
 }
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL
+
 const CartItem = ({ item }: CartItemProps) => {
-    const [productToUpdate, setProductToUpdate] = useState<CartItemType>()
-    const [productToDelete, setProductToDelete] = useState<CartItemType>()
     const { cart, setCart } = useCart();
 
     const fetchUpdateItemFromCart = async (item: CartItemType) => {
@@ -22,7 +21,7 @@ const CartItem = ({ item }: CartItemProps) => {
         }
         )
         setCart(updatedCart);
-        const URL = `http://localhost:3000/api/v1/cart/${item.product_id}`;
+        const URL = `${apiUrl}/api/v1/cart/${item.product_id}`;
         const token = localStorage.getItem("token")
 
         const res = await fetch(URL, {
@@ -49,7 +48,7 @@ const CartItem = ({ item }: CartItemProps) => {
         }).filter((p): p is CartItemType => p !== null && p !== undefined);
 
         setCart(updatedCart);
-        const URL = `http://localhost:3000/api/v1/cart/${item.product_id}`;
+        const URL = `${apiUrl}/api/v1/cart/${item.product_id}`;
         const token = localStorage.getItem("token")
 
         const res = await fetch(URL, {
@@ -109,7 +108,7 @@ const CartItem = ({ item }: CartItemProps) => {
                 <div className="flex flex-col justify-center items-center mr-2 ml-auto lg:mr-20">
                     <button
                         className="px-4 py-2 outline-1 -outline-offset-2 rounded text-black font-bold cursor-pointer"
-                        onClick={() => { fetchUpdateItemFromCart(item), setProductToUpdate(item) }}
+                        onClick={() => { fetchUpdateItemFromCart(item) }}
                     >
                         +
                     </button>
@@ -118,7 +117,7 @@ const CartItem = ({ item }: CartItemProps) => {
 
                     <button
                         className="px-4 py-2 bg-black text-white font-bold rounded cursor-pointer"
-                        onClick={() => { fetchRemoveItemFromCart(item), setProductToDelete(item) }}
+                        onClick={() => { fetchRemoveItemFromCart(item) }}
                     >
                         -
                     </button>

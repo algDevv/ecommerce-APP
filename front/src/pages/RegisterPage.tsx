@@ -1,5 +1,5 @@
 import React, { useState, type Dispatch, type SetStateAction } from 'react'
-import { useNavigate, type Register } from 'react-router';
+import { useNavigate } from 'react-router';
 import Loader from '../utils/Loader';
 
 interface RegisterProps {

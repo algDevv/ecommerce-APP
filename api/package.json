@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch index.ts",
+    "start": "node --import tsx index.ts",
     "build": "tsc",
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:reset": "prisma migrate reset --force",
