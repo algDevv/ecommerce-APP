@@ -1,6 +1,9 @@
 import { motion } from "framer-motion";
 import { useState } from "react";
 
+const api_base_path = import.meta.env.VITE_API_BASE_URL;
+
+
 const ContactForm = () => {
   const [formData, setFormData] = useState({
     nom: "",
@@ -8,6 +11,12 @@ const ContactForm = () => {
     email: "",
     message: "",
   });
+
+  // Ajout des états pour le statut
+  const [status, setStatus] = useState<
+    "idle" | "loading" | "success" | "error"
+  >("idle");
+  const [errorMessage, setErrorMessage] = useState("");
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -18,10 +27,50 @@ const ContactForm = () => {
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Form submitted:", formData);
-    // TODO: Ajouter la logique d'envoi
+    setStatus("loading");
+    setErrorMessage("");
+
+    try {
+      // Préparer les données pour l'API 
+      const dataToSend = {
+        name: `${formData.prenom} ${formData.nom}`, 
+        email: formData.email,
+        message: formData.message,
+      };
+
+      // Appel API vers le backend
+      const response = await fetch(`${api_base_path}/api/v1/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(dataToSend),
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        // Succès
+        setStatus("success");
+        // Réinitialiser le formulaire
+        setFormData({ nom: "", prenom: "", email: "", message: "" });
+        // Retour à l'état initial après 5 secondes
+        setTimeout(() => setStatus("idle"), 5000);
+      } else {
+        // Erreur du serveur
+        setStatus("error");
+        setErrorMessage(data.error || "Une erreur est survenue");
+      }
+    } catch (error) {
+      // Erreur réseau
+      setStatus("error");
+      setErrorMessage(
+        "Impossible de contacter le serveur. Vérifiez votre connexion."
+      );
+      console.error("Erreur:", error);
+    }
   };
 
   return (
@@ -54,6 +103,7 @@ const ContactForm = () => {
               placeholder="Ivankov"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
               required
+              disabled={status === "loading"}
             />
           </div>
 
@@ -73,6 +123,7 @@ const ContactForm = () => {
               placeholder="Boris"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
               required
+              disabled={status === "loading"}
             />
           </div>
         </div>
@@ -94,6 +145,7 @@ const ContactForm = () => {
             placeholder="boris.ivankov@example.com"
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
             required
+            disabled={status === "loading"}
           />
         </div>
 
@@ -114,8 +166,61 @@ const ContactForm = () => {
             rows={5}
             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all resize-none"
             required
+            disabled={status === "loading"}
           />
         </div>
+
+        {/* Message succès */}
+        {status === "success" && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg"
+          >
+            <div className="flex items-center">
+              <svg
+                className="w-5 h-5 mr-2"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <span className="font-medium">Message envoyé avec succès !</span>
+            </div>
+            <p className="mt-1 text-sm">
+              Nous vous répondrons dans les plus brefs délais.
+            </p>
+          </motion.div>
+        )}
+
+        {/* Message d'erreur */}
+        {status === "error" && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg"
+          >
+            <div className="flex items-center">
+              <svg
+                className="w-5 h-5 mr-2"
+                fill="currentColor"
+                viewBox="0 0 20 20"
+              >
+                <path
+                  fillRule="evenodd"
+                  d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z"
+                  clipRule="evenodd"
+                />
+              </svg>
+              <span className="font-medium">Erreur</span>
+            </div>
+            <p className="mt-1 text-sm">{errorMessage}</p>
+          </motion.div>
+        )}
 
         {/* Bouton Submit */}
         <motion.button

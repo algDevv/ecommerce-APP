@@ -18,14 +18,14 @@ const ContactInfo = () => {
         <ContactCard
           icon={<FiMail className="w-6 h-6 text-green-700" />}
           title="Email"
-          content="contact@greenroots.com"
+          content="connect.greenroots@gmail.com"
           subtitle="Nous répondons sous 24h"
         />
 
         <ContactCard
           icon={<FiPhone className="w-6 h-6 text-green-700" />}
           title="Téléphone"
-          content="+33 1 23 45 67 89"
+          content="+33 1 02 03 04 05"
           subtitle="Lun-Ven, 9h-18h"
         />
 
