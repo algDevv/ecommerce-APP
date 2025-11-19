@@ -104,7 +104,7 @@ export default function CartContextProvider({ children }: CartContextProviderPro
         <CartContext.Provider value={contextValues}>
             {children}
         </CartContext.Provider>
-    );
+    )
 }
 
 
