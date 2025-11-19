@@ -5,10 +5,7 @@ import { useAuth } from "../../Context/AuthContext";
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
-const ProfilInfo = () => {
-  const { user, token, setUser } = useAuth();
-
-  const getUserId = () => {
+ const getUserId = (user: any) => {
     try {
       if (!user) throw new Error('User does\'t exist');
       return user.id;
@@ -18,6 +15,8 @@ const ProfilInfo = () => {
     }
   };
 
+const ProfilInfo = () => {
+  const { user, token, setUser } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
 
@@ -42,7 +41,7 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      const id = getUserId();
+      const id = getUserId(user);
 
       if (!id) {
         alert("Erreur : ID utilisateur manquant");
