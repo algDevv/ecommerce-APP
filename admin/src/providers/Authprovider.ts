@@ -5,7 +5,7 @@ type LoginPayload = {
   password: string;
 };
 
-const apiUrl = "http://localhost:3000/api/v1";
+const apiUrl = `${import.meta.env.VITE_API_BASE_URL}/api/v1`;
 
 export const authProvider: AuthProvider = {
   // Connexion avec email + mot de passe
