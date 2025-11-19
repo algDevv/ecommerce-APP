@@ -16,7 +16,7 @@ build:
 ## Build production containers
 build-prod:
 	@echo "🔨 Down containers"
-	$(DOCKER_COMPOSE) down
+	$(DOCKER_COMPOSE) down --env-file .env.docker.prod
 	@echo "🔨 Building production containers..."
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod build --no-cache
 	@echo "🔨 Up production containers..."
