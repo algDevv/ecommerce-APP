@@ -9,7 +9,7 @@ import { LuPackageOpen } from 'react-icons/lu';
 import { Link } from 'react-router';
 
 const CartItemsList = () => {
-    const { cart, setCart } = useCart();
+    const { cart } = useCart(); // Le panier vient du Context
     const [isLoading, setIsLoading] = useState(true)
 
     const fetchCart = async () => {
@@ -29,7 +29,6 @@ const CartItemsList = () => {
     }
 
     useEffect(() => {
-        fetchCart();
         setTimeout(() => {
             setIsLoading(false);
         }, 1500);
