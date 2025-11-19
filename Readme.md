@@ -21,6 +21,11 @@ Lorsque l'installation est terminé votre serveur api sera visible sur `localhos
 -  pour voir votre admin lancer la commande `make admin-watch` ce qui permettra de lancer le live serveur front sur l'url `localhost:5175`
 
 
+# Déploiement du projet
+
+[Procédure de déploiement](Deploy_process.md)
+
+
 # Liste des commandes make disponible
 
 ### Pour démarrer le projet la première fois :
