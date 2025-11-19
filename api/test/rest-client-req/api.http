@@ -1,9 +1,9 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzM4ODI1NiwiZXhwIjoxNzYzMzkxODU2fQ.r0GfxeNZBpmLw0Km_rtOzGCEpMwwA_kVJY5IBNVYgxs
-@product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
-@product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzU2ODU4NywiZXhwIjoxNzYzNTcyMTg3fQ.6nbjDRzNi9M9TxXvRwl5onrKIKYQwr53Vvet6a8XXJc
+@product1 = 06829002-0ef5-46f3-829a-57ca258e7cfb
+@product2 = 101c07b2-6e7e-4ba2-89ce-295612325159
 
 ### Register a new user with valid password
 
@@ -49,7 +49,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
+POST {{baseUrl}}/cart/06829002-0ef5-46f3-829a-57ca258e7cfb
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -57,7 +57,7 @@ Content-Type: application/json
 
 ### Add item to cart
 
-POST {{baseUrl}}/cart/081fe18e-47ff-4f7b-97d1-1df5314421f4
+POST {{baseUrl}}/cart/101c07b2-6e7e-4ba2-89ce-295612325159
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
@@ -65,7 +65,7 @@ Content-Type: application/json
 
 ### Update incremente item to cart
 
-PATCH {{baseUrl}}/cart/10503d6f-5f5d-41a5-ac90-8d5dc08988c6
+PATCH {{baseUrl}}/cart/101c07b2-6e7e-4ba2-89ce-295612325159
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
