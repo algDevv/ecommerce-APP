@@ -54,7 +54,9 @@ export default function CartContextProvider({ children }: CartContextProviderPro
         const userConnected = localStorage.getItem("isUserConnected")
 
         try {
-            const res = await fetch("http://localhost:3000/api/v1/carts", {
+            const url = import.meta.env.VITE_API_BASE_URL
+
+            const res = await fetch(`${url}/api/v1/carts`, {
                 method: "GET",
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -88,7 +90,7 @@ export default function CartContextProvider({ children }: CartContextProviderPro
         if (!token) return;
         if (userConnected === "false") return;
         fetchCart();
-    });
+    }, []);
 
 
 

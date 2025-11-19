@@ -24,7 +24,8 @@ const RegisterPage = ({ setisAccCreated }: RegisterProps) => {
 
     try {
 
-      const URL = "http://localhost:3000/api/v1/auth/register";
+      const url = import.meta.env.VITE_API_BASE_URL;
+      const URL = `${url}/api/v1/auth/register`;
 
       const res = await fetch(URL, {
         method: "POST",

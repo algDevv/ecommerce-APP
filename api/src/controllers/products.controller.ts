@@ -56,8 +56,6 @@ export const productsController = {
         `products 0-${products.length - 1}/${products.length}`
       );
       res.set("Access-Control-Expose-Headers", "Content-Range");
-
-
       res.status(200).json({
         page: parseInt(page),
         limit: take,

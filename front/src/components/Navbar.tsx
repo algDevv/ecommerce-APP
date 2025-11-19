@@ -10,7 +10,7 @@ const Navbar = () => {
   const navigate = useNavigate();
   const location = useLocation();
   const { isUserConnected, setUser, setIsUserConnected, setToken } = useAuth();
-  const { totalItemToCart } = useCart();
+  const { totalItemToCart, setCart} = useCart();
   const totalItemfromLocalStorage: string | null = localStorage.getItem("totalItems");
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -47,8 +47,10 @@ const Navbar = () => {
 
   const handleLogout = () => {
     setIsUserConnected(false);
+    setCart([]);
     setUser(null);
     setToken("");
+    localStorage.removeItem("totalItems");
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     localStorage.removeItem("isUserConnected");
