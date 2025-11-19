@@ -6,7 +6,7 @@ import type { Order } from "../@types";
 import OrderItems from "../components/OrderItems";
 import { getDate } from "../utils/DateFormat";
 
-const Order = () => {
+const OrderPage = () => {
 
   const naviguate = useNavigate();
   const { orderId } = useParams();
@@ -171,4 +171,4 @@ const Order = () => {
   )
 };
 
-export default Order;
+export default OrderPage;

@@ -2,7 +2,7 @@ import { Routes, Route } from "react-router";
 import "./index.css";
 import Home from "./pages/Home/Home";
 import Profil from "./pages/Profil/Profil";
-import Order from "./pages/Order";
+import OrderPage from "./pages/Order";
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
 import Checkout from "./pages/Checkout";
@@ -16,7 +16,7 @@ import Story from "./pages/Story";
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
-import ScrollToTop from "./components/ScrollToTop"; 
+import ScrollToTop from "./components/ScrollToTop";
 
 const App = () => {
   const [isValideMessage, setIsValideMessage] = useState(false);
@@ -29,7 +29,7 @@ const App = () => {
           <Route path="/" element={<MainHomeLayout />}>
             <Route index element={<Home />} />
             <Route path="profil" element={<Profil />} />
-            <Route path="profil/order/:orderId" element={<Order />} />
+            <Route path="profil/order/:orderId" element={<OrderPage />} />
             <Route path="products" element={<Products />} />
             <Route path="products/:slug" element={<Product />} />
             <Route path="cart" element={<Cart />} />
