@@ -16,7 +16,9 @@ import Story from "./pages/Story";
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
-import ScrollToTop from "./components/ScrollToTop";
+import ScrollToTop from "./components/ScrollToTop"; 
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCancel from "./pages/PaymentCancel";
 
 const App = () => {
   const [isValideMessage, setIsValideMessage] = useState(false);
@@ -48,6 +50,8 @@ const App = () => {
             />
           </Route>
           <Route path="/checkout" element={<Checkout />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/payment-cancel" element={<PaymentCancel />} />
 
           <Route path="/404" element={<ErrorPage />} />
         </Routes>

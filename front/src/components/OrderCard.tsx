@@ -8,6 +8,7 @@ import SkeletonCart from "./SkeletonCart";
 import { motion } from "framer-motion";
 import { useCart } from "../Context/CartContext";
 import OrderItems from "./OrderItems";
+import { Link } from "react-router";
 
 const OrderCard = () => {
 
@@ -73,13 +74,13 @@ const OrderCard = () => {
               <input className="py-2 px-4 md:text-xs lg:text-sm w-full" type="text" placeholder="Entre ton code de promotion" />
               <button className="bg-black text-white py-2 font-medium cursor-pointer hover:bg-white/90 hover:-outline-offset-1 outline-1 hover:text-black transition-colors px-4 text-md tracking-tighter">Appliquer</button>
             </div>
-            <button
-              type="submit"
+            <Link
+              to="/checkout"
               className="w-full flex justify-center items-center gap-1 text-md tracking-tighter bg-black text-white py-2 font-medium cursor-pointer hover:bg-white/90 hover:ring-1 hover:text-black transition-colors"
             >
               COMMANDER
               <HiArrowRight />
-            </button>
+            </Link>
           </div>
         </motion.div>
       }
