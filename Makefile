@@ -16,11 +16,11 @@ build:
 ## Build production containers
 build-prod:
 	@echo "🔨 Down containers"
-	$(DOCKER_COMPOSE) down
+	$(DOCKER_COMPOSE) down --env-file .env.docker.prod
 	@echo "🔨 Building production containers..."
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod build --no-cache
 	@echo "🔨 Up production containers..."
-	 -f docker-compose.prod.yml --env-file .env.docker.prod up -d
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod up -d
 	@echo "🔨 Apply migrations"
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod exec api npm run db:migrate:deploy
 	@echo "🔨 Apply seed"
