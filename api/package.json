@@ -14,12 +14,15 @@
     "db:generate": "prisma generate",
     "db:studio": "prisma studio",
     "db:seed": "node --env-file=.env ./src/models/seeding.ts",
-    "db:reset": "npm run db:migrate:reset && npm run db:migrate:deploy && npm run db:seed"
+    "db:reset": "npm run db:migrate:reset && npm run db:migrate:deploy && npm run db:seed",
+    "test": "vitest --run",
+    "test:watch": "vitest"
   },
   "author": "",
   "license": "ISC",
   "dependencies": {
     "@prisma/client": "^6.18.0",
+    "@testcontainers/PostgreSQL": "^11.8.1",
     "argon2": "^0.44.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
@@ -33,6 +36,7 @@
     "swagger-ui-express": "^5.0.1",
     "tsx": "^4.20.6",
     "uuid": "^13.0.0",
+    "vitest": "^4.0.10",
     "winston": "^3.18.3",
     "winston-transport": "^4.9.0",
     "zod": "^4.1.12"
@@ -49,6 +53,8 @@
     "@types/swagger-ui-express": "^4.1.8",
     "eslint": "^9.38.0",
     "prisma": "^6.18.0",
+    "supertest": "^7.1.4",
+    "testcontainers": "^11.8.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.2"
