@@ -53,7 +53,7 @@ describe("refreshToken", () => {
     });
 
     const res = await request(app)
-      .post("/refresh-token")
+      .post("/api/v1/auth/refresh-token")
       .send({ token: refreshToken });
 
     expect(res.status).toBe(401);
@@ -61,7 +61,7 @@ describe("refreshToken", () => {
 
   it("should fail with invalid token", async () => {
     const res = await request(app)
-      .post("/refresh-token")
+      .post("/api/v1/auth/refresh-token")
       .send({ token: "wrongtoken" });
 
     expect(res.status).toBe(401);

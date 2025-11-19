@@ -3,6 +3,7 @@ import { beforeAll, afterAll } from "vitest";
 import { GenericContainer } from "testcontainers";
 import { PrismaClient } from "../prisma/generated";
 import { execSync } from "node:child_process";
+import * as prismaSingleton from "../src/models/index.ts";
 
 export let prisma: PrismaClient;
 let container: any;
@@ -12,7 +13,6 @@ beforeAll(async () => {
 
   console.log("[SETUP] Starting Postgres container...");
 
-  // Lancer PostgreSQL via Testcontainers
   container = await new GenericContainer("postgres:15")
     .withEnvironment({
       POSTGRES_USER: "test",
@@ -25,20 +25,40 @@ beforeAll(async () => {
   const host = container.getHost();
   const port = container.getMappedPort(5432);
 
-  // ⚡ Définir DATABASE_URL AVANT d’importer Prisma
   process.env.DATABASE_URL = `postgres://test:test@${host}:${port}/testdb`;
   console.log("[SETUP] DATABASE_URL set:", process.env.DATABASE_URL);
 
-  
-  // Générer le client Prisma
-  execSync("npx prisma db push --accept-data-loss", { stdio: "inherit" });
+  // Générer Prisma
+  execSync("npx prisma generate", { stdio: "inherit" });
 
-  // Initialiser Prisma
+  // Appliquer les migrations / push schema
+  execSync("npx prisma db push", { stdio: "inherit" });
+
+  // Retry connexion Prisma
   prisma = new PrismaClient();
-  await prisma.$connect();
+  let connected = false;
+  let attempts = 0;
 
-  console.log("[SETUP] Prisma connected");
-});
+  while (!connected && attempts < 5) {
+    try {
+      await prisma.$connect();
+      connected = true;
+    } catch (err) {
+      attempts++;
+      console.log(`[SETUP] Waiting for DB, attempt ${attempts}`);
+      await new Promise(res => setTimeout(res, 1000));
+    }
+  }
+
+  if (!connected) throw new Error("❌ Cannot connect to the database");
+
+  console.log("[SETUP] ✓ Prisma connected");
+
+  // MONKEY-PATCH du prisma utilisé par l'API
+  // Ceci remplace le Prisma client du projet (prisma.ts) par le Prisma lié au conteneur Testcontainers
+  prismaSingleton.setPrismaClient(prisma);
+  console.log("[SETUP] ✓ Prisma singleton patched");
+}, 60000);
 
 afterAll(async () => {
   if (prisma) await prisma.$disconnect();
