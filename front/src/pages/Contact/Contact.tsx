@@ -4,7 +4,7 @@ import ContactForm from "./ContactForm";
 
 const Contact = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-green-50 py-20 px-6">
+    <div className="min-h-screen bg-gradient-to-b from-white my-20 py-20 px-6">
       <div className="max-w-7xl mx-auto">
         {/* En-tête */}
         <motion.div

@@ -117,7 +117,7 @@ const CartItem = ({ item }: CartItemProps) => {
 
                     <button
                         className="px-4 py-2 bg-black text-white font-bold rounded cursor-pointer"
-                        onClick={() => { fetchRemoveItemFromCart(item) }}
+                        onClick={() => { fetchRemoveItemFromCart(item)}}
                     >
                         -
                     </button>

@@ -13,7 +13,8 @@ const CartItemsList = () => {
     const [isLoading, setIsLoading] = useState(true)
 
     const fetchCart = async () => {
-        const URL = "http://localhost:3000/api/v1/carts";
+        const url = import.meta.env.VITE_API_BASE_URL;
+        const URL = `${url}/api/v1/carts`;
         const token = localStorage.getItem("token");
 
         const res = await fetch(URL, {

@@ -112,7 +112,11 @@ export async function getOneOrder(req: Request, res: Response) {
             id: orderId
         },
         include: {
-            order_items: true,
+            order_items: {
+                include: {
+                    product: true
+                },
+            },
             user: {
                 select: {
                     id: true,
