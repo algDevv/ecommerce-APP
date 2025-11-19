@@ -1,0 +1,23 @@
+name: CI - Build prod images
+
+on:
+  pull_request:
+    branches:
+      - develop
+      - main
+
+jobs:
+  build-prod-ci:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Docker and Compose versions (debug)
+        run: |
+          docker version
+          docker compose version
+
+      - name: Build production Docker images (CI only)
+        run: make build-prod-ci
