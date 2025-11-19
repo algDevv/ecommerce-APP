@@ -26,6 +26,10 @@ build-prod:
 	@echo "🔨 Apply seed"
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod exec api npm run db:seed
 
+build-prod-ci:
+	@echo "🔨 Building production containers (CI only)..."
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.ci build
+
 ## Start all containers in background
 up:
 	@echo "🚀 Starting containers..."
