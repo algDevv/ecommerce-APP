@@ -83,13 +83,13 @@ const ProfilInfo = () => {
       // Créer l'objet user mis à jour avec les nouveaux champs
       const userWithUpdatedFields = {
         ...user,
-        prenom: updatedUser.firstname,
-        nom: updatedUser.lastname,
+        firstname: updatedUser.firstname,
+        lastname: updatedUser.lastname,
         email: updatedUser.email,
-        telephone: updatedUser.phone,
-        adresse: updatedUser.address,
-        ville: updatedUser.city,
-        codePostal: updatedUser.postcode,
+        phone: updatedUser.phone,
+        address: updatedUser.address,
+        city: updatedUser.city,
+        postcode: updatedUser.postcode,
       };
 
       // Mettre à jour le contexte
@@ -99,6 +99,7 @@ const ProfilInfo = () => {
       localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
       setIsEditing(false);
+      alert("Profil mis à jour avec succès !");
     } catch (error) {
       console.error("Erreur lors de la mise à jour:", error);
       alert("Erreur lors de la mise à jour du profil. Veuillez réessayer.");
