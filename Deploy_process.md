@@ -2,7 +2,7 @@
 
 Démarrer la VM Kourou depuis cette url : https://kourou.oclock.io/ressources/vm-cloud/
 
-Une fois cette dernière démarré, dans une terminal se connecter en ssh à la VM (par ex: ssh student@kevinbouris-server.eddi.cloud)
+Une fois cette dernière démarré, dans une terminal se connecter en ssh à la VM (par ex: `ssh student@kevinbouris-server.eddi.cloud`)
 
 Lorsque vous êtes dans la VM vérifier que vous disposer bien de clé ssh pour communiquer avec github :
 Pour cela vous pouvez vérifier que vous avez bien un fichier id_ed dans le dossier .ssh => effectuer cette commande `ls -l ~/.ssh/` vous devrier voir quelque chose qui ressemble a ceci :
