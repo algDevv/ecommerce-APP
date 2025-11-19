@@ -51,7 +51,6 @@ export default function CartContextProvider({ children }: CartContextProviderPro
 
     const fetchCart = async () => {
         const token = localStorage.getItem("token");
-        const userConnected = localStorage.getItem("isUserConnected")
 
         try {
             const url = import.meta.env.VITE_API_BASE_URL
