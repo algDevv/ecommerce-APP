@@ -35,6 +35,7 @@ model User {
   // Relations
   orders     Order[]
   cart_items CartItem[]
+  refreshTokens RefreshToken[] @relation(name: "UserRefreshTokens")
 }
 
 model Product {
@@ -105,4 +106,12 @@ model CartItem {
   product_id String
   user       User    @relation(fields: [user_id], references: [id])
   product    Product @relation(fields: [product_id], references: [id])
+}
+
+model RefreshToken {
+  id    Int     @id @default(autoincrement())
+  token String  @unique
+  expiresAt DateTime
+  user_id String
+  user User @relation(name: "UserRefreshTokens", fields: [user_id], references: [id], onDelete: Cascade)
 }
