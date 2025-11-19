@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzM3MTg1MywiZXhwIjoxNzYzMzc1NDUzfQ.QsEe3MMaoLAjPCpmalK-p8Q1OUQ0_uGYLpNZlbQ0h-A
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzM4ODI1NiwiZXhwIjoxNzYzMzkxODU2fQ.r0GfxeNZBpmLw0Km_rtOzGCEpMwwA_kVJY5IBNVYgxs
 @product1 = 10503d6f-5f5d-41a5-ac90-8d5dc08988c6
 @product2 = 3978a7ca-000b-40f4-86c0-ce8c2c24bcda
 

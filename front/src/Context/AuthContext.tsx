@@ -49,7 +49,6 @@ export default function AuthContextProvider({
     setToken
   };
 
-
   return (
     <AuthContext.Provider value={contextValues}>
       {children}

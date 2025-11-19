@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import ProfileInfo from "./ProfilInfo";
+import Orders from "./Orders";
 
 const Profil = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-green-50 py-20 px-6">
+    <div className="min-h-screen bg-gradient-to-b from-white py-20 my-20 px-6">
       <div className="max-w-4xl mx-auto">
 
         <motion.div
@@ -20,6 +21,7 @@ const Profil = () => {
 
         {/* Section Profil */}
         <ProfileInfo />
+        <Orders/>
       </div>
     </div>
   );

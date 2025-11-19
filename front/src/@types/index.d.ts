@@ -42,3 +42,36 @@ export type CartItemType = {
     };
 };
 
+export type OrderItem = {
+  product: Product;
+  id: string;
+  order_id: string;
+  product_id: string;
+  qty: number;
+  price: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type Order = {
+  id?: string;
+  user_id?: string;
+  firstname?: string;
+  lastname?: string;
+  address?: string;
+  city?: string;
+  country?: string;
+  phone?: string;
+  postcode?: string;
+  order_number?: string;
+  order_date: string;
+  payment_method?: string;
+  status?: string;
+  total?: string;
+  total_vat?: string;
+  vat?: string;
+  created_at?: string;
+  updated_at?: string;
+  order_items?: OrderItem[];
+};
+
