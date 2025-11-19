@@ -90,9 +90,14 @@ server {
         proxy_set_header X-Forwarded-Proto $scheme;
     }
 
+    location = /admin {
+        return 301 /admin/;
+    }
+
+
     # Admin
-    location /admin {
-        proxy_pass http://admin;
+    location /admin/ {
+        proxy_pass http://admin/;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection 'upgrade';
