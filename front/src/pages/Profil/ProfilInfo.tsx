@@ -3,12 +3,20 @@ import { useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
 
-  const api_base_path = import.meta.env.VITE_API_BASE_URL;
-
+  const getUserId = () => {
+    try {
+      if (!user) throw new Error('User does\'t exist');
+      return user.id;
+    } catch (error) {
+      console.error("Erreur décodage JWT:", error);
+      return null;
+    }
+  };
 
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -45,17 +53,19 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
-      // Le backend identifie l'utilisateur via le JWT
-      const url = `${api_base_path}/api/v1/users/me`;
+      const url = `${apiUrl}/api/v1/users/${id}`;
 
-      const response = await fetch(url, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify(dataToSend),
-      });
+      const response = await fetch(
+        url,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify(dataToSend),
+        }
+      );
 
       if (!response.ok) {
         const errorData = await response.json();

@@ -6,6 +6,7 @@
   "type": "module",
   "scripts": {
     "dev": "tsx watch index.ts",
+    "start": "node --import tsx index.ts",
     "build": "tsc",
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:reset": "prisma migrate reset --force",
@@ -29,6 +30,7 @@
     "slugify": "^1.6.6",
     "swagger-jsdoc": "^6.2.8",
     "swagger-ui-express": "^5.0.1",
+    "tsx": "^4.20.6",
     "uuid": "^13.0.0",
     "winston": "^3.18.3",
     "winston-transport": "^4.9.0",
@@ -47,7 +49,6 @@
     "eslint": "^9.38.0",
     "prisma": "^6.18.0",
     "ts-node": "^10.9.2",
-    "tsx": "^4.20.6",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.46.2"
   }

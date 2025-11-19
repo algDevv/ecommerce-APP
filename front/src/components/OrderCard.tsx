@@ -12,8 +12,8 @@ import OrderItems from "./OrderItems";
 const OrderCard = () => {
 
   const { cart, totalOrder } = useCart();
-  const [delivery, setDelivery] = useState<number>(6.99);
-  const [reduction, setReduction] = useState<number>(0);
+  const delivery = 6.99;
+  const reduction = 0;
   const [isLoading, setIsLoading] = useState(true);
 
 

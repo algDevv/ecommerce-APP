@@ -3,7 +3,7 @@ DOCKER_COMPOSE = docker compose
 PROJECT_NAME = greenroots
 ENV_FILE = .env.docker
 
-.PHONY: build up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate logs-shell logs-watch
+.PHONY: build build-prod up down restart logs ps sh api-shell db-shell clean help db-migrate-dev db-migrate-reset db-migrate-deploy db-seed db-reset db-studio db-studio-host db-generate logs-shell logs-watch
 
 ## Build all containers
 build:
@@ -12,6 +12,19 @@ build:
 # 	sudo chown -R $USER:$USER /var/www/html/greenroots-cda/*/
 	cd front/ && npm i && cd .. && cd api/ && npm i
 	$(DOCKER_COMPOSE) --env-file $(ENV_FILE) up -d
+
+## Build production containers
+build-prod:
+	@echo "🔨 Down containers"
+	$(DOCKER_COMPOSE) --env-file .env.docker.prod down
+	@echo "🔨 Building production containers..."
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod build --no-cache
+	@echo "🔨 Up production containers..."
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod up -d
+	@echo "🔨 Apply migrations"
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod exec api npm run db:migrate:deploy
+	@echo "🔨 Apply seed"
+	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.prod exec api npm run db:seed
 
 ## Start all containers in background
 up:

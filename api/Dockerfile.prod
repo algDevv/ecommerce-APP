@@ -1,0 +1,36 @@
+FROM node:22 AS builder
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci
+
+COPY prisma ./prisma
+
+COPY prisma.config.ts ./
+
+ENV PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1
+# Valeur factice, non sensible :
+ENV DATABASE_URL="postgres://user:password@localhost:5432/dbname"
+
+RUN npm run db:generate
+
+# Final stage
+FROM node:22
+
+ENV PRISMA_ENGINES_CHECKSUM_IGNORE_MISSING=1
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci --omit=dev
+
+COPY --from=builder /app/prisma ./prisma
+
+COPY ./ ./
+
+EXPOSE 3000
+
+CMD ["node", "--import", "tsx", "index.ts"]
