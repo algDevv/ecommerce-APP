@@ -1,11 +1,11 @@
 # Procédure de déploiement
 
-Démarrer la VM Kourou depuis cette url : https://kourou.oclock.io/ressources/vm-cloud/
+Démarrez la VM Kourou depuis cette url : https://kourou.oclock.io/ressources/vm-cloud/
 
-Une fois cette dernière démarré, dans une terminal se connecter en ssh à la VM (par ex: `ssh student@kevinbouris-server.eddi.cloud`)
+Une fois cette dernière démarrée, dans un terminal, connectez-vous en SSH à la VM (par exemple : `ssh student@kevinbouris-server.eddi.cloud`).
 
-Lorsque vous êtes dans la VM vérifier que vous disposer bien de clé ssh pour communiquer avec github :
-Pour cela vous pouvez vérifier que vous avez bien un fichier id_ed dans le dossier .ssh => effectuer cette commande `ls -l ~/.ssh/` vous devrier voir quelque chose qui ressemble a ceci :
+Lorsque vous êtes dans la VM vérifiez que vous disposez bien d'une clé ssh pour communiquer avec Github :
+Pour cela, vérifiez que vous avez un fichier `id_ed***` dans le dossier `.ssh` => exécutez cette commande `ls -l ~/.ssh/` vous devriez voir quelque chose qui ressemble à ceci :
 
 ```bash
 -rwx------ 1 student student 62616 Nov 19 09:32 authorized_keys
@@ -17,29 +17,28 @@ Pour cela vous pouvez vérifier que vous avez bien un fichier id_ed dans le doss
 -rwx------ 1 student student   142 Sep 16 13:28 known_hosts.old
  ```
 
- ici j'ai recrée des clés pour le projet, si cela s'avère nécessaire pour vous suivi la procédure ici: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
+ J'ai recrée des clés pour le projet. Si cela s'avère nécessaire pour vous, suivez la procédure ici: https://docs.github.com/en/authentication/connecting-to-github-with-ssh/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent
 
- Une fois vos clé créer effectuer ces commandes :
+ Une fois vos clés créées, exécutez ces commandes :
 ```bash
 eval "$(ssh-agent -s)"
 ssh-add ~/.ssh/id_ed25519_greenroots
 ```
 
-⚠️ **ces deux dernières commandes seront à refaire systématiquement après votre connexion**
+⚠️ **ces deux dernières commandes devront être refaites systématiquement après chaque connexion**
 
 Ensuite il existe deux cas de figure :
 - Premier déploiement :
-  - effectué un git clone : `git@github.com:O-clock-Barcelone/greenroots-cda.git`
-  - une fois cloné effectué: `cd greenroots-cda'
-  - effectué une copie du .env.docker comme ceci : `cp ./.env.docker.example ./.env.docker.prod`
-  - une fois le fichier d'environnement copié faite ceci : `sudo nano .env.docker.prod` puis remplacer la variable d'environnement `VITE_API_BASE_URL` par l'url de votre prod(par ex: `VITE_API_BASE_URL='http://kevinbouris-server.eddi.cloud'`), penser aussi a la variable `DATABASE_URL` a remplacer le localhost par le nom du service docker, ici `db`
-  - puis `make build-prod`
-  - Il faudra aussi installer nginx avec son fichier de configuration voici les étapes:
+  - Effectuez un git clone : `git@github.com:O-clock-Barcelone/greenroots-cda.git`
+  - Une fois cloné faites : `cd greenroots-cda`
+  - Copiez le fichier `.env.docker` : `cp ./.env.docker.example ./.env.docker.prod`
+  - Éditez le fichier `.env.docker.prod` : `sudo nano .env.docker.prod` puis remplacez la variable d'environnement `VITE_API_BASE_URL` par l'url de votre prod (par ex: `VITE_API_BASE_URL='http://kevinbouris-server.eddi.cloud'`), pensez aussi à la variable `DATABASE_URL` à remplacer le localhost par le nom du service docker, ici `db`
+  - Il faudra aussi installer nginx avec son fichier de configuration. Voici les étapes:
     - `sudo apt update`
-    - installer nginx: `sudo apt install nginx -y`
-    - Vérifier que nginx est en route: `sudo systemctl status nginx`
+    - installer nginx : `sudo apt install nginx -y`
+    - Vérifiez que nginx fonctionne : `sudo systemctl status nginx`
     - Si ce n'est pas le cas: `sudo systemctl start nginx`
-    - Créer le fichier de configuration pour greenroots: `sudo nano /etc/nginx/sites-available/greenroots`
+    - Créez le fichier de configuration pour greenroots: `sudo nano /etc/nginx/sites-available/greenroots`
     - et mettre cette configuration à l'intérieur :
 ```bash
 upstream api {
@@ -105,18 +104,18 @@ server {
     }
 }
 ```
-⚠️ **Pensez à modifier dans le fichier de config ci-dessus le server name par le votre**
+⚠️ **Pensez à modifier dans le fichier de config ci-dessus le `server_name` par le votre**
 
-- Puis faire cette commande pour recharger nginx : `sudo systemctl reload nginx`
-- Pour terminer depuis le dossier du projet lancer : `make build-prod`
-    cette commande va s'occuper d'effectuer un docker compose down puis le build, effectuer les migrations de la BDD et effectuer le seedings.
+- Rechargez Nginx : `sudo systemctl reload nginx`
+- Pour terminer depuis le dossier du projet, lancez : `make build-prod`
+    cette commande s'occupe de faire un `docker compose down` puis le build, effectuer les migrations de la BDD et le seedings.
 
-A ce stade si vous n'avez rencontrer aucun problème votre site devrait etre visible sur l'url de votre VM 🎉
+A ce stade si vous n'avez rencontré aucun problème, votre site devrait etre visible sur l'url de votre VM 🎉
 
 - Deuxième cas de figure, vous avez déjà déployer votre projet :
-  - effectuer un `git pull` pour mettre à jour votre projet avec la branche main distante
-  - effectuer un `make build-prod`
-  - Vérifier que tout fonctionne correctement sur l'url de votre VM
+  - Effectuer un `git pull` pour mettre à jour votre projet avec la branche main distante
+  - Exécutez : `make build-prod`
+  - Vérifiez que tout fonctionne correctement sur l'url de votre VM
 
 🎉🎉🎉🎉 Bravo à vous si vous avez réussi tout cela sans emcombre 🎉🎉🎉🎉
 
