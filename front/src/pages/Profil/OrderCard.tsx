@@ -1,8 +1,7 @@
 import type { Order } from "../../@types"
-import { FaRegTrashCan } from "react-icons/fa6";
-import { FaRegEdit } from "react-icons/fa";
 import { getDate } from "../../utils/DateFormat";
 import { useNavigate } from "react-router";
+import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 interface OrderCardProps {
   order: Order
@@ -14,7 +13,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
   const date = getDate(order.order_date);
 
   const naviguate = useNavigate();
-  
+
 
   return (
     <tr className="cursor-pointer hover:bg-slate-400/13">
@@ -34,8 +33,7 @@ const OrderCard = ({ order }: OrderCardProps) => {
         <span className="font-extrabold">Livrée</span>
       </div>)}</th>
       <th className="flex items-center gap-2">
-        <FaRegEdit className="cursor-pointer" size={20} color="blue" />
-        <FaRegTrashCan className="cursor-pointer" size={20} color="red" />
+        <FaArrowUpRightFromSquare onClick={() => naviguate(`/profil/order/${order.id}`)} className="cursor-pointer" size={20} color='green' />
       </th>
     </tr>
   )

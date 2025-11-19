@@ -1,6 +1,4 @@
 import type { Order } from '../../@types'
-import { FaRegEdit } from 'react-icons/fa'
-import { FaRegTrashCan } from 'react-icons/fa6'
 import { getDate } from '../../utils/DateFormat'
 import { useNavigate } from 'react-router'
 import { FaArrowUpRightFromSquare } from "react-icons/fa6";
@@ -23,8 +21,6 @@ const OrderMobile = ({ order }: OrderMobileProps) => {
                     <span className='font-bold text-md text-black truncate max-w-[13ch] sm:max-w-full'>{order.order_number}</span>
                 </div>
                 <div className=" absolute top-0 right-0 flex items-center flex-col sm:flex-row gap-2">
-                    <FaRegEdit className="cursor-pointer" size={20} color="blue"/>
-                    <FaRegTrashCan className="relative cursor-pointer right-0.5" size={20} color="red"/>
                     <FaArrowUpRightFromSquare onClick={() => naviguate(`/profil/order/${order.id}`)} className="cursor-pointer" size={20} color='green'/>
                 </div>
             </div>

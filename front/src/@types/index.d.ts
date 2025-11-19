@@ -43,6 +43,7 @@ export type CartItemType = {
 };
 
 export type OrderItem = {
+  product: Product;
   id: string;
   order_id: string;
   product_id: string;
@@ -63,7 +64,7 @@ export type Order = {
   phone?: string;
   postcode?: string;
   order_number?: string;
-  order_date?: string;
+  order_date: string;
   payment_method?: string;
   status?: string;
   total?: string;

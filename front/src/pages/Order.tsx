@@ -1,16 +1,18 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
-import { FiEdit2, FiSave, FiX } from "react-icons/fi";
+import { IoArrowBack } from "react-icons/io5";
 import { useNavigate, useParams } from "react-router";
 import type { Order } from "../@types";
+import OrderItems from "../components/OrderItems";
+import { getDate } from "../utils/DateFormat";
 
 const Order = () => {
 
   const naviguate = useNavigate();
   const { orderId } = useParams();
-  const [isEditing, setIsEditing] = useState(false);
-  const [order, setOrder] = useState<Order>();
   const [currOrder, setCurrOrder] = useState<Order>();
+  const [date, setDate] = useState<string>();
+
   const fetchOrderById = async () => {
 
     const url = import.meta.env.VITE_API_BASE_URL
@@ -33,35 +35,18 @@ const Order = () => {
       naviguate("/")
     }
     const data = await res.json();
-    setOrder(data.order);
     setCurrOrder(data.order);
-    console.log(data.order);
   }
 
-
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
-  ) => {
-    const { name, value } = e.target;
-    setOrder((prev) => ({
-      ...prev!,
-      [name]: value,
-    }));
-  };
-
-  const handleCancel = () => {
-    setIsEditing(false);
-  };
 
   useEffect(() => {
     fetchOrderById();
   }, [])
 
-  const handleSave = () => {
-    // TODO: Appeler l'API pour sauvegarder
-    setIsEditing(false);
-  };
-
+  useEffect(() => {
+    if (currOrder)
+      setDate(getDate(currOrder.order_date))
+  }, [currOrder])
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -69,78 +54,35 @@ const Order = () => {
       transition={{ duration: 0.6 }}
       className="bg-white rounded-xl shadow-lg max-w-4xl py-20 p-6 mx-auto mt-20"
     >
-      <div className="flex flex-col items-start w-full justify-between md:flex-row gap-4 md:items-center mb-6">
+      <div className="flex flex-col items-start w-full justify-between sm:flex-row gap-4 md:items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-900">Votre Commande</h2>
-        {!isEditing ? (
-          <motion.button
-            onClick={() => setIsEditing(true)}
-            className="flex items-center space-x-2 px-4 py-2 ring-2 ring-(--green-dark) text-(--green-dark) rounded-lg cursor-pointer hover:bg-(--green-dark) hover:text-white transition-colors"
-          >
-            <FiEdit2 className="w-4 h-4" />
-            <span className="font-bold text-sm md:text-md">Modifier</span>
-          </motion.button>
-        ) : (
-          <div className="flex gap-2">
-            <motion.button
-              onClick={handleCancel}
-              className="flex items-center space-x-2 px-2 py-1 md:py-2 md:px-4 ring-2 ring-(--green-dark) text-(--green-dark) rounded-lg cursor-pointer hover:bg-(--green-dark) hover:text-white transition-colors"
-            >
-              <FiX className="w-4 h-4" />
-              <span className="font-bold text-sm md:text-md">Annuler</span>
-            </motion.button>
-            <motion.button
-              onClick={handleSave}
-              className="flex items-center space-x-2 px-4 py-2 ring-2 ring-(--green-dark) text-(--green-dark) rounded-lg cursor-pointer hover:bg-(--green-dark) hover:text-white transition-colors"
-            >
-              <FiSave className="w-4 h-4" />
-              <span className="font-bold text-sm md:text-md">Sauvegarder</span>
-            </motion.button>
-          </div>
-        )}
+        <motion.button
+          onClick={() => naviguate("/profil")}
+          className="flex items-center space-x-2 px-4 py-2 ring-2 ring-(--green-dark) text-(--green-dark) rounded-lg cursor-pointer hover:bg-(--green-dark) hover:text-white transition-colors"
+        >
+          <IoArrowBack />
+          <span className="font-bold text-sm md:text-md">Retour</span>
+        </motion.button>
       </div>
 
-      <div className="space-y-6 my-20">
-        <div className="grid md:grid-cols-2 gap-6">
+      <div className="space-y-6 my-20 mx-auto">
+        <div className="grid grid-cols-2 gap-6">
           <div>
             <label htmlFor="firstname" className="block text-sm font-medium text-gray-700 mb-2">
               Prénom
             </label>
-            {isEditing ? (
-              <input
-                type="text"
-                id="firstname"
-                name="firstname"
-                value={order?.firstname}
-                onChange={handleChange}
-                placeholder="Votre prénom"
-                className="w-full px-4 py-3 border-gray-300 rounded-lg border-2 focus:border-2 focus:border-(--green-dark) transition-all"
-              />
-            ) : (
-              <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {currOrder?.firstname || "Non renseigné"}
-              </p>
-            )}
+            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
+              {currOrder?.firstname || "Non renseigné"}
+            </p>
           </div>
-
           <div>
             <label htmlFor="lastname" className="block text-sm font-medium text-gray-700 mb-2">
               Nom
             </label>
-            {isEditing ? (
-              <input
-                type="text"
-                id="lastname"
-                name="lastname"
-                value={order?.lastname}
-                onChange={handleChange}
-                placeholder="Votre nom"
-                className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-              />
-            ) : (
-              <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {currOrder?.lastname || "Non renseigné"}
-              </p>
-            )}
+
+            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
+              {currOrder?.lastname || "Non renseigné"}
+            </p>
           </div>
         </div>
 
@@ -148,38 +90,14 @@ const Order = () => {
           <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-2">
             Téléphone
           </label>
-          {isEditing ? (
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              value={order?.phone}
-              onChange={handleChange}
-              placeholder="06 12 34 56 78"
-              className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-            />
-          ) : (
-            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.phone || "Non renseigné"}</p>
-          )}
+          <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.phone || "Non renseigné"}</p>
         </div>
 
         <div>
           <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
             Adresse
           </label>
-          {isEditing ? (
-            <input
-              type="text"
-              id="address"
-              name="address"
-              value={order?.address}
-              onChange={handleChange}
-              placeholder="123 Rue de la Paix"
-              className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-            />
-          ) : (
-            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.address || "Non renseigné"}</p>
-          )}
+          <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.address || "Non renseigné"}</p>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -187,38 +105,14 @@ const Order = () => {
             <label htmlFor="city" className="block text-sm font-medium text-gray-700 mb-2">
               Ville
             </label>
-            {isEditing ? (
-              <input
-                type="text"
-                id="city"
-                name="city"
-                value={order?.city}
-                onChange={handleChange}
-                placeholder="Paris"
-                className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-              />
-            ) : (
-              <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.city || "Non renseigné"}</p>
-            )}
+            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.city || "Non renseigné"}</p>
           </div>
 
           <div>
             <label htmlFor="postcode" className="block text-sm font-medium text-gray-700 mb-2">
               Code Postal
             </label>
-            {isEditing ? (
-              <input
-                type="text"
-                id="postcode"
-                name="postcode"
-                value={order?.postcode}
-                onChange={handleChange}
-                placeholder="75001"
-                className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-              />
-            ) : (
-              <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.postcode || "Non renseigné"}</p>
-            )}
+            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.postcode || "Non renseigné"}</p>
           </div>
         </div>
 
@@ -226,52 +120,53 @@ const Order = () => {
           <label htmlFor="country" className="block text-sm font-medium text-gray-700 mb-2">
             Pays
           </label>
-          {isEditing ? (
-            <input
-              type="text"
-              id="country"
-              name="country"
-              value={order?.country}
-              onChange={handleChange}
-              placeholder="France"
-              className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-            />
-          ) : (
-            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.country || "Non renseigné"}</p>
-          )}
+          <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.country || "Non renseigné"}</p>
         </div>
 
         <div>
           <label htmlFor="status" className="block text-sm font-medium text-gray-700 mb-2">
             Methode de paiement
           </label>
-          {isEditing ? (
-            <select
-              id="status"
-              name="status"
-              value={order?.status}
-              onChange={handleChange}
-              className="w-full px-4 py-3 focus:border-2 focus:border-(--green-dark) rounded-lg border-gray-300 border-2 transition-all"
-            >
-              <option value="pending">Paypal</option>
-              <option value="delivered">Carte Bancaire</option>
-              <option value="cancelled">Revolut</option>
-            </select>
-          ) : (
-            <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {currOrder?.payment_method || "Non renseigné"}
-            </p>
-          )}
+          <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
+            {currOrder?.payment_method || "Non renseigné"}
+          </p>
         </div>
-        {/* <div className="w-full lg:w-1/2">
-          {
-            order?.order_items.map((item) => (
-              <OrderItems key={item.id} item={item} />
-            ))
-          }
-        </div> */}
+        <div className="grid md:grid-cols-2 gap-6 w-full">
+          <div className="flex gap-3 flex-col w-full md:max-w-[80%]">
+            <h1 className="text-sm font-medium text-gray-700 mb-2">Produits</h1>
+            {
+              currOrder?.order_items?.map((order) => (
+                <OrderItems key={order.id} item={order} />
+              ))
+            }
+          </div>
+          <div>
+            <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
+              Total
+            </label>
+            <p className="py-3 bg-gray-50 rounded-lg text-gray-900">{currOrder?.total || "Non renseigné"}€</p>
+          </div>
+        </div>
+        <div>
+          <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
+            Date
+          </label>
+          <p className="py-3 bg-gray-50 rounded-lg text-gray-900">{date || "Non renseigné"}</p>
+        </div>
+        <div>
+          <label htmlFor="address" className="block text-sm font-medium text-gray-700 mb-2">
+            Statut
+          </label>
+          {currOrder?.status === "pending" ? <div className="badge badge-success">
+            <svg className="size-[1em]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor" strokeLinejoin="miter" strokeLinecap="butt"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeLinecap="square" strokeMiterlimit="10" strokeWidth="2"></circle><polyline points="7 13 10 16 17 8" fill="none" stroke="currentColor" strokeLinecap="square" strokeMiterlimit="10" strokeWidth="2"></polyline></g></svg>
+            <span className="font-extrabold">Expédiée</span>
+          </div> : (<div className="badge badge-success">
+            <svg className="size-[1em]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g fill="currentColor" strokeLinejoin="miter" strokeLinecap="butt"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeLinecap="square" strokeMiterlimit="10" strokeWidth="2"></circle><polyline points="7 13 10 16 17 8" fill="none" stroke="currentColor" strokeLinecap="square" strokeMiterlimit="10" strokeWidth="2"></polyline></g></svg>
+            <span className="font-extrabold">Livrée</span>
+          </div>)}
       </div>
-    </motion.div>
+    </div>
+    </motion.div >
 
   )
 };
