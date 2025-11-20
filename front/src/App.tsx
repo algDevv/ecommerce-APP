@@ -5,7 +5,6 @@ import Profil from "./pages/Profil/Profil";
 import OrderPage from "./pages/Order";
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
-import Checkout from "./pages/Checkout";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
@@ -16,7 +15,9 @@ import Story from "./pages/Story";
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
-import ScrollToTop from "./components/ScrollToTop";
+import ScrollToTop from "./components/ScrollToTop"; 
+import PaymentSuccess from "./pages/PaymentSuccess";
+import PaymentCancel from "./pages/PaymentCancel";
 
 const App = () => {
   const [isValideMessage, setIsValideMessage] = useState(false);
@@ -47,7 +48,8 @@ const App = () => {
               element={<Login isAccCreated={isValideMessage} />}
             />
           </Route>
-          <Route path="/checkout" element={<Checkout />} />
+          <Route path="/payment-success" element={<PaymentSuccess />} />
+          <Route path="/payment-cancel" element={<PaymentCancel />} />
 
           <Route path="/404" element={<ErrorPage />} />
         </Routes>

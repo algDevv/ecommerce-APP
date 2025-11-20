@@ -20,3 +20,4 @@ function getSafe(variable: unknown, variableName: string) {
   }
   return variable;
 }
+

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import ProfileInfo from "./ProfilInfo";
 import Orders from "./Orders";
+import { LoadScript } from "@react-google-maps/api";
 
 const Profil = () => {
   return (
@@ -20,7 +21,10 @@ const Profil = () => {
         </motion.div>
 
         {/* Section Profil */}
-        <ProfileInfo />
+        <LoadScript googleMapsApiKey={import.meta.env.VITE_GOOGLE_MAPS_KEY} libraries={["places"]}>
+          <ProfileInfo />
+        </LoadScript>
+
         <Orders/>
       </div>
     </div>

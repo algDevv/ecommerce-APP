@@ -75,3 +75,12 @@ export type Order = {
   order_items?: OrderItem[];
 };
 
+export type FormData = {
+  nom: string;
+  prenom: string;
+  email: string;
+  telephone: string;
+  adresse: string;
+  ville: string;
+  codePostal: string;
+}
