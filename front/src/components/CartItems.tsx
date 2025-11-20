@@ -11,23 +11,7 @@ import { Link } from 'react-router';
 const CartItemsList = () => {
     const { cart } = useCart(); // Le panier vient du Context
     const [isLoading, setIsLoading] = useState(true)
-
-    const fetchCart = async () => {
-        const url = import.meta.env.VITE_API_BASE_URL;
-        const URL = `${url}/api/v1/carts`;
-        const token = localStorage.getItem("token");
-
-        const res = await fetch(URL, {
-            headers: {
-                "Authorization": `Bearer ${token}`,
-                "Content-Type": "application/json",
-            },
-            method: "GET",
-        })
-        const data = await res.json();
-        setCart(data.cart);
-    }
-
+    
     useEffect(() => {
         setTimeout(() => {
             setIsLoading(false);
