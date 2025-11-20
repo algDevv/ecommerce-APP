@@ -5,7 +5,6 @@ import Profil from "./pages/Profil/Profil";
 import OrderPage from "./pages/Order";
 import Login from "./pages/Login";
 import RegisterPage from "./pages/RegisterPage";
-import Checkout from "./pages/Checkout";
 import Products from "./pages/Products";
 import Product from "./pages/Product";
 import Cart from "./pages/Cart";
@@ -49,7 +48,6 @@ const App = () => {
               element={<Login isAccCreated={isValideMessage} />}
             />
           </Route>
-          <Route path="/checkout" element={<Checkout />} />
           <Route path="/payment-success" element={<PaymentSuccess />} />
           <Route path="/payment-cancel" element={<PaymentCancel />} />
 
