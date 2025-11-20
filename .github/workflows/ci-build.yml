@@ -17,6 +17,9 @@ jobs:
       - name: Build project
         run: make build-ci
 
+      - name: Npm install
+        run: cd api && npm i
+
       - name: Run Vite api test
         run: cd api/ && npm run test
 
