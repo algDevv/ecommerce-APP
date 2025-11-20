@@ -35,11 +35,6 @@ jobs:
           NODE_ENV: test
         run: npm test
 
-
-      - name: Down project
-        if: always()
-        run: make down
-
   build-prod-ci:
     runs-on: ubuntu-latest
 
