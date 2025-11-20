@@ -34,6 +34,8 @@ build-ci:
 	@echo "🔨 Building production containers (CI only)..."
 	$(DOCKER_COMPOSE) -f docker-compose.yml --env-file .env.docker.example build
 	$(DOCKER_COMPOSE) --env-file .env.docker.example up -d
+	$(DOCKER_COMPOSE) --env-file .env.docker.example exec api npm run db:generate
+	$(DOCKER_COMPOSE) --env-file .env.docker.example exec api npm run db:reset
 
 ## Start all containers in background
 up:
