@@ -30,6 +30,11 @@ build-prod-ci:
 	@echo "🔨 Building production containers (CI only)..."
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.ci build
 
+build-ci:
+	@echo "🔨 Building production containers (CI only)..."
+	$(DOCKER_COMPOSE) -f docker-compose.yml --env-file .env.docker.example build
+	$(DOCKER_COMPOSE) --env-file .env.docker.example up -d
+
 ## Start all containers in background
 up:
 	@echo "🚀 Starting containers..."
