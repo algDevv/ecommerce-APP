@@ -34,7 +34,7 @@ jobs:
           MONGO_DB_NAME: ${{ secrets.VITE_GOOGLE_MAPS_KEY }}
 
       - name: Up Container
-        run: docker compose up
+        run: docker compose up -d
 
       - name: Run Vite api test
         run: cd api/ && npm run test
