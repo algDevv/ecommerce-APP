@@ -39,7 +39,7 @@ export default function AuthContextProvider({
     }
   );
 
-
+  console.log(user)
   const contextValues = {
     user,
     token,

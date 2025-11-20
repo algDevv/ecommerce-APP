@@ -72,7 +72,6 @@ export default function CartContextProvider({
     loadCart();
   }, [isUserConnected]);
 
-  // 👇 Calcule le total quand le panier change
   useEffect(() => {
     const totalProductPrice = cart.reduce(
       (acc, item) => acc + item.qty * Number(item.product.price),

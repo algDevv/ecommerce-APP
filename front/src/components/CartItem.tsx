@@ -13,7 +13,6 @@ const CartItem = ({ item }: CartItemProps) => {
 
     const fetchUpdateItemFromCart = async (item: CartItemType) => {
 
-        console.log(cart);
         const updatedCart = cart.map((product) => {
             if (item.product.id === product.product.id) {
                 return { ...product, qty: product.qty + 1 }
@@ -21,7 +20,6 @@ const CartItem = ({ item }: CartItemProps) => {
         }
         )
         setCart(updatedCart);
-        console.log(cart);
         const URL = `${apiUrl}/api/v1/cart/${item.product_id}`;
         const token = localStorage.getItem("token")
 

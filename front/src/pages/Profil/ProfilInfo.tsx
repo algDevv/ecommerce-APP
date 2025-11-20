@@ -7,15 +7,15 @@ import type { FormData } from "../../@types";
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
-const getUserId = (user: any) => {
-  try {
-    if (!user) throw new Error('User does\'t exist');
-    return user.id;
-  } catch (error) {
-    console.error("Erreur décodage JWT:", error);
-    return null;
-  }
-};
+// const getUserId = (user: any) => {
+//   try {
+//     if (!user) throw new Error('User does\'t exist');
+//     return user.id;
+//   } catch (error) {
+//     console.error("Erreur décodage JWT:", error);
+//     return null;
+//   }
+// };
 
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
@@ -72,12 +72,12 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      const id = getUserId(user);
+      // const id = getUserId(user);
 
-      if (!id) {
-        alert("Erreur : ID utilisateur manquant");
-        return;
-      }
+      // if (!id) {
+      //   alert("Erreur : ID utilisateur manquant");
+      //   return;
+      // }
       // Mapper les noms de champs frontend vers backend
       const dataToSend = {
         firstname: formData.prenom,
@@ -89,7 +89,10 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
+      const id = user?.id;
+      console.log(id)
       const url = `${apiUrl}/api/v1/users/${id}`;
+      console.log(dataToSend);
 
       const response = await fetch(
         url,
@@ -180,8 +183,8 @@ const ProfilInfo = () => {
               onClick={handleCancel}
               disabled={isSaving}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
               whileHover={!isSaving ? { scale: 1.05 } : {}}
               whileTap={!isSaving ? { scale: 0.95 } : {}}
@@ -193,8 +196,8 @@ const ProfilInfo = () => {
               onClick={handleSave}
               disabled={isSaving}
               className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
-                  ? "bg-gray-400 cursor-not-allowed text-white"
-                  : "bg-green-700 hover:bg-green-800 text-white"
+                ? "bg-gray-400 cursor-not-allowed text-white"
+                : "bg-green-700 hover:bg-green-800 text-white"
                 }`}
               whileHover={!isSaving ? { scale: 1.05 } : {}}
               whileTap={!isSaving ? { scale: 0.95 } : {}}

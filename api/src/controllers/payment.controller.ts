@@ -2,66 +2,43 @@ import { Request, Response } from "express";
 import Stripe from "stripe";
 
 const stripe = new Stripe(
-  "sk_test_51SV7FRRXgTtiI9A8WLtV1HFV28Jt12x37w1EdqumcjqWSqOK1U5EqT8CRsOzOawZDH85he0W6IuZiaBIu6OGDBng00ODfVQs7V",
-  {
-    apiVersion: "2024-11-20.acacia",
-  }
+  "sk_test_51SUSyQ8g3vFXjP2rM6bAMpqtPkqF5ztf0pa2fcQZJos3SIAIu6EkAAUUDgzbZnV8OBiBoCDagJFnktHqHmTaNaSO00LBsWZ3QT",
+  { apiVersion: "2024-11-20.acacia" }
 );
 
 export async function createCheckoutSession(req: Request, res: Response) {
   try {
-    const { cartItems, email } = req.body; //  Récupère le panier depuis le frontend
+    const { cartItems, email, userId } = req.body;
 
-    console.log("STRIPE - Cart items reçus:", cartItems);
-
-    // Validation
-    if (!cartItems || cartItems.length === 0) {
-      return res.status(400).json({ error: "Le panier est vide" });
-    }
-
-    //  Transforme CHAQUE produit du panier en format Stripe
     const line_items = cartItems.map((item: any) => ({
       price_data: {
         currency: "eur",
         product_data: {
           name: item.name,
-          description:
-            item.description || `Espèce: ${item.species || "Non spécifiée"}`,
+          description: item.description,
         },
-        unit_amount: Math.round(Number(item.price) * 100), // Prix en centimes
+        unit_amount: Math.round(item.price * 100),
       },
       quantity: item.quantity,
     }));
 
-    console.log(" STRIPE - Line items créés:", line_items);
-
-    // Crée la session Stripe
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ["card"],
       line_items,
       mode: "payment",
       success_url:
-        "http://localhost:5173/payment-success?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: "http://localhost:5173/payment-cancel",
-      customer_email: email, // Optionnel
+        "http://localhost:5174/payment-success?session_id={CHECKOUT_SESSION_ID}",
+      cancel_url: "http://localhost:5174/payment-cancel",
+      customer_email: email,
       metadata: {
-        cartItems: JSON.stringify(
-          cartItems.map((item: any) => ({
-            productId: item.productId,
-            quantity: item.quantity,
-          }))
-        ),
+        userId,
+        cart: JSON.stringify(cartItems),
       },
     });
 
-    console.log("STRIPE - Session créée:", session.id);
-
-    res.json({ url: session.url, sessionId: session.id });
+    return res.json({ url: session.url });
   } catch (error: any) {
-    console.error(" STRIPE - Erreur:", error);
-    res.status(500).json({
-      error: "Erreur lors de la création de la session de paiement",
-      details: error.message,
-    });
+    console.error(error);
+    return res.status(500).json({ error: error.message });
   }
 }
