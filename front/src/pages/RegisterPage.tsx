@@ -16,6 +16,7 @@ const RegisterPage = ({ setisAccCreated }: RegisterProps) => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>();
+  const [showPassword, setShowPassword] = useState(false);
 
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -156,16 +157,36 @@ const RegisterPage = ({ setisAccCreated }: RegisterProps) => {
                   >
                     Mot de passe
                   </label>
-                  <input
-                    id="password"
-                    type="password"
-                    value={password}
-                    onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
-                    onChange={(e) => setPassword(e.target.value)}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
-                    placeholder="••••••••"
-                  />
+                  <div className='relative'>
+                    <input
+                      id="password"
+                      type={showPassword ? 'text' : 'password'}
+                      value={password}
+                      onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
+                      onChange={(e) => setPassword(e.target.value)}
+                      required
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
+                      placeholder="••••••••"
+                    />
+                     <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1"
+                        >
+                          {showPassword ?
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-6 h-6" viewBox="0 0 16 16">
+                              <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                              <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                            </svg>
+                          :
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-6 h-6" viewBox="0 0 16 16">
+                              <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7 7 0 0 0 2.79-.588M5.21 3.088A7 7 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474z"/>
+                              <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12z"/>
+                            </svg>
+                          }
+                    </button>
+                  </div>
+
                 </div>
 
                 {/* Confiramtion du mot de passe */}
@@ -176,16 +197,35 @@ const RegisterPage = ({ setisAccCreated }: RegisterProps) => {
                   >
                     Confirmer le mot de passe
                   </label>
-                  <input
-                    id="confirmpassword"
-                    type="confirmpassword"
-                    value={confirmPassword}
-                    onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
-                    onChange={(e) => setConfirmPassword(e.target.value)}
-                    required
-                    className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
-                    placeholder="••••••••"
-                  />
+                  <div className='relative'>
+                    <input
+                      id="confirmpassword"
+                      type={showPassword ? 'text' : 'password'}
+                      value={confirmPassword}
+                      onFocus={(e) => e.target.scrollIntoView({ behavior: "smooth", block: "center" })}
+                      onChange={(e) => setConfirmPassword(e.target.value)}
+                      required
+                      className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:border-2 focus:border-(--green-dark)"
+                      placeholder="••••••••"
+                    />
+                     <button
+                          type="button"
+                          onClick={() => setShowPassword(!showPassword)}
+                          className="absolute right-2 top-1/2 -translate-y-1/2 p-1"
+                        >
+                          {showPassword ?
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-6 h-6" viewBox="0 0 16 16">
+                              <path d="M10.5 8a2.5 2.5 0 1 1-5 0 2.5 2.5 0 0 1 5 0"/>
+                              <path d="M0 8s3-5.5 8-5.5S16 8 16 8s-3 5.5-8 5.5S0 8 0 8m8 3.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7"/>
+                            </svg>
+                          :
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="currentColor" className="w-6 h-6" viewBox="0 0 16 16">
+                              <path d="m10.79 12.912-1.614-1.615a3.5 3.5 0 0 1-4.474-4.474l-2.06-2.06C.938 6.278 0 8 0 8s3 5.5 8 5.5a7 7 0 0 0 2.79-.588M5.21 3.088A7 7 0 0 1 8 2.5c5 0 8 5.5 8 5.5s-.939 1.721-2.641 3.238l-2.062-2.062a3.5 3.5 0 0 0-4.474-4.474z"/>
+                              <path d="M5.525 7.646a2.5 2.5 0 0 0 2.829 2.829zm4.95.708-2.829-2.83a2.5 2.5 0 0 1 2.829 2.829zm3.171 6-12-12 .708-.708 12 12z"/>
+                            </svg>
+                          }
+                    </button>
+                  </div>
                 </div>
 
                 {/* Bouton */}
