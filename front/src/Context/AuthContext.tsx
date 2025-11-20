@@ -38,8 +38,6 @@ export default function AuthContextProvider({
       return isUserSaved ? JSON.parse(isUserSaved) : false
     }
   );
-
-  console.log(user)
   const contextValues = {
     user,
     token,

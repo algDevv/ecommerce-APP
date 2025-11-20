@@ -73,8 +73,7 @@ export default function ProductDescription() {
       if (isProductInCart) {
         return
       }
-      console.log(productToAdd);
-      console.log(isProductInCart)
+
       setCart((prev) => [...prev, productToAdd])
       alert("✅ Produit ajouté au panier !");
     } catch (error) {

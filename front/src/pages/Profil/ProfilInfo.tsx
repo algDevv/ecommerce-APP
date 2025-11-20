@@ -90,9 +90,7 @@ const ProfilInfo = () => {
       };
 
       const id = user?.id;
-      console.log(id)
       const url = `${apiUrl}/api/v1/users/${id}`;
-      console.log(dataToSend);
 
       const response = await fetch(
         url,
@@ -128,8 +126,9 @@ const ProfilInfo = () => {
       // Mettre à jour le contexte
       setUser(userWithUpdatedFields);
 
+      localStorage.setItem("user", JSON.stringify(updatedUser));
       // Mettre à jour le localStorage
-      localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
+      // localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
       setIsEditing(false);
       alert("Profil mis à jour avec succès !");
@@ -232,7 +231,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.nom || "Non renseigné"}
+                {user?.lastname || "Non renseigné"}
               </p>
             )}
           </div>
@@ -256,7 +255,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.prenom || "Non renseigné"}
+                {user?.firstname || "Non renseigné"}
               </p>
             )}
           </div>
@@ -282,7 +281,7 @@ const ProfilInfo = () => {
             />
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.email || "Non renseigné"}
+              {user?.email || "Non renseigné"}
             </p>
           )}
         </div>
@@ -307,7 +306,7 @@ const ProfilInfo = () => {
             />
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.telephone || "Non renseigné"}
+              {user?.phone || "Non renseigné"}
             </p>
           )}
         </div>
@@ -334,7 +333,7 @@ const ProfilInfo = () => {
             </Autocomplete>
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.adresse || "Non renseigné"}
+              {user?.address || "Non renseigné"}
             </p>
           )}
         </div>
@@ -360,7 +359,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.ville || "Non renseigné"}
+                {user?.city|| "Non renseigné"}
               </p>
             )}
           </div>
@@ -384,7 +383,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.codePostal || "Non renseigné"}
+                {user?.postcode || "Non renseigné"}
               </p>
             )}
           </div>

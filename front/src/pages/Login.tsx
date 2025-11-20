@@ -45,7 +45,6 @@ const Login = ({ isAccCreated }: LoginProps) => {
       setUser(data.currentUser);
       setIsUserConnected(true);
       setToken(data.token.token);
-      console.log(data.currentUser);
 
       localStorage.setItem("token", data.token.token);
       localStorage.setItem("user", JSON.stringify(data.currentUser));
