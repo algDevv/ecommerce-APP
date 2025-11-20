@@ -1,7 +1,9 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
+import { Autocomplete } from "@react-google-maps/api";
+import type { FormData } from "../../@types";
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
@@ -19,8 +21,9 @@ const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
 
-  const [formData, setFormData] = useState({
+  const [formData, setFormData] = useState<FormData>({
     nom: user?.lastname || "",
     prenom: user?.firstname || "",
     email: user?.email || "",
@@ -29,6 +32,34 @@ const ProfilInfo = () => {
     ville: user?.city || "",
     codePostal: user?.postcode || "",
   });
+
+  const handlePlaceChanged = () => {
+    if (!autocompleteRef.current) return;
+
+    const place: google.maps.places.PlaceResult = autocompleteRef.current.getPlace();
+    if (!place || !place.address_components) return;
+
+    const comps: google.maps.GeocoderAddressComponent[] = place.address_components;
+
+    const get = (type: string) => {
+      const c = comps.find((component) => component.types.includes(type));
+      return c ? c.long_name : "";
+    };
+
+    const streetNumber = get("street_number");
+    const street = get("route");
+    const city = get("locality");
+    const postalCode = get("postal_code");
+
+    const cleanAddress = streetNumber && street ? `${streetNumber} ${street}` : street || "";
+
+    setFormData({
+      ...formData,
+      adresse: cleanAddress,
+      ville: city,
+      codePostal: postalCode,
+    });
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({
@@ -290,6 +321,7 @@ const ProfilInfo = () => {
             Adresse
           </label>
           {isEditing ? (
+            <Autocomplete onLoad={(ref) => (autocompleteRef.current = ref)} onPlaceChanged={handlePlaceChanged}>
             <input
               type="text"
               id="adresse"
@@ -299,6 +331,7 @@ const ProfilInfo = () => {
               placeholder="123 Rue de la Paix"
               className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
             />
+            </Autocomplete>
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
               {formData.adresse || "Non renseigné"}
