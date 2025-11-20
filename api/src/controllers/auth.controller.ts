@@ -79,6 +79,7 @@ export async function Login(req: Request, res: Response) {
   const { accessToken } = GenerateToken(req, res, user);
 
   const userWithoutPassword = {
+    id: user.id,
     email: user.email,
     firstname: user.firstname,
     lastname: user.lastname,
