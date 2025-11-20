@@ -29,6 +29,12 @@ jobs:
       - name: Build project
         run: make build-ci
 
+      - name: Create Prisma Generated
+        run: make db-generated
+
+      - name: Migrate and add seed
+        run: make db-reset
+
       - name: Run Vite API tests (Vitest)
         working-directory: ./api
         env:
