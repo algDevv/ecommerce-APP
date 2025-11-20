@@ -15,7 +15,26 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build project
-        run: make build
+        run: docker compose build
+        env:
+          POSTGRES_USER: ${{ secrets.POSTGRES_USER }}
+          POSTGRES_PASSWORD: ${{ secrets.POSTGRES_PASSWORD }}
+          POSTGRES_DB: ${{ secrets.POSTGRES_DB }}
+          ALLOWED_ORIGIN: ${{ secrets.ALLOWED_ORIGIN }}
+          API_LOCAL_PORT: ${{ secrets.API_LOCAL_PORT }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          FRONT_LOCAL_PORT: ${{ secrets.FRONT_LOCAL_PORT }}
+          VITE_API_BASE_URL: ${{ secrets.VITE_API_BASE_UR }}
+          VITE_GOOGLE_MAPS_KEY: ${{ secrets.VITE_GOOGLE_MAPS_KEY }}
+          ADMIN_LOCAL_PORT: ${{ secrets.ADMIN_LOCAL_PORT }}
+          LOGS_SERVICES_LOCAL_PORT: ${{ secrets.LOGS_SERVICES_LOCAL_PORT }}
+          LOGS_DB_LOCAL_PORT: ${{ secrets.LOGS_DB_LOCAL_PORT }}
+          MONGO_ROOT_USER: ${{ secrets.MONGO_ROOT_USER }}
+          MONGO_ROOT_PASSWORD: ${{ secrets.MONGO_ROOT_PASSWORD }}
+          MONGO_DB_NAME: ${{ secrets.VITE_GOOGLE_MAPS_KEY }}
+
+      - name: Up Container
+        run: docker compose up
 
       - name: Run Vite api test
         run: cd api/ && npm run test
