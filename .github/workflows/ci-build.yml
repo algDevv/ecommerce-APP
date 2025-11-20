@@ -11,17 +11,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      name: Checkout repository
-      uses: action/checkout@v4
+      - name: Checkout repository
+        uses: action/checkout@v4
 
-      name: Build project
-      run: make build
+      - name: Build project
+        run: make build
 
-      name: Run Vite api test
-      run: cd api/ && npm run test
+      - name: Run Vite api test
+        run: cd api/ && npm run test
 
-      name: Down project
-      run: make down
+      - name: Down project
+        run: make down
 
   build-prod-ci:
     runs-on: ubuntu-latest
