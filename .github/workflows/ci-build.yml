@@ -14,16 +14,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Choisissez la version que vous utilisez en local (18/20/22, etc.)
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: ./api
+        run: npm ci
+
       - name: Build project
         run: make build-ci
 
-      - name: Npm install
-        run: cd api && npm i
+      - name: Run Vite API tests (Vitest)
+        working-directory: ./api
+        env:
+          NODE_ENV: test
+        run: npm test
 
-      - name: Run Vite api test
-        run: cd api/ && npm run test
 
       - name: Down project
+        if: always()
         run: make down
 
   build-prod-ci:
