@@ -29,7 +29,7 @@ beforeAll(async () => {
   console.log("[SETUP] DATABASE_URL set:", process.env.DATABASE_URL);
 
   // Générer Prisma
-  execSync("npx prisma generate", { stdio: "inherit" });
+  // execSync("npx prisma generate", { stdio: "inherit" });
 
   // Appliquer les migrations / push schema
   execSync("npx prisma db push", { stdio: "inherit" });
