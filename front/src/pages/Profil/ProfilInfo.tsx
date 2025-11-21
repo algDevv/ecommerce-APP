@@ -7,15 +7,15 @@ import type { FormData } from "../../@types";
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
- const getUserId = (user: any) => {
-    try {
-      if (!user) throw new Error('User does\'t exist');
-      return user.id;
-    } catch (error) {
-      console.error("Erreur décodage JWT:", error);
-      return null;
-    }
-  };
+// const getUserId = (user: any) => {
+//   try {
+//     if (!user) throw new Error('User does\'t exist');
+//     return user.id;
+//   } catch (error) {
+//     console.error("Erreur décodage JWT:", error);
+//     return null;
+//   }
+// };
 
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
@@ -72,14 +72,13 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      const id = getUserId(user);
+      // const id = getUserId(user);
 
-      if (!id) {
-        alert("Erreur : ID utilisateur manquant");
-        return;
-      }
-
-      // Mapper les noms de champs frontend to backend
+      // if (!id) {
+      //   alert("Erreur : ID utilisateur manquant");
+      //   return;
+      // }
+      // Mapper les noms de champs frontend vers backend
       const dataToSend = {
         firstname: formData.prenom,
         lastname: formData.nom,
@@ -90,6 +89,7 @@ const ProfilInfo = () => {
         postcode: formData.codePostal,
       };
 
+      const id = user?.id;
       const url = `${apiUrl}/api/v1/users/${id}`;
 
       const response = await fetch(
@@ -126,8 +126,9 @@ const ProfilInfo = () => {
       // Mettre à jour le contexte
       setUser(userWithUpdatedFields);
 
+      localStorage.setItem("user", JSON.stringify(updatedUser));
       // Mettre à jour le localStorage
-      localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
+      // localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
       setIsEditing(false);
       alert("Profil mis à jour avec succès !");
@@ -180,11 +181,10 @@ const ProfilInfo = () => {
             <motion.button
               onClick={handleCancel}
               disabled={isSaving}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
-                isSaving
-                  ? "bg-gray-100 text-gray-400 cursor-not-allowed"
-                  : "bg-gray-200 text-gray-700 hover:bg-gray-300"
-              }`}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
+                ? "bg-gray-100 text-gray-400 cursor-not-allowed"
+                : "bg-gray-200 text-gray-700 hover:bg-gray-300"
+                }`}
               whileHover={!isSaving ? { scale: 1.05 } : {}}
               whileTap={!isSaving ? { scale: 0.95 } : {}}
             >
@@ -194,11 +194,10 @@ const ProfilInfo = () => {
             <motion.button
               onClick={handleSave}
               disabled={isSaving}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${
-                isSaving
-                  ? "bg-gray-400 cursor-not-allowed text-white"
-                  : "bg-green-700 hover:bg-green-800 text-white"
-              }`}
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
+                ? "bg-gray-400 cursor-not-allowed text-white"
+                : "bg-green-700 hover:bg-green-800 text-white"
+                }`}
               whileHover={!isSaving ? { scale: 1.05 } : {}}
               whileTap={!isSaving ? { scale: 0.95 } : {}}
             >
@@ -232,7 +231,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.nom || "Non renseigné"}
+                {user?.lastname || "Non renseigné"}
               </p>
             )}
           </div>
@@ -256,7 +255,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.prenom || "Non renseigné"}
+                {user?.firstname || "Non renseigné"}
               </p>
             )}
           </div>
@@ -282,7 +281,7 @@ const ProfilInfo = () => {
             />
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.email || "Non renseigné"}
+              {user?.email || "Non renseigné"}
             </p>
           )}
         </div>
@@ -307,7 +306,7 @@ const ProfilInfo = () => {
             />
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.telephone || "Non renseigné"}
+              {user?.phone || "Non renseigné"}
             </p>
           )}
         </div>
@@ -334,7 +333,7 @@ const ProfilInfo = () => {
             </Autocomplete>
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-              {formData.adresse || "Non renseigné"}
+              {user?.address || "Non renseigné"}
             </p>
           )}
         </div>
@@ -360,7 +359,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.ville || "Non renseigné"}
+                {user?.city|| "Non renseigné"}
               </p>
             )}
           </div>
@@ -384,7 +383,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {formData.codePostal || "Non renseigné"}
+                {user?.postcode || "Non renseigné"}
               </p>
             )}
           </div>

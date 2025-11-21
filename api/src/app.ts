@@ -1,24 +1,32 @@
 import express from "express";
 import cors from "cors";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { config } from "../config.ts";
 import { router } from "./routers/index.ts";
 import { globalErrorHandler } from "./middlewares/global-error-handler.ts";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Création de l'app Express
 export const app = express();
 
-console.log('allowed origin : ', config.allowedOrigin)
+console.log("allowed origin:", config.allowedOrigin);
 
+// ⚡ CORS
 app.use(cors({ origin: config.allowedOrigin, credentials: true }));
-app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
+// ⚡ Static files
+app.use("/uploads", express.static(path.join(__dirname, "..", "uploads")));
+
+// ⚡ Body parser
 app.use(express.json());
 
-app.use('/api/v1', router);
+// ⚡ Routes API
+app.use("/api/v1", router);
 
+// ⚡ Global error handler
 app.use(globalErrorHandler);
+
+// ⚡ Health check simple
+app.get("/health", (_req, res) => res.send("Server is running"));
