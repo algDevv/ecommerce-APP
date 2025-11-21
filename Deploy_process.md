@@ -111,6 +111,7 @@ server {
 ```
 ⚠️ **Pensez à modifier dans le fichier de config ci-dessus le `server_name` par le votre**
 
+- Créer un lien symbolique vers la configuration : `sudo ln -s /etc/nginx/sites-available/greenroots /etc/nginx/sites-enabled/greenroots`
 - Rechargez Nginx : `sudo systemctl reload nginx`
 - Pour terminer depuis le dossier du projet, lancez : `make build-prod`
     cette commande s'occupe de faire un `docker compose down` puis le build, effectuer les migrations de la BDD et le seedings.
