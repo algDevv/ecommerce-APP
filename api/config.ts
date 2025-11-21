@@ -1,7 +1,7 @@
 export const config = {
   port: parseInt(process.env.PORT || "3000"),
-  allowedOrigin: getSafe(process.env.ALLOWED_ORIGIN || '*', "ALLOWED_ORIGIN"),
-  jwtSecret: getSafe(process.env.JWT_SECRET || 'secret', "JWT_SECRET"),
+  allowedOrigin: getSafe(process.env.ALLOWED_ORIGIN, "ALLOWED_ORIGIN"),
+  jwtSecret: getSafe(process.env.JWT_SECRET, "JWT_SECRET"),
 
   logsService: {
     host: getSafe(process.env.LOGS_SERVICE_HOST || "logs-services", "LOGS_SERVICE_HOST"),

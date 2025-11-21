@@ -33,6 +33,10 @@ jobs:
         working-directory: ./api
         env:
           NODE_ENV: test
+          ALLOWED_ORIGIN: ${{ secrets.ALLOWED_ORIGIN }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          LOGS_SERVICE_HOST: ${{ secrets.LOGS_SERVICE_HOST }}
+          LOGS_SERVICE_PORT: ${{ secrets.LOGS_SERVICE_PORT }}
         run: npm test
 
   build-prod-ci:
