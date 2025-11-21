@@ -6,12 +6,6 @@ import { motion } from "framer-motion";
 import { useCart } from "../Context/CartContext";
 import { useAuth } from "../Context/AuthContext";
 import OrderItems from "./OrderItems";
-import { loadStripe } from "@stripe/stripe-js";
-
-// Clé publique Stripe test
-const stripePromise = loadStripe(
-  "pk_test_51SUSyQ8g3vFXjP2rx4hofxm40ThaTaWXgjB8EoMAdRkizbUnG01yQ1au7hUUNYjeSa3ASMG0WxyX85xewK8wgfgX00xAyUX3X1"
-);
 
 const OrderCard = () => {
   const { cart, totalOrder } = useCart();
