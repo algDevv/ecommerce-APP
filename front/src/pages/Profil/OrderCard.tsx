@@ -1,7 +1,6 @@
 import type { Order } from "../../@types"
 import { getDate } from "../../utils/DateFormat";
 import { useNavigate } from "react-router";
-import { FaArrowUpRightFromSquare } from "react-icons/fa6";
 
 interface OrderCardProps {
   order: Order
