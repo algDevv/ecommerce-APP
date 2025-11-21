@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 import Stripe from "stripe";
-import { prisma, Prisma } from "../models";
+import { prisma } from "../models";
 import { getTotal, getTotalVat } from "../lib/totalOrder";
 import { deleteAllCart } from "./cart.controller";
 
@@ -17,12 +17,12 @@ export const confirmOrder = async (req: Request, res: Response) => {
         const session = await stripe.checkout.sessions.retrieve(String(session_id));
         const cartItems = JSON.parse(session.metadata!.cart);
         const userId = session.metadata!.userId;
-
         // 🔹 Vérifie si une commande avec ce order_number (session_id) existe déjà
         const existingOrder = await prisma.order.findUnique({
             where: { order_number: String(session_id) },
         });
 
+        //1205
         if (existingOrder) {
             return res.json({ success: true, message: "Commande déjà créée" });
         }
@@ -31,11 +31,12 @@ export const confirmOrder = async (req: Request, res: Response) => {
         const orderItems = cartItems.map((item: any) => ({
             product_id: item.productId,
             qty: item.quantity,
-            price: new Prisma.Decimal(item.price),
+            price: Number.parseFloat(item.price).toFixed(2)
         }));
 
         const total = getTotal(orderItems as any);
         const totalVat = getTotalVat(orderItems as any, 10);
+
 
         await prisma.order.create({
             data: {

@@ -109,7 +109,7 @@ export async function getOneOrder(req: Request, res: Response) {
 
     const order = await prisma.order.findFirst({
         where: {
-            id: orderId
+            id: Number(orderId)
         },
         include: {
             order_items: {

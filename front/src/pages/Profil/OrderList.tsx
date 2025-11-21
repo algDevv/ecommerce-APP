@@ -47,7 +47,7 @@ const OrderList = () => {
                             <th>Ville</th>
                             <th>Date</th>
                             <th>Statut</th>
-                            <th>Agir</th>
+                            <th></th>
                         </tr>
                     </thead>
                     <tbody>

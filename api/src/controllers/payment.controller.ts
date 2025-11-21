@@ -27,8 +27,8 @@ export async function createCheckoutSession(req: Request, res: Response) {
       line_items,
       mode: "payment",
       success_url:
-        "http://localhost:5174/payment-success?session_id={CHECKOUT_SESSION_ID}",
-      cancel_url: "http://localhost:5174/payment-cancel",
+        `${process.env.FRONT_BASE_URL}/payment-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${process.env.FRONT_BASE_URL}/payment-cancel`,
       customer_email: email,
       metadata: {
         userId,

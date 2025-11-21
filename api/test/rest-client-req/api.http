@@ -1,7 +1,7 @@
 ### Variables
 
 @baseUrl = http://localhost:3000/api/v1
-@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiJlMGMzZjM2MC0xZDNhLTQxMzUtYmFmMy0zMjkwMmE0ZWVjZjIiLCJyb2xlIjoidXNlciIsImlhdCI6MTc2MzU2ODU4NywiZXhwIjoxNzYzNTcyMTg3fQ.6nbjDRzNi9M9TxXvRwl5onrKIKYQwr53Vvet6a8XXJc
+@accessToken = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI5OGZiYjhiZi0xYmJhLTRiYTctYmQ1Yi0yNTNkMzdkZWM5MmEiLCJyb2xlIjoiYWRtaW4iLCJpYXQiOjE3NjM3MjE2MzksImV4cCI6MTc2MzcyNTIzOX0.Amy5r_lsM9nl0omEsWUz7oS6VOH4KYUNGmpUk30S84A
 @product1 = 06829002-0ef5-46f3-829a-57ca258e7cfb
 @product2 = 101c07b2-6e7e-4ba2-89ce-295612325159
 
@@ -148,7 +148,7 @@ Authorization: Bearer {{accessToken}}
 
 ### Get one order by ID
 
-GET {{baseUrl}}/order/75674000-b498-4870-9387-7975a21dedd6
+GET {{baseUrl}}/order/1
 Authorization: Bearer {{accessToken}}
 Content-Type: application/json
 
