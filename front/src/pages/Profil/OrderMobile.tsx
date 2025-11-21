@@ -18,7 +18,7 @@ const OrderMobile = ({ order }: OrderMobileProps) => {
             <div className='relative flex items-start justify-between w-full sm:items-center'>
                 <div className='flex flex-row gap-2 items-baseline'>
                     <h1 className='font-extrabold text-md text-black/70'>Commande N° :</h1>
-                    <span className='font-bold text-md text-black truncate max-w-[13ch] sm:max-w-full'>{order.order_number}</span>
+                    <span className='font-bold text-md text-black truncate max-w-[13ch] sm:max-w-full'>{order.id}</span>
                 </div>
                 <div className=" absolute top-0 right-0 flex items-center flex-col sm:flex-row gap-2">
                     <FaArrowUpRightFromSquare onClick={() => naviguate(`/profil/order/${order.id}`)} className="cursor-pointer" size={20} color='green'/>

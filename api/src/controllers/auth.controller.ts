@@ -79,6 +79,7 @@ export async function Login(req: Request, res: Response) {
   const { accessToken } = GenerateToken(req, res, user);
 
   const userWithoutPassword = {
+    id: user.id,
     email: user.email,
     firstname: user.firstname,
     lastname: user.lastname,
@@ -112,13 +113,14 @@ export async function refreshToken(req: Request, res: Response) {
   }
 
   const user = storedToken.user;
-   if (!user) {
+  if (!user) {
     throw new UnauthorizedError("User not found");
   }
 
-  const {accessToken: newAccessToken, refreshToken: newRefreshToken} = GenerateToken(req, res, user);
+  const { accessToken: newAccessToken, refreshToken: newRefreshToken } = GenerateToken(req, res, user);
   await prisma.refreshToken.delete({
-    where: { id: storedToken.id } });
+    where: { id: storedToken.id }
+  });
 
   res.json({
     accessToken: newAccessToken,

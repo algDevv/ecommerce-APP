@@ -9,11 +9,17 @@ const PaymentSuccess = () => {
   const { setCart } = useCart();
 
   useEffect(() => {
-    // Vide le panier après paiement réussi
-    setCart([]);
-    localStorage.removeItem("cart"); // Si utilise localStorage
-  }, []);
+    if (!sessionId) return;
 
+    fetch(`${import.meta.env.VITE_API_BASE_URL}/api/v1/confirm-order?session_id=${sessionId}`, {
+      method: "GET",
+    })
+      .then((res) => res.json())
+      .then(() => {
+        setCart([]);
+        localStorage.removeItem("cart");
+      });
+  }, [sessionId]);
   return (
     <div className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
       <motion.div
@@ -21,7 +27,6 @@ const PaymentSuccess = () => {
         animate={{ opacity: 1, scale: 1 }}
         className="bg-white rounded-xl shadow-lg p-8 max-w-md text-center"
       >
-        {/* Icône succès */}
         <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
           <svg
             className="w-12 h-12 text-green-600"
@@ -43,8 +48,7 @@ const PaymentSuccess = () => {
         </h1>
 
         <p className="text-gray-600 mb-2">
-          Merci pour votre commande. Vous allez recevoir un email de
-          confirmation.
+          Merci pour votre commande. Vous allez recevoir un email de confirmation.
         </p>
 
         {sessionId && (

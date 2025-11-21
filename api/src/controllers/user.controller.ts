@@ -32,7 +32,7 @@ export async function getUsers(req: Request, res: Response) {
 
   const [users, total] = await Promise.all([
     prisma.user.findMany({
-      orderBy: { [sortField]: order.toLocaleLowerCase() === "desc" ? "desc" : "asc"},
+      orderBy: { [sortField]: order.toLocaleLowerCase() === "desc" ? "desc" : "asc" },
       skip,
       take,
     }),
@@ -42,7 +42,7 @@ export async function getUsers(req: Request, res: Response) {
   const totalPages = Math.ceil(total / take);
 
 
-  res.set("Content-Range", `users 0-${users.length -1}/${users.length}`);
+  res.set("Content-Range", `users 0-${users.length - 1}/${users.length}`);
   res.set("Access-Control-Expose-Headers", "Content-Range");
 
   res.status(200).json({
@@ -62,12 +62,12 @@ export async function getUserById(req: ReqWithUser, res: Response) {
   if (req.headers['x-client-type'] === 'admin') {
     id = req.params.id;
   } else {
-    if (req.userId){
+    if (req.userId) {
       id = req.userId;
     }
   }
 
-   if (!id) {
+  if (!id) {
     throw new NotFoundError("Missing user ID");
   }
 
@@ -90,7 +90,7 @@ export async function getUserById(req: ReqWithUser, res: Response) {
 export async function updateUserById(req: Request, res: Response) {
   let id: string | undefined;
 
-  try {    
+  try {
     if (req.headers['x-client-type'] === 'admin') {
       // Admin peut modifier n'importe quel user
       id = req.params.id;
@@ -101,7 +101,7 @@ export async function updateUserById(req: Request, res: Response) {
     }
     if (!id) throw new NotFoundError("User not found");
 
-    const existingUser = await prisma.user.findUnique({ where: { id }});
+    const existingUser = await prisma.user.findUnique({ where: { id } });
     if (!existingUser) throw new NotFoundError('User not found');
 
     console.log('reqbody: ', req.body)
@@ -110,7 +110,7 @@ export async function updateUserById(req: Request, res: Response) {
 
     console.log('validateData', validatedData)
 
-     const updateData: any = {
+    const updateData: any = {
       ...validatedData,
       updated_at: new Date(),
     };
@@ -123,14 +123,9 @@ export async function updateUserById(req: Request, res: Response) {
     const user = await prisma.user.update({
       where: { id: id },
       data: updateData,
-      select: {
-        id: true,
-        email: true,
-        firstname: true,
-        lastname: true,
-        role: true,
-        updated_at: true,
-      },
+      omit: {
+        password: true
+      }
     })
 
     res.status(200).json(user);

@@ -13,7 +13,6 @@ const CartItem = ({ item }: CartItemProps) => {
 
     const fetchUpdateItemFromCart = async (item: CartItemType) => {
 
-
         const updatedCart = cart.map((product) => {
             if (item.product.id === product.product.id) {
                 return { ...product, qty: product.qty + 1 }

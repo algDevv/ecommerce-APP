@@ -43,6 +43,9 @@ export async function addItemToCart(req: Request, res: Response) {
                 user_id: userId as string,
                 qty: 1,
                 product_id: productId
+            },
+            include:{
+                product: true
             }
         })
          res.status(200).json({ itemToCart })
@@ -108,15 +111,9 @@ export async function removeItemFromCart(req: Request, res: Response) {
     }
 }
 
-
 export async function deleteAllCart(req: Request, res: Response) {
-
-    const { userId } = req;
-
-    await prisma.cartItem.deleteMany({
-        where: {
-            user_id: userId
-        }
-    })
-    res.status(200).json({ message: "All cart deleted successfully" })
+    const {userId} = req;
+  await prisma.cartItem.deleteMany({
+    where: { user_id: userId },
+  });
 }

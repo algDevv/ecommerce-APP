@@ -30,6 +30,14 @@ build-prod-ci:
 	@echo "🔨 Building production containers (CI only)..."
 	$(DOCKER_COMPOSE) -f docker-compose.prod.yml --env-file .env.docker.ci build
 
+build-ci:
+	@echo "🔨 Building production containers (CI only)..."
+	$(DOCKER_COMPOSE) -f docker-compose.yml --env-file .env.docker.example build
+	$(DOCKER_COMPOSE) --env-file .env.docker.example up -d
+	$(DOCKER_COMPOSE) --env-file .env.docker.example exec api npm run db:generate
+	$(DOCKER_COMPOSE) --env-file .env.docker.example exec api npm run db:migrate:reset
+	$(DOCKER_COMPOSE) --env-file .env.docker.example exec api npm run db:migrate:deploy
+
 ## Start all containers in background
 up:
 	@echo "🚀 Starting containers..."

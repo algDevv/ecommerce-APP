@@ -7,6 +7,38 @@ on:
       - main
 
 jobs:
+  vite-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Choisissez la version que vous utilisez en local (18/20/22, etc.)
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+
+      - name: Install API dependencies
+        working-directory: ./api
+        run: npm ci
+
+      - name: Build project
+        run: make build-ci
+
+      - name: Run Vite API tests (Vitest)
+        working-directory: ./api
+        env:
+          NODE_ENV: test
+          ALLOWED_ORIGIN: ${{ secrets.ALLOWED_ORIGIN }}
+          JWT_SECRET: ${{ secrets.JWT_SECRET }}
+          LOGS_SERVICE_HOST: ${{ secrets.LOGS_SERVICE_HOST }}
+          LOGS_SERVICE_PORT: ${{ secrets.LOGS_SERVICE_PORT }}
+        run: npm test
+
   build-prod-ci:
     runs-on: ubuntu-latest
 
