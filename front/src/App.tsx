@@ -15,7 +15,7 @@ import Story from "./pages/Story";
 import AuthLayout from "./Layout/AuthLayout";
 import MainHomeLayout from "./Layout/MainHomeLayout";
 import { useState } from "react";
-import ScrollToTop from "./components/ScrollToTop"; 
+import ScrollToTop from "./components/ScrollToTop";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import PaymentCancel from "./pages/PaymentCancel";
 
@@ -36,6 +36,8 @@ const App = () => {
             <Route path="cart" element={<Cart />} />
             <Route path="contact" element={<Contact />} />
             <Route path="our-story" element={<Story />} />
+            <Route path="/payment-success" element={<PaymentSuccess />} />
+            <Route path="/payment-cancel" element={<PaymentCancel />} />
           </Route>
 
           <Route path="/auth" element={<AuthLayout />}>
@@ -48,9 +50,6 @@ const App = () => {
               element={<Login isAccCreated={isValideMessage} />}
             />
           </Route>
-          <Route path="/payment-success" element={<PaymentSuccess />} />
-          <Route path="/payment-cancel" element={<PaymentCancel />} />
-
           <Route path="/404" element={<ErrorPage />} />
         </Routes>
       </div>
