@@ -257,7 +257,7 @@ export default function AllProducts() {
       </div>
 
       {/* Products Grid */}
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 2xl:grid-cols-5 gap-x-4 gap-y-8 justify-center p-10">
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-8 p-10 justify-center xl:px-25">
         {
           !isLoading && products.map((product) => (
             <ProductCard key={product.id} product={product} />
