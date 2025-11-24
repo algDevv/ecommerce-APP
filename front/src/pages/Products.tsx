@@ -2,6 +2,7 @@ import { ProductCard } from "../components/ProductCard";
 import type { Product } from "../@types/index";
 import { useEffect, useState } from "react";
 import { motion, useAnimation } from "framer-motion";
+import Loader from "../utils/Loader";
 
 interface TypewriterTextProps {
   text: string;
@@ -51,6 +52,7 @@ export default function AllProducts() {
   const url = `${API_BASE_URL}/api/v1/products`;
 
   const [products, setProducts] = useState<Product[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
   const [page, setPage] = useState<number>(1);
   const [limit, setLimit] = useState<number>(12);
@@ -61,6 +63,7 @@ export default function AllProducts() {
 
   async function fetchProducts() {
     try {
+      setIsLoading(true);
       const response = await fetch(
         `${url}?page=${page}&limit=${limit}&sort=${sort}&order=${order}`
       );
@@ -77,6 +80,10 @@ export default function AllProducts() {
       setTotalPages(result.totalPages);
     } catch (error) {
       console.error("Erreur lors de la récupération des produits :", error);
+    } finally {
+      setTimeout(() => {
+        setIsLoading(false);
+      }, 800);
     }
   }
 
@@ -99,14 +106,14 @@ export default function AllProducts() {
   const handleSearch = () => {
     const filter = search.toLowerCase().trim();
 
-  const filteredProducts = products.filter(
-    (product) =>
-      (product.name || "").toLowerCase().includes(filter) ||
-      (product.slug || "").toLowerCase().includes(filter) ||
-      (product.scientific_name || "").toLowerCase().includes(filter) ||
-      (product.species || "").toLowerCase().includes(filter) ||
-      (product.planting_country || "").toLowerCase().includes(filter)
-  );
+    const filteredProducts = products.filter(
+      (product) =>
+        (product.name || "").toLowerCase().includes(filter) ||
+        (product.slug || "").toLowerCase().includes(filter) ||
+        (product.scientific_name || "").toLowerCase().includes(filter) ||
+        (product.species || "").toLowerCase().includes(filter) ||
+        (product.planting_country || "").toLowerCase().includes(filter)
+    );
 
     setProducts(filteredProducts);
     setPage(1);
@@ -172,91 +179,95 @@ export default function AllProducts() {
       </motion.section>
 
       {/* Filter and Pagination */}
-      <div className="flex justify-between items-center p-10">
+      <div className="flex flex-col gap-2 sm:gap-0 justify-between sm:flex-row sm:items-start p-10">
         <p className="font-semibold">
           Page {page} sur {totalPages}
         </p>
-        <div className="flex justify-around items-center bg-[#e8ddd0] rounded-xl p-2 gap-2">
-          <input
-            type="text"
-            value={search}
-            onChange={(event) => setSearch(event.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder="Rechercher"
-            className="bg-[#fff] w-35 border px-2 py-1 rounded"
-          />
-
-          <button
-            onClick={handleSearch}
-            className="h-7 flex items-center bg-[#a3c4bc] p-1 rounded hover:bg-[#91b3a3] transition-colors duration-300"
-          >
-            <img
-              src="/IMG/loupe.png"
-              alt="logo rechercher"
-              className="size-5"
+        <div className="flex flex-col gap-2 items-end w-full sm:w-[60%] lg:w-[40%]">
+          <div className="flex flex-row gap-2 items-center w-full sm:w-2/3">
+            <input
+              type="text"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder="Rechercher"
+              className="bg-[#fff] w-full sm:w-full border px-2 py-1 rounded"
             />
-          </button>
 
-          <select
-            className="p-1 hover:bg-[#91b3a3] rounded-md transition-colors duration-300 text-center"
-            value={sort}
-            onChange={handleChange}
-          >
-            <option value="">Filtre</option>
-            <option value="name">Nom</option>
-            <option value="species">Espèce</option>
-            <option value="planting_country">Pays</option>
-            <option value="price">Prix</option>
-          </select>
+            <button
+              onClick={handleSearch}
+              className="h-9 flex items-center bg-[#a3c4bc] p-2 cursor-pointer rounded hover:bg-[#91b3a3] transition-colors duration-300"
+            >
+              <img
+                src="/IMG/loupe.png"
+                alt="logo rechercher"
+                className="size-5"
+              />
+            </button>
+          </div>
+          <div className="flex flex-row gap-2 items-center justify-end">
+            <select
+              className="hover:bg-[#91b3a3] outline-1 py-2 rounded-md transition-colors duration-300 text-sm sm:text-md text-center"
+              value={sort}
+              onChange={handleChange}
+            >
+              <option value="">Filtre</option>
+              <option value="name">Nom</option>
+              <option value="species">Espèce</option>
+              <option value="planting_country">Pays</option>
+              <option value="price">Prix</option>
+            </select>
 
-          <button
-            onClick={handleClick}
-            className="p-1 border rounded-md hover:bg-[#91b3a3] transition-colors duration-300"
-          >
-            {order === "asc" ? (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                className="w-6 h-6"
-                viewBox="0 0 16 16"
-              >
-                <path d="M3.5 3.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 12.293zm4 .5a.5.5 0 0 1 0-1h1a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h3a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h5a.5.5 0 0 1 0 1zM7 12.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7a.5.5 0 0 0-.5.5" />
-              </svg>
-            ) : (
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="currentColor"
-                className="w-6 h-6"
-                viewBox="0 0 16 16"
-              >
-                <path d="M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z" />
-              </svg>
-            )}
-          </button>
+            <button
+              onClick={handleClick}
+              className="p-1 border rounded-md hover:bg-[#91b3a3] transition-colors duration-300"
+            >
+              {order === "asc" ? (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  className="w-6 h-6"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="M3.5 3.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 12.293zm4 .5a.5.5 0 0 1 0-1h1a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h3a.5.5 0 0 1 0 1zm0 3a.5.5 0 0 1 0-1h5a.5.5 0 0 1 0 1zM7 12.5a.5.5 0 0 0 .5.5h7a.5.5 0 0 0 0-1h-7a.5.5 0 0 0-.5.5" />
+                </svg>
+              ) : (
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="currentColor"
+                  className="w-6 h-6"
+                  viewBox="0 0 16 16"
+                >
+                  <path d="M3.5 2.5a.5.5 0 0 0-1 0v8.793l-1.146-1.147a.5.5 0 0 0-.708.708l2 1.999.007.007a.497.497 0 0 0 .7-.006l2-2a.5.5 0 0 0-.707-.708L3.5 11.293zm3.5 1a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5M7.5 6a.5.5 0 0 0 0 1h5a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h3a.5.5 0 0 0 0-1zm0 3a.5.5 0 0 0 0 1h1a.5.5 0 0 0 0-1z" />
+                </svg>
+              )}
+            </button>
 
-          <select
-            className="p-1 text-center hover:bg-[#91b3a3] rounded-md transition-colors duration-300"
-            value={limit}
-            onChange={handleChangeLimit}
-          >
-            <option value="12">12</option>
-            <option value="24">24</option>
-            <option value="48">48</option>
-          </select>
+            <select
+              className="h-8 w-[40.7px] text-center hover:bg-[#91b3a3] outline-1 rounded-md transition-colors text-sm sm:text-md duration-300"
+              value={limit}
+              onChange={handleChangeLimit}
+            >
+              <option value="12">12</option>
+              <option value="24">24</option>
+              <option value="48">48</option>
+            </select>
+          </div>
         </div>
       </div>
 
       {/* Products Grid */}
       <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-x-4 gap-y-8 justify-center p-10">
-        {products.length > 0 ? (
-          products.map((product) => (
+        {
+          !isLoading && products.map((product) => (
             <ProductCard key={product.id} product={product} />
           ))
-        ) : (
-          <p className="col-span-full text-center text-gray-500 text-lg">
-            Aucun produit disponible.
-          </p>
-        )}
+        }
+      </div>
+      <div className="w-full flex items-center justify-center">
+        {
+          isLoading && <Loader />
+        }
       </div>
 
       {/* Pagination */}
