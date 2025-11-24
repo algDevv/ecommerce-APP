@@ -1,5 +1,5 @@
-import { motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { FiEdit2, FiSave, FiX } from "react-icons/fi";
 import { useAuth } from "../../Context/AuthContext";
 import { Autocomplete } from "@react-google-maps/api";
@@ -7,21 +7,15 @@ import type { FormData } from "../../@types";
 
 const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
-// const getUserId = (user: any) => {
-//   try {
-//     if (!user) throw new Error('User does\'t exist');
-//     return user.id;
-//   } catch (error) {
-//     console.error("Erreur décodage JWT:", error);
-//     return null;
-//   }
-// };
-
 const ProfilInfo = () => {
   const { user, token, setUser } = useAuth();
   const [isEditing, setIsEditing] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [isProfilEdited, setIsProfilEdited] = useState(false);
+  const [messageLayout, setMessageLayout] = useState(false);
   const autocompleteRef = useRef<google.maps.places.Autocomplete | null>(null);
+  const messageRef = useRef<HTMLDivElement>(null);
+
 
   const [formData, setFormData] = useState<FormData>({
     nom: user?.lastname || "",
@@ -72,13 +66,6 @@ const ProfilInfo = () => {
     setIsSaving(true);
 
     try {
-      // const id = getUserId(user);
-
-      // if (!id) {
-      //   alert("Erreur : ID utilisateur manquant");
-      //   return;
-      // }
-      // Mapper les noms de champs frontend vers backend
       const dataToSend = {
         firstname: formData.prenom,
         lastname: formData.nom,
@@ -130,12 +117,16 @@ const ProfilInfo = () => {
       // Mettre à jour le localStorage
       // localStorage.setItem("user", JSON.stringify(userWithUpdatedFields));
 
+      setMessageLayout(true)
+      setIsProfilEdited(true)
       setIsEditing(false);
-      alert("Profil mis à jour avec succès !");
     } catch (error) {
-      console.error("Erreur lors de la mise à jour:", error);
-      alert("Erreur lors de la mise à jour du profil. Veuillez réessayer.");
+      console.log(error)
+      throw new Error("Echec lors de la modification du profil")
     } finally {
+      setTimeout(() => {
+        messageRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 100);
       setIsSaving(false);
     }
   };
@@ -154,6 +145,13 @@ const ProfilInfo = () => {
     setIsEditing(false);
   };
 
+  useEffect(() => {
+    setTimeout(() => {
+      setIsProfilEdited(false)
+      setMessageLayout(false)
+    }, 5000);
+  }, [messageLayout])
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 20 }}
@@ -161,6 +159,22 @@ const ProfilInfo = () => {
       transition={{ duration: 0.6 }}
       className="bg-white rounded-xl shadow-lg max-w-4xl py-8"
     >
+      <AnimatePresence>
+        {messageLayout &&
+          <motion.div
+            ref={messageRef}
+            initial={{ opacity: 0, y: -100 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -100 }}
+            transition={{ duration: 1 }} className="absolute top-0 left-0 z-50 w-full h-18 py-6 text-center bg-(--green-dark) text-white text-md">
+            <div className='flex items-center justify-center gap-2 w-full hover:underline cursor-pointer'>
+              {
+                isProfilEdited && <span> Votre profil a été mis à jour avec succées ✅ </span>
+              }
+            </div>
+          </motion.div>
+        }
+      </AnimatePresence>
       {/* En-tête */}
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-2xl font-bold text-gray-900">
@@ -169,7 +183,7 @@ const ProfilInfo = () => {
         {!isEditing ? (
           <motion.button
             onClick={() => setIsEditing(true)}
-            className="flex items-center space-x-2 px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
+            className="flex items-center space-x-2 cursor-pointer px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -181,7 +195,7 @@ const ProfilInfo = () => {
             <motion.button
               onClick={handleCancel}
               disabled={isSaving}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
+              className={`flex items-center space-x-2 px-4 cursor-pointer py-2 rounded-lg transition-colors ${isSaving
                 ? "bg-gray-100 text-gray-400 cursor-not-allowed"
                 : "bg-gray-200 text-gray-700 hover:bg-gray-300"
                 }`}
@@ -194,7 +208,7 @@ const ProfilInfo = () => {
             <motion.button
               onClick={handleSave}
               disabled={isSaving}
-              className={`flex items-center space-x-2 px-4 py-2 rounded-lg transition-colors ${isSaving
+              className={`flex items-center space-x-2 px-4 py-2 rounded-lg cursor-pointer transition-colors ${isSaving
                 ? "bg-gray-400 cursor-not-allowed text-white"
                 : "bg-green-700 hover:bg-green-800 text-white"
                 }`}
@@ -321,15 +335,15 @@ const ProfilInfo = () => {
           </label>
           {isEditing ? (
             <Autocomplete onLoad={(ref) => (autocompleteRef.current = ref)} onPlaceChanged={handlePlaceChanged}>
-            <input
-              type="text"
-              id="adresse"
-              name="adresse"
-              value={formData.adresse}
-              onChange={handleChange}
-              placeholder="123 Rue de la Paix"
-              className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
-            />
+              <input
+                type="text"
+                id="adresse"
+                name="adresse"
+                value={formData.adresse}
+                onChange={handleChange}
+                placeholder="123 Rue de la Paix"
+                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent transition-all"
+              />
             </Autocomplete>
           ) : (
             <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
@@ -359,7 +373,7 @@ const ProfilInfo = () => {
               />
             ) : (
               <p className="px-4 py-3 bg-gray-50 rounded-lg text-gray-900">
-                {user?.city|| "Non renseigné"}
+                {user?.city || "Non renseigné"}
               </p>
             )}
           </div>

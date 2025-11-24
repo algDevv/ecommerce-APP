@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Product } from "../@types";
-import { useParams } from 'react-router';
+import { useNavigate, useParams } from 'react-router';
 import { useAuth } from '../Context/AuthContext.tsx';
 import { ProductCard } from "../components/ProductCard";
 import { useCart } from '../Context/CartContext.tsx';
+import { FaArrowRightLong } from "react-icons/fa6";
+import { AnimatePresence, motion } from 'framer-motion';
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL
 
@@ -14,8 +16,10 @@ export default function ProductDescription() {
   const { slug } = useParams();
   const [product, setProduct] = useState<Product>();
   const url = `${API_BASE_URL}/api/v1/products`;
-  const { setCart, cart } = useCart()
-    ;
+  const { setCart, cart } = useCart();
+  const [isProductAdd, setIsProductAdd] = useState(false);
+  const naviguate = useNavigate();
+
   async function fetchProduct() {
     try {
       const response = await fetch(`${url}/${slug}`);
@@ -73,14 +77,18 @@ export default function ProductDescription() {
       if (isProductInCart) {
         return
       }
-
+      setIsProductAdd(true);
       setCart((prev) => [...prev, productToAdd])
-      alert("✅ Produit ajouté au panier !");
     } catch (error) {
-      console.error("Erreur :", error);
       setMessage("❌ Ce produit est déja dans le panier");
     }
   }
+
+  useEffect(() => {
+    setTimeout(() => {
+      setIsProductAdd(false)
+    }, 6000);
+  }, [])
 
   // Produits similaires
 
@@ -137,6 +145,21 @@ export default function ProductDescription() {
     <div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 justify-items-center p-5 gap-3 mt-20">
+
+        <AnimatePresence>
+          {isProductAdd &&
+            <motion.div
+              initial={{ opacity: 0, y: -100 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -100 }}
+              transition={{ duration: 1 }} className="absolute top-0 left-0 z-50 w-full h-15 py-4 text-center bg-(--green-dark) text-white text-lg">
+              <div onClick={() => naviguate("/cart")} className='flex items-center justify-center gap-2 w-full hover:underline cursor-pointer'>
+                <span>Votre produit a été ajouté avec succès ✅. Voir mon panier </span>
+                <FaArrowRightLong className='cursor-pointer hover:-translate-y-0.5 transition-all' />
+              </div>
+            </motion.div>
+          }
+        </AnimatePresence>
 
         <img
           src={`${API_BASE_URL}${product.picture.startsWith('/') ? '' : '/'}${product.picture}`}
@@ -195,45 +218,47 @@ export default function ProductDescription() {
 
 
 
-      {sameCountries.length > 0 && (
-        <div className='lg:max-w-2/3 mx-auto flex flex-col gap-4 items-center mb-10'>
-          <h3 className="text-3xl font-semibold text-center m-10">
-            Produits similaires
-          </h3>
-          <div className='relative w-full overflow-hidden'>
-            {/* Flèche gauche */}
-            {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
-              <a
-                className="btn btn-circle absolute inset-y-1/2 left-0 lg:-translate-y-1/2 z-20"
-                onClick={scrollLeft}
-              >
-                ❮
-              </a>
-            )}
-            <div ref={carouselRef} className="flex w-full overflow-x-scroll scroll-smooth no-scrollbar gap-4">
-              {sameCountries.map((sameCountry) => (
-                <div key={sameCountry.id} className="shrink-0 w-full lg:w-1/3">
+      {
+        sameCountries.length > 0 && (
+          <div className='lg:max-w-2/3 mx-auto flex flex-col gap-4 items-center mb-10'>
+            <h3 className="text-3xl font-semibold text-center m-10">
+              Produits similaires
+            </h3>
+            <div className='relative w-full overflow-hidden'>
+              {/* Flèche gauche */}
+              {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
+                <a
+                  className="btn btn-circle absolute inset-y-1/2 left-0 lg:-translate-y-1/2 z-20"
+                  onClick={scrollLeft}
+                >
+                  ❮
+                </a>
+              )}
+              <div ref={carouselRef} className="flex w-full overflow-x-scroll scroll-smooth no-scrollbar gap-4">
+                {sameCountries.map((sameCountry) => (
+                  <div key={sameCountry.id} className="shrink-0 w-full lg:w-1/3">
 
-                  <ProductCard product={sameCountry} />
+                    <ProductCard product={sameCountry} />
 
-                </div>
-              ))}
+                  </div>
+                ))}
+              </div>
+              {/* Flèche droite */}
+              {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
+                <a
+                  className="btn btn-circle absolute inset-y-1/2 right-0 lg:-translate-y-1/2 z-20"
+                  onClick={scrollRight}
+                >
+                  ❯
+                </a>
+              )}
             </div>
-            {/* Flèche droite */}
-            {sameCountries.length > (window.innerWidth >= 1024 ? 3 : 1) && (
-              <a
-                className="btn btn-circle absolute inset-y-1/2 right-0 lg:-translate-y-1/2 z-20"
-                onClick={scrollRight}
-              >
-                ❯
-              </a>
-            )}
           </div>
-        </div>
 
-      )}
+        )
+      }
 
-    </div>
+    </div >
   )
 }
 

@@ -31,7 +31,7 @@ Ensuite il existe deux cas de figure :
 - Premier déploiement :
   - Effectuez un git clone : `git@github.com:O-clock-Barcelone/greenroots-cda.git`
   - Une fois cloné faites : `cd greenroots-cda`
-  - Copiez le fichier `.env.docker` : `cp ./.env.docker.example ./.env.docker.prod`
+  - Copiez le fichier `.env.docker.example` : `cp ./.env.docker.example ./.env.docker.prod`
   - Éditez le fichier `.env.docker.prod` : `sudo nano .env.docker.prod` puis remplacez la variable d'environnement `VITE_API_BASE_URL` par l'url de votre prod (par ex: `VITE_API_BASE_URL='http://kevinbouris-server.eddi.cloud'`), pensez aussi à la variable `DATABASE_URL` à remplacer le localhost par le nom du service docker, ici `db`
   - Il faudra aussi installer nginx avec son fichier de configuration. Voici les étapes:
     - `sudo apt update`
@@ -119,9 +119,17 @@ server {
 A ce stade si vous n'avez rencontré aucun problème, votre site devrait etre visible sur l'url de votre VM 🎉
 
 - Deuxième cas de figure, vous avez déjà déployer votre projet :
+  - Se placer dans `cd greenroots-cda`
   - Effectuer un `git pull` pour mettre à jour votre projet avec la branche main distante
   - Exécutez : `make build-prod`
   - Vérifiez que tout fonctionne correctement sur l'url de votre VM
+
+# IMPORTATION DES IMAGES
+Sur votre machine hôte placer vous a la racine du projet.
+Effectuez cette commande en remplacant après le @ par l'url de votre vm distante :
+`rsync -avz ./api/uploads student@kevinbouris-server.eddi.cloud:/home/student/greenroots-cda/api/`
+
+Cela copiera vos images depuis votre hote jusque dans le dossier upload de la vm distante
 
 🎉🎉🎉🎉 Bravo à vous si vous avez réussi tout cela sans emcombre 🎉🎉🎉🎉
 
