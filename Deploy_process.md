@@ -124,6 +124,13 @@ A ce stade si vous n'avez rencontré aucun problème, votre site devrait etre vi
   - Exécutez : `make build-prod`
   - Vérifiez que tout fonctionne correctement sur l'url de votre VM
 
+# IMPORTATION DES IMAGES
+Sur votre machine hôte placer vous a la racine du projet.
+Effectuez cette commande en remplacant après le @ par l'url de votre vm distante :
+`rsync -avz ./api/uploads student@kevinbouris-server.eddi.cloud:/home/student/greenroots-cda/api/`
+
+Cela copiera vos images depuis votre hote jusque dans le dossier upload de la vm distante
+
 🎉🎉🎉🎉 Bravo à vous si vous avez réussi tout cela sans emcombre 🎉🎉🎉🎉
 
 
