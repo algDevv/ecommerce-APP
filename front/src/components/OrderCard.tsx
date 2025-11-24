@@ -98,12 +98,14 @@ const OrderCard = () => {
               </span>
             </div>
             <div className="flex flex-col items-start mt-8 gap-2">
-              <h2 className="text-sm md:text-md font-bold tracking-tighter">PAIEMENT SÉCURISÉ</h2>
-              <div className="flex items-center gap-8">
-                <FaCcVisa className="w-6 h-6 md:w-8 md:h-8 cursor-pointer" />
-                <FaCcMastercard className="w-6 h-6 md:w-8 md:h-8 cursor-pointer" />
-                <FaCcAmex className="w-6 h-6 md:w-8 md:h-8 cursor-pointer" />
-                <FaPaypal className="w-6 h-6 md:w-8 md:h-8 cursor-pointer" />
+              <h2 className="text-sm md:text-md font-bold tracking-tighter">
+                PAIEMENT SÉCURISÉ
+              </h2>
+              <div className="flex items center gap-8">
+                <FaCcVisa className="w-6 h-6 md:w-8 md:h-8"/>
+                <FaCcMastercard className="w-6 h-6 md:w-8 md:h-8"/>
+                <FaCcAmex className="w-6 h-6 md:w-8 md:h-8"/>
+                <FaPaypal className="w-6 h-6 md:w-8 md:h-8"/>
               </div>
             </div>
           </div>
